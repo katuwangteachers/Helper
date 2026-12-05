@@ -11,7 +11,7 @@ import { useT } from './LangContext.jsx'
 // Wide screens: full (labels) or collapsed (icons only, Ctrl+B). Phones: slide-in drawer.
 export default function Sidebar({
   current, onGo, collapsed, onToggleCollapse, open, onClose,
-  online, schoolDone, onAbout,
+  online, schoolDone, onAbout, onLogout,
 }) {
   const t = useT()
   const side = useRef(null)
@@ -97,6 +97,10 @@ export default function Sidebar({
               </button>
               {item('license', 'sub-item')}
               {item('settings', 'sub-item')}
+              <button type="button" className="nav-item sub-item" onClick={() => { onClose?.(); onLogout?.() }} title={collapsed ? t('Log out') : undefined}>
+                <span className="ico"><Icon name="logout" size={18} /></span>
+                <span className="txt">{t('Log out')}</span>
+              </button>
             </div>
           </div>
         </div>

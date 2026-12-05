@@ -5,7 +5,7 @@ It fails while the build still has the placeholder public key or enforcement off
 import os
 import unittest
 
-from backend.app import license_check, license_state
+from backend.app import license_check, license_state, update_check, update_net
 
 
 @unittest.skipUnless(os.environ.get("KATUWANG_RELEASE") == "1", "release guard: set KATUWANG_RELEASE=1")
@@ -14,6 +14,15 @@ class ReleaseReady(unittest.TestCase):
         key = license_check.PUBLIC_KEY_HEX
         self.assertRegex(key, r"^[0-9a-f]{64}$")
         self.assertNotEqual(key, "00" * 32, "PUBLIC_KEY_HEX is still the placeholder")
+
+    def test_real_update_key_is_in_the_build(self):
+        key = update_check.UPDATE_PUBLIC_KEY_HEX
+        self.assertRegex(key, r"^[0-9a-f]{64}$")
+        self.assertNotEqual(key, "00" * 32, "UPDATE_PUBLIC_KEY_HEX is still the placeholder: no update would ever be accepted")
+        self.assertNotEqual(key, license_check.PUBLIC_KEY_HEX, "the update key must not be the license key")
+
+    def test_updates_know_where_to_look(self):
+        self.assertTrue(update_net.configured(), "RELEASES_REPO in update_net.py is still OWNER/katuwang-releases")
 
     def test_enforcement_is_on(self):
         self.assertTrue(license_state.ENFORCE, "ENFORCE is False: every copy would behave as Premium")

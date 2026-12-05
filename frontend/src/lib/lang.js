@@ -1987,3 +1987,60 @@ const FIL_ONESCREEN = {
   'No internet is needed. Premium starts right away and your records stay as they are.': 'Hindi kailangan ng internet. Agad na magsisimula ang Premium at mananatili ang mga rekord mo.',
 }
 for (const [k, v] of Object.entries(FIL_ONESCREEN)) if (!Object.hasOwn(FIL, k)) FIL[k] = v
+
+// plan "update" S7: Settings > Updates, the top-bar chip, and the words the update helpers return (lib/update.js UPDATE_TEXT, ERROR_TEXT, LAST_APPLY_TEXT).
+const FIL_UPDATE = {
+  'Updates': 'Mga update',
+  'Katuwang can check for a new version when there is internet. It never installs by itself: you press the button. Your records, license and settings are not touched.': 'Maaaring tingnan ng Katuwang kung may bagong bersyon kapag may internet. Hindi ito nag-i-install nang mag-isa: ikaw ang pipindot ng button. Hindi gagalawin ang mga rekord, lisensya at setting mo.',
+  'Last checked': 'Huling tiningnan',
+  'Not yet': 'Wala pa',
+  'New version': 'Bagong bersyon',
+  'Downloading update...': 'Dina-download ang update...',
+  'Update ready': 'Handa na ang update',
+  'Open Settings > Updates': 'Buksan ang Settings > Mga update',
+  'Downloading the update...': 'Dina-download ang update...',
+  'The update is downloaded. Katuwang will close and open again to finish it.': 'Na-download na ang update. Magsasara at magbubukas ulit ang Katuwang para matapos ito.',
+  'The update is downloaded and ready.': 'Na-download na ang update at handa na.',
+  'A copy of your data is saved first. If the new version does not start, Katuwang goes back to the old one by itself.': 'Sine-save muna ang kopya ng data mo. Kung hindi mag-start ang bagong bersyon, kusang babalik ang Katuwang sa luma.',
+  'Try again': 'Subukan ulit',
+  'Download update': 'I-download ang update',
+  'Update now': 'I-update na',
+  'Updating...': 'Ina-update...',
+  'Restarting...': 'Nagre-restart...',
+  'Checking...': 'Tinitingnan...',
+  'Check now': 'Tingnan ngayon',
+  'Go back to the last version': 'Bumalik sa huling bersyon',
+  'Check for updates by itself': 'Kusang tumingin ng update',
+  'Once a day Katuwang asks GitHub if there is a new version. Only the version number is sent. Nothing about you, your school or your learners. Check now always works.': 'Minsan isang araw, tatanungin ng Katuwang ang GitHub kung may bagong bersyon. Ang numero lang ng bersyon ang ipinapadala. Walang tungkol sa iyo, sa paaralan mo o sa mga mag-aaral mo. Palaging gumagana ang Tingnan ngayon.',
+  'Katuwang is up to date.': 'Napapanahon na ang Katuwang.',
+  'A new version is ready to download.': 'May bagong bersyon na maaaring i-download.',
+  'Could not reach the update server. Everything still works.': 'Hindi maabot ang update server. Gumagana pa rin ang lahat.',
+  'The update could not be trusted, so it was ignored.': 'Hindi mapagkakatiwalaan ang update, kaya hindi ito ginamit.',
+  'This copy is too old to update here. Ask your seller for a new Katuwang.': 'Masyadong luma ang kopyang ito para ma-update dito. Humingi ng bagong Katuwang sa nagbebenta.',
+  'Updates are switched off on this computer.': 'Nakapatay ang mga update sa computer na ito.',
+  'There is not enough free space on this computer.': 'Walang sapat na libreng espasyo sa computer na ito.',
+  'The download stopped. Check the internet and try again.': 'Tumigil ang download. Tingnan ang internet at subukan ulit.',
+  'The downloaded file did not match, so it was thrown away. Try again.': 'Hindi tugma ang na-download na file, kaya itinapon ito. Subukan ulit.',
+  'The downloaded update was not in the right shape, so it was not used.': 'Hindi tama ang ayos ng na-download na update, kaya hindi ito ginamit.',
+  'Katuwang could not save the update. Try again.': 'Hindi ma-save ng Katuwang ang update. Subukan ulit.',
+  'Katuwang could not save a copy of your data first, so nothing was changed.': 'Hindi nakagawa ng kopya ng data mo ang Katuwang, kaya walang binago.',
+  'A program update can only be applied from the installed Katuwang.exe.': 'Maaari lang i-apply ang update ng programa mula sa naka-install na Katuwang.exe.',
+  'Update Katuwang from the computer it is installed on.': 'I-update ang Katuwang mula sa computer kung saan ito naka-install.',
+  'Something went wrong with the update. Nothing was changed.': 'Nagkaproblema sa update. Walang binago.',
+  'Katuwang was updated.': 'Na-update na ang Katuwang.',
+  'The new version did not start properly, so Katuwang went back to the old one. Your data is safe.': 'Hindi nag-start nang maayos ang bagong bersyon, kaya bumalik ang Katuwang sa luma. Ligtas ang data mo.',
+  'Katuwang could not switch to the new version, so nothing was changed.': 'Hindi nakalipat ang Katuwang sa bagong bersyon, kaya walang binago.',
+}
+for (const [k, v] of Object.entries(FIL_UPDATE)) if (!Object.hasOwn(FIL, k)) FIL[k] = v
+
+// plan "update" S9: Load update file (offline schools)
+const FIL_UPDATE_LOAD = {
+  'Load update file': 'Mag-load ng update file',
+  'No internet? Press Load update file and choose latest.json and the zip file that goes with it (both at once). They are checked the same way as a download.': 'Walang internet? Pindutin ang Mag-load ng update file at piliin ang latest.json at ang zip file na kasama nito (sabay). Sinusuri ang mga ito gaya ng sa download.',
+  'The update files are checked and ready.': 'Nasuri na at handa na ang mga update file.',
+  'These files were not issued by Katuwang, or they were changed, so they were not used.': 'Hindi galing sa Katuwang ang mga file na ito, o binago ang mga ito, kaya hindi ginamit.',
+  'Choose latest.json and the zip file that goes with it.': 'Piliin ang latest.json at ang zip file na kasama nito.',
+  'These files are too big to be a Katuwang update.': 'Masyadong malaki ang mga file na ito para maging update ng Katuwang.',
+  'This copy is already up to date.': 'Napapanahon na ang kopyang ito.',
+}
+for (const [k, v] of Object.entries(FIL_UPDATE_LOAD)) if (!Object.hasOwn(FIL, k)) FIL[k] = v

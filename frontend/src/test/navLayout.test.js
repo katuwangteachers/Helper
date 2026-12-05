@@ -14,9 +14,9 @@ test('the top bar has no school-year button and no Log out; the school year stil
   assert.ok(!existsSync(new URL('../components/YearSwitcher.jsx', import.meta.url)))
 })
 
-test('Account and Settings are one Account group in the side panel: Change password and Settings open under it (Log out is a button on the Account page)', () => {
+test('Account and Settings are one Account group in the side panel: Change password and Settings open under it (Log out is the 4th link under Account)', () => {
   const foot = side.slice(side.indexOf('className="side-foot"'))
-  assert.match(foot, /acct-group/); assert.match(foot, /onGo\('account'\)/); assert.match(foot, /item\('settings', 'sub-item'\)/); assert.ok(!/onLogout|Log out/.test(side), 'no Log out link in the side panel')
+  assert.match(foot, /acct-group/); assert.match(foot, /onGo\('account'\)/); assert.match(foot, /item\('settings', 'sub-item'\)/); assert.match(foot, /onLogout\?\.\(\)/); assert.ok(foot.indexOf("item('settings', 'sub-item')") < foot.indexOf("t('Log out')"), 'Log out comes after Settings'); assert.ok(!/Log out/.test(rd('pages/AccountPage.jsx').replace(/Log out is in the side panel/,'')), 'no Log out button on the Account page')
   assert.ok(!/acct-row/.test(side), 'the old Account / Log out row is gone')
   assert.match(css, /\.sidebar\.collapsed \.acct-group \.group-head \{ display: flex; \}/) // the group head stays visible in the icon-only panel
   assert.ok(side.indexOf('side-collapse') < side.indexOf('side-nav'), 'Collapse sits in the top row')

@@ -10,10 +10,11 @@ import { loadGradeSettings, saveGradeSettings } from '../lib/gradeStore.js'
 import { TEMPLATE_GRADES, templateGroups, MAPEH_PARTS, cleanMine, parseMine, mineFor, removeMine } from '../lib/subjects.js'
 import { useLang } from '../components/LangContext.jsx'
 import EffectsCard from '../components/EffectsCard.jsx'
+import UpdatesCard from '../components/UpdatesCard.jsx'
 import './settingsPage.css'
 
 // Settings (s28): how a percentage becomes a grade, and the passing mark used by every report.
-export default function SettingsPage({ onGo }) {
+export default function SettingsPage({ onGo, update }) {
   const { t } = useLang()
   const tr = t
   const fmt = (k, o) => Object.entries(o).reduce((a, [x, v]) => a.split('{' + x + '}').join(String(v)), tr(k))
@@ -169,6 +170,8 @@ export default function SettingsPage({ onGo }) {
       </div>
 
       <EffectsCard />
+
+      {update && <UpdatesCard update={update} />}
 
       <LegalCard />
 

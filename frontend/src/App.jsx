@@ -6,6 +6,8 @@ import BrandLockup from './components/BrandLockup.jsx'
 import TopTitle from './components/TopTitle.jsx'
 import LicenseChip from './components/LicenseChip.jsx'
 import useLicense from './components/useLicense.js'
+import UpdateChip from './components/UpdateChip.jsx'
+import useUpdate from './components/useUpdate.js'
 import { TierProvider } from './components/TierContext.jsx'
 import { DongProvider } from './components/DongContext.jsx'
 import DongHost from './components/DongHost.jsx'
@@ -76,6 +78,7 @@ export function Workspace({ account, onLogout }) {
   const [legal, setLegal] = useState(false) // the legal texts pop-up
   const [accept, setAccept] = useState('loading') // loading | need (the first-run Terms and Privacy question) | ok
   const [license, refreshLicense] = useLicense()
+  const update = useUpdate()
   const [yearsState, setYearsState] = useState(null) // { years, currentId } from /api/years (accounts A8a)
   const [yearDialog, setYearDialog] = useState(false)
   const [yearDelete, setYearDelete] = useState(null) // the year whose "Delete this school year" pop-up is open
@@ -251,9 +254,9 @@ export function Workspace({ account, onLogout }) {
   else if (page === 'report-record') view = <RecordPage school={school} schoolDone={schoolDone} onGo={go} />
   else if (page === 'consolidate-results') view = hasFeature(license, 'consolidator') ? <ConsolidatePage school={school} schoolDone={schoolDone} onGo={go} /> : <LockedFeature pageId="consolidate-results" name="Consolidator" onGo={go} />
   else if (page === 'attendance') view = <AttendancePage school={school} schoolDone={schoolDone} onGo={go} />
-  else if (page === 'account') view = <AccountPage account={account} onLogout={logoutNow} onGo={go} />
+  else if (page === 'account') view = <AccountPage account={account} onGo={go} />
   else if (page === 'license') view = <LicensePage license={license} onChanged={refreshLicense} onGo={go} />
-  else if (page === 'settings') view = <SettingsPage onGo={go} />
+  else if (page === 'settings') view = <SettingsPage onGo={go} update={update} />
   else if (page === 'db-backup') view = <BackupPage school={school} onGo={go} />
   else view = <StepPage step={page} onGo={go} schoolDone={schoolDone} />
 
@@ -267,7 +270,7 @@ export function Workspace({ account, onLogout }) {
       <Sidebar current={page === 'report-view' || page === 'report-builder' ? 'report-saved' : page} onGo={go} collapsed={collapsed} onToggleCollapse={toggleCollapsed}
                open={navOpen} onClose={() => setNavOpen(false)}
                online={online} schoolDone={schoolDone}
-               onAbout={() => { setAbout(true); setNavOpen(false) }} />
+               onAbout={() => { setAbout(true); setNavOpen(false) }} onLogout={logoutNow} />
       <div className="content">
         <header className={`topbar${scrolled ? ' scrolled' : ''}`}>
           <button type="button" className="icon-btn menu-btn" onClick={() => setNavOpen(true)} aria-label={t('Open menu')}><Icon name="menu" /></button>
@@ -278,6 +281,7 @@ export function Workspace({ account, onLogout }) {
             <strong>{school.schoolName || BRAND.wordmark}</strong>
             {school.schoolYear && <small>S.Y. {school.schoolYear}</small>}
           </span>
+          <UpdateChip update={update} onOpen={() => go('settings')} />
           <LicenseChip license={license} onOpen={() => go('license')} />
           {!online && <span className="chip warn top-offline" title={t('No internet. Everything still works.')}>{t('Offline')}</span>}
           <button type="button" className="top-theme top-lang" onClick={() => setLang(lang === 'fil' ? 'en' : 'fil')}

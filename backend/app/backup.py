@@ -390,6 +390,21 @@ def uploaded_file():
     return f.stream
 
 
+def make_backup_file(name):
+    """The same whole-app backup as /api/backup, saved as backups/<name>-<time>.zip (the update makes one before it replaces the program). Returns the path."""
+    db = get_app_db()
+    folder = backups_dir()
+    folder.mkdir(parents=True, exist_ok=True)
+    target = folder / f"{name}-{stamp()}.zip"
+    try:
+        with open(target, "wb") as out, tempfile.TemporaryDirectory(prefix="katuwang-backup-") as work:
+            build_backup_zip(db, out, work)
+    except Exception:
+        target.unlink(missing_ok=True)
+        raise
+    return target
+
+
 @backup.post("")
 def make_backup():
     db = get_app_db()

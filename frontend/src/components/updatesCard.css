@@ -1,0 +1,10 @@
+/* plan "update" S7: only what the other Settings cards do not already give (card, st-title, st-seg, btn, chip). */
+.upd-facts { display: flex; flex-wrap: wrap; gap: 6px 24px; margin: 10px 0; }
+.upd-facts div { display: flex; gap: 8px; align-items: baseline; }
+.upd-facts dt { color: var(--ink-soft); font-size: 13px; }
+.upd-facts dd { margin: 0; font-weight: 600; }
+.upd-line { margin: 8px 0; }
+.upd-notes { white-space: pre-line; padding: 8px 12px; border-left: 3px solid var(--line); margin: 8px 0; }
+.upd-bar { width: 100%; max-width: 420px; height: 10px; accent-color: var(--accent, currentColor); }
+.upd-last.warn { padding: 8px 12px; border: 1px solid var(--warn); border-radius: 8px; background: color-mix(in srgb, var(--warn) 16%, var(--surface)); }
+@media (prefers-reduced-motion: reduce) { .upd-bar { transition: none; } }

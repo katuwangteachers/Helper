@@ -4,3 +4,5 @@ If you later add analytics, a form, a chat widget, an embedded video or a font f
 
 
 **Status 2026-12-06:** pasted into privacy-policy.md section 5 ("Our website"), with the host sentence made general. When you choose a host, add its name there and in site.json if you want it on the site.
+
+**Status 2026-12-07 (plan update S10):** privacy-policy.md section 3 now also describes the optional update check (v0.3).

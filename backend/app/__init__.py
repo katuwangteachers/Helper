@@ -21,6 +21,8 @@ from .legacy import legacy_api
 from .appdata import appdata
 from .years import years
 from .erase import erase
+from .update_state import update_api
+from . import update_apply, update_stage
 from .sky_moon import bp as sky_moon_bp
 
 
@@ -94,6 +96,7 @@ def create_app(test_config=None):
     app.register_blueprint(appdata)  # accounts A8c: settings and the school profile (app.db)
     app.register_blueprint(backup)  # accounts A9b: whole-app backup file and restore
     app.register_blueprint(storage)  # accounts A9: where the data is, and the health check
+    app.register_blueprint(update_api)  # update S2: where online updates stand (version, on/off); the sign-in gate covers it
     app.register_blueprint(erase)  # comply C4: erase all data on this device (password, typed word)
     app.register_blueprint(sky_moon_bp)  # sky S8c: today's moon from a public almanac (public route, cached, never an error, KATUWANG_SKY=off)
     app.register_blueprint(years)  # accounts A4: school years (the sign-in gate above covers these routes too)
@@ -108,7 +111,7 @@ def create_app(test_config=None):
         if dev_server_url:
             return proxy_dev_frontend(path, dev_server_url)
 
-        dist = frontend_dist()
+        dist = update_apply.web_dist(update_stage.updates_dir(app.config["DATABASE"]), frontend_dist())  # update S6a: an applied web update, else the bundled app
         index = dist / "index.html"
         if not index.is_file():
             abort(404, description="Frontend build not found. Run npm run build.")

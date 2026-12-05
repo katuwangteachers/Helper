@@ -6,9 +6,9 @@ import { useLang } from '../components/LangContext.jsx'
 import { authPassword, passwordProblem, hintProblem, formatWait, MAX_HINT } from '../lib/auth.js'
 import '../components/authScreens.css'
 
-// Account (accounts A3): who is signed in, change the password, log out. The username is shown locked: it is chosen once, at setup.
-// Compact: one profile strip (name, session note, Log out) and a two-column password form.
-export default function AccountPage({ account, onLogout, onGo }) {
+// Account (accounts A3): who is signed in, change the password (Log out is in the side panel under Account). The username is shown locked: it is chosen once, at setup.
+// Compact: one profile strip (name, session note) and a two-column password form.
+export default function AccountPage({ account, onGo }) {
   const { t } = useLang()
   const [current, setCurrent] = useState('')
   const [password, setPassword] = useState('')
@@ -50,7 +50,6 @@ export default function AccountPage({ account, onLogout, onGo }) {
           <b>{name}</b>
           <span className="auth-help acc-lock"><Icon name="lock" size={12} /> {t('The username cannot be changed.')}</span>
         </div>
-        <button type="button" className="btn secondary acc-logout" onClick={onLogout}><Icon name="logout" size={16} /> {t('Log out')}</button>
         <p className="auth-help acc-session">{fmt(t('You are signed out after {n} minutes without use, or after 12 hours.'), { n: account?.idleMinutes || 30 })}</p>
       </div>
 

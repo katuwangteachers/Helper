@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react'
 import Modal from './Modal.jsx'
 import { Icon } from './Icons.jsx'
 import BrandLockup from './BrandLockup.jsx'
@@ -8,6 +9,7 @@ import { dayText } from '../lib/license.js'
 import PremiumEmblem from './PremiumEmblem.jsx'
 import Disclaimer from './Disclaimer.jsx'
 import { fmt } from './AuthScreens.jsx'
+import { updateStatus, versionText } from '../lib/update.js'
 import './aboutDialog.css'
 import './license.css'
 
@@ -33,6 +35,8 @@ const d = (ms) => ({ '--d': `${ms}ms` })
 export default function AboutDialog({ onClose, license, onLegal }) {
   const t = useT()
   const tag = useTypewriter(BRAND.tagline, { speed: 45, delay: 2300 })
+  const [version, setVersion] = useState('')
+  useEffect(() => { updateStatus().then((st) => setVersion(versionText(st))).catch(() => {}) }, []) // update S2: an older server has no such route, then no version line
   return (
     <Modal title={t('About Katuwang')} onClose={onClose} wide className="about-modal">
       <div className="about">
@@ -82,6 +86,7 @@ export default function AboutDialog({ onClose, license, onLegal }) {
             <a href={CONTACT.facebook} target="_blank" rel="noopener noreferrer"><Icon name="globe" size={14} /> {CONTACT.facebookLabel}</a>
             {onLegal && <button type="button" className="linklike" onClick={onLegal}>{t('Terms and Privacy')}</button>}
             <a href="/NOTICES.txt" target="_blank" rel="noopener noreferrer">{t('Open-source notices')}</a>
+            {version && <span className="ab-ver">{t('Version')} {version}</span>}
           </p>
           <Disclaimer className="ab-up" />
           <div className="ab-row">

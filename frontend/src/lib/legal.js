@@ -1,7 +1,7 @@
 // comply C3: the legal texts (src/data/legal/*.md), the version a teacher accepted, and a tiny reader that turns the text into blocks.
 // Pure functions only, so they are tested (test/legal.test.js). The pop-ups are LegalDialog.jsx and LegalGate.jsx.
 // Change LEGAL_VERSION whenever the texts change in a way the teacher should accept again (the date of the change, YYYY-MM-DD).
-export const LEGAL_VERSION = '2026-12-06'
+export const LEGAL_VERSION = '2026-12-07'
 export const LEGAL_KEY = 'legalAccepted' // one app setting (server list SETTING_KEYS in appdata.py and db.js)
 export const LEGAL_IDS = ['terms', 'privacy', 'refund', 'storage', 'price']
 export const LEGAL_TITLES = {
