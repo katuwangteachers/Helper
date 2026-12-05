@@ -1,0 +1,46 @@
+/* School-year switcher and dialogs (accounts A8a). Tokens only; same pill, modal and buttons as the rest of the app. */
+.year-sw { position: relative; }
+.year-btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font-size: 13px; font-weight: 600; min-height: 36px; }
+.year-btn:hover { border-color: var(--ink-soft); }
+.year-btn .ico { flex: none; }
+.year-pop { position: absolute; right: 0; top: calc(100% + 6px); z-index: 40; width: min(300px, 86vw); background: var(--surface); color: var(--ink); border: 1px solid var(--line-card, var(--line)); border-radius: 12px; box-shadow: var(--e3, var(--shadow)); padding: 6px; }
+.year-row { display: flex; align-items: center; gap: 8px; width: 100%; text-align: left; background: none; border: 0; border-radius: 8px; padding: 9px 10px; color: inherit; }
+.year-row:hover { background: var(--surface-2); }
+.year-row.on { font-weight: 700; }
+.year-row .grow { flex: 1; }
+.year-row .tag { font-size: 12px; color: var(--ink-soft); }
+.year-sep { border: 0; border-top: 1px solid var(--line-soft, var(--line)); margin: 6px 0; }
+.year-err { color: var(--red); font-size: 13px; padding: 6px 10px; }
+.year-form { display: grid; gap: 14px; }
+.year-radios { display: grid; gap: 8px; }
+.year-radios label { display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.year-radios label.on { border-color: var(--accent-text); }
+.year-radios small { display: block; color: var(--ink-soft); }
+.year-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 4px; }
+.year-note { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font-size: 14px; background: var(--surface-2); }
+.year-note.error { border-color: var(--red); color: var(--red); }
+.move-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.move-table th, .move-table td { text-align: right; padding: 6px 8px; border-bottom: 1px solid var(--line-soft, var(--line)); }
+.move-table th:first-child, .move-table td:first-child { text-align: left; }
+.move-problems { max-height: 160px; overflow: auto; margin: 0; padding-left: 18px; font-size: 13px; color: var(--ink-soft); }
+.school-year-row { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+.school-year-row .field { flex: 1; min-width: 180px; }
+@media (max-width: 700px) { .year-btn .year-txt-long { display: none; } }
+.year-row.danger { color: var(--red); }
+.ro-note p { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; }
+.ro-fields { border: 0; margin: 0; padding: 0; min-width: 0; }
+
+/* School page: aligned year buttons (same height as the select, same width in the manage row) */
+.school-year-row { align-items: flex-end; }
+.school-year-row .field { margin: 0; }
+.school-year-row select, .school-year-row .btn, .school-year-row .chip { height: 44px; box-sizing: border-box; }
+.school-year-row .btn { margin: 0; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; }
+.school-year-row .chip { display: inline-flex; align-items: center; }
+.year-manage { margin-top: 12px; }
+.year-manage .btn { flex: 1 1 0; min-width: 200px; max-width: 320px; }
+
+/* School page: the save note floats at the top right, so there is no empty header row above the cards (same start as other pages) */
+.school-page { position: relative; }
+.school-page .page-head { height: 0; margin: 0; }
+.school-page .head-aside { position: absolute; right: 0; top: -18px; margin: 0; }
+.school-page .save-note { padding: 0; min-height: 0; }

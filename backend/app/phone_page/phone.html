@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Katuwang</title>
+<link rel="stylesheet" href="/phone/phone.css">
+</head>
+<body>
+<main class="wrap">
+  <header class="top"><b class="brand">Katuwang</b><span class="pill" id="pill" hidden></span></header>
+
+  <section id="join" hidden>
+    <h1 data-t="joinTitle"></h1>
+    <p class="muted" data-t="joinHint"></p>
+    <label class="field"><span data-t="codeLabel"></span>
+      <input id="pin" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="000000">
+    </label>
+    <button type="button" class="btn big" id="go" data-t="connect"></button>
+    <p class="msg" id="joinMsg" role="alert"></p>
+  </section>
+
+  <section id="live" hidden>
+    <h1 data-t="connectedTitle"></h1>
+    <p class="muted" data-t="liveHint"></p>
+    <div class="buttons">
+      <button type="button" class="btn big" id="take" data-t="takePhoto"></button>
+      <button type="button" class="btn big secondary" id="pick" data-t="pickPhotos"></button>
+    </div>
+    <input id="camIn" type="file" accept="image/*" capture="environment" hidden>
+    <input id="pickIn" type="file" accept="image/*" multiple hidden>
+    <p class="msg" id="liveMsg" role="alert"></p>
+    <ul class="list" id="list"></ul>
+    <button type="button" class="btn link" id="leave" data-t="disconnect"></button>
+  </section>
+
+  <section id="look" hidden>
+    <img id="lookImg" alt="">
+    <div class="buttons">
+      <button type="button" class="btn big" id="use" data-t="usePhoto"></button>
+      <button type="button" class="btn big secondary" id="again" data-t="retake"></button>
+    </div>
+  </section>
+</main>
+<script src="/phone/phone.js"></script>
+</body>
+</html>

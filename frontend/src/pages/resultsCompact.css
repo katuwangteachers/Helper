@@ -1,0 +1,64 @@
+/* results S2: compact, clear Test Results (also the saved package view). Tokens only, so Light and Dark both work. Loaded last. */
+
+/* one tidy toolbar */
+.rs-bar { display: grid; grid-template-columns: minmax(220px, 1.6fr) 110px minmax(160px, 1fr) auto; gap: 10px; align-items: end; margin-bottom: 10px; }
+.rs-bar .field { min-width: 0; max-width: none; }
+.rs-bar .field-label { font-size: 12px; }
+.rs-bar select, .rs-bar input { min-height: 42px; }
+.rs-bar .btn { min-height: 42px; padding: 0 22px; }
+@media (max-width: 760px) { .rs-bar { grid-template-columns: 1fr 1fr; } .rs-bar .rs-test, .rs-bar .rs-head { grid-column: 1 / -1; } .rs-bar .btn { grid-column: 1 / -1; } }
+
+/* the summary: four small numbers instead of a row of chips */
+.rs-stats { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; margin: 0 0 12px; }
+.rs-stat { display: flex; flex-direction: column; justify-content: center; min-width: 96px; padding: 6px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); }
+.rs-stat b { font-size: 19px; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.rs-stat b small { font-size: 12px; font-weight: 500; color: var(--ink-soft); }
+.rs-stat span { font-size: 11.5px; color: var(--ink-soft); }
+.rs-stat.warn { border-color: var(--warn); background: color-mix(in srgb, var(--warn) 12%, transparent); }
+.rs-stat-tags { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.rs-stat-tags .chip { padding: 3px 10px; font-size: 12.5px; }
+.rs-sheets { cursor: pointer; font: inherit; font-size: 12.5px; color: var(--accent-text); border-color: var(--accent-text); }
+.rs-sheets:hover { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+
+/* tabs: a quiet underline row (was a big segmented block) */
+.rs-tabs { display: flex; flex-wrap: wrap; gap: 2px; margin: 0 0 12px; border-bottom: 1px solid var(--line); }
+.rs-tabs button { background: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; padding: 8px 14px; font-size: 14px; color: var(--ink-soft); cursor: pointer; border-radius: 0; }
+.rs-tabs button:hover { color: var(--ink); }
+.rs-tabs button.on { color: var(--ink); font-weight: 600; border-bottom-color: var(--accent); }
+
+/* tables: denser rows, steady header */
+.rs-wrap, .rs-ladder, .ia-wrap { max-height: 62vh; margin-top: 0; }
+.rs-wrap .table th, .rs-t th, .ia-table th { padding: 6px 10px; font-size: 12.5px; }
+.rs-wrap .table td, .rs-t td, .ia-table td { padding: 4px 10px; }
+.rs-wrap .table td.num { width: 36px; }
+.rs-wrap .chip { padding: 1px 9px; font-size: 12px; }
+.rs-foot { margin: 8px 0 0; font-size: 12.5px; }
+
+/* correct responses: smaller side tiles */
+.rs-split { gap: 14px; grid-template-columns: minmax(0, 1.5fr) minmax(260px, 1fr); }
+.rs-tiles { gap: 8px; }
+.rs-tile { padding: 7px 12px; }
+.rs-tile b { font-size: 18px; }
+.rs-tile span { font-size: 12px; }
+.rs-panel { padding: 8px 14px; }
+.rs-bands, .rs-info { gap: 4px 14px; font-size: 13px; }
+.rs-h { margin: 12px 0 6px; font-size: 14px; }
+
+/* MPS: the big number sits in a slim strip */
+.mps-hero { gap: 14px; margin-bottom: 4px; }
+.mps-big { min-width: 96px; padding: 6px 14px; border-radius: 10px; }
+.mps-big b { font-size: 28px; }
+.mps-level { font-size: 16px; }
+.mps-hero .chips { margin: 6px 0 0; }
+.mps-sub { margin: 14px 0 6px; font-size: 14px; }
+.mps-chart { height: 130px; padding: 20px 4px; }
+
+/* competencies and item analysis */
+.rs-conclusion { margin-top: 10px; padding: 8px 14px; font-size: 13.5px; }
+.cp-wrap { max-height: 46vh; }
+.chips { margin: 8px 0; }
+
+/* builder S1: the "Totals match" chip and the notes under the Correct responses table had no room: they touched the table and the bottom of the card. */
+.rs-split ~ .chip, .table-wrap + .chip { margin: 14px 0 6px; }
+.rs-split ~ .tr-note { margin: 12px 0 0; }
+.rs-saved-view, .rs-results-card { padding-bottom: 22px; }

@@ -1,0 +1,118 @@
+/* consolidator s6: the all-subjects report (subjects x grade levels, MPS bars, comparative card, analysis). Tokens only, so Light and Dark both work. */
+.cs-t { font-variant-numeric: tabular-nums; }
+.cs-t th, .cs-t td { text-align: center; white-space: nowrap; }
+.cs-t th:first-child, .cs-t td:first-child { text-align: left; white-space: normal; min-width: 170px; font-weight: 600; }
+.cs-t thead th { background: var(--sunk, var(--surface-2)); color: var(--ink); }
+.cs-t .cs-g { border-left: 1px solid var(--line-card, var(--line)); }
+.cs-t td.cs-g { border-left: 1px solid var(--line-card, var(--line)); }
+.cs-t td.cs-mps { font-weight: 700; }
+.cs-empty { color: var(--ink-soft); }
+.cs-layout { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(260px, 1fr); gap: 18px; align-items: start; margin-top: 14px; }
+.cs-meter { position: relative; height: 8px; border-radius: 999px; background: var(--sunk, var(--surface-2)); border: 1px solid var(--line-soft, var(--line)); overflow: hidden; min-width: 70px; }
+.cs-meter i { display: block; height: 100%; border-radius: 999px; }
+.cs-meter b { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--ink-soft); opacity: .5; }
+.cs-meter.line b.pass { width: 0; border-left: 2px dashed var(--accent); opacity: 1; }
+.cs-good { background: var(--good); } .cs-mid { background: var(--accent); } .cs-low { background: var(--red); }
+.cs-val { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 3px; }
+.cs-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: middle; }
+.cs-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 10px 0 0; font-size: 12.5px; color: var(--ink-soft); }
+.cs-card { border: 1px solid var(--line-card, var(--line)); border-radius: var(--radius); overflow: hidden; background: var(--surface); box-shadow: var(--shadow); }
+.cs-hero { display: flex; align-items: center; gap: 16px; padding: 16px 18px; background: var(--sunk, var(--surface-2)); border-bottom: 1px solid var(--line-card, var(--line)); }
+.cs-hero h4 { margin: 0; font-size: 16px; }
+.cs-hero p { margin: 2px 0 8px; font-size: 12.5px; color: var(--ink-soft); }
+.cs-ring text { fill: var(--ink); font-weight: 800; font-size: 17px; }
+.cs-ring .track { stroke: var(--line); }
+.cs-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 14px; }
+.cs-tile { border-radius: 10px; padding: 10px 12px; border: 1px solid var(--line-soft, var(--line)); background: var(--sunk, var(--surface-2)); min-width: 0; }
+.cs-tile.wide { grid-column: 1 / -1; }
+.cs-tile small { display: block; font-size: 11px; font-weight: 700; color: var(--ink-soft); margin-bottom: 3px; }
+.cs-tile strong { display: block; font-size: 13px; line-height: 1.25; word-break: break-word; }
+.cs-tile b { display: block; font-size: 19px; margin-top: 4px; font-variant-numeric: tabular-nums; }
+.cs-tile.good { border-color: color-mix(in srgb, var(--good) 40%, transparent); background: color-mix(in srgb, var(--good) 10%, transparent); }
+.cs-tile.bad { border-color: color-mix(in srgb, var(--red) 40%, transparent); background: color-mix(in srgb, var(--red) 10%, transparent); }
+.cs-tile.warn { border-style: dashed; border-color: color-mix(in srgb, var(--accent) 55%, transparent); background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.cs-banner { padding: 14px 18px; border-radius: var(--radius); background: var(--sunk, var(--surface-2)); border: 1px solid var(--line-card, var(--line)); border-left: 4px solid var(--accent); margin-bottom: 14px; }
+.cs-banner h4 { margin: 0 0 4px; font-size: 16px; } .cs-banner p { margin: 0; font-size: 14px; line-height: 1.5; }
+.cs-stack { display: flex; height: 12px; border-radius: 999px; overflow: hidden; background: var(--sunk, var(--surface-2)); margin: 8px 0; }
+.cs-rank { columns: 2 380px; column-gap: 36px; margin: 10px 0 0; padding: 0; list-style: none; }
+.cs-rank li { break-inside: avoid; display: grid; grid-template-columns: 28px minmax(0, 1fr) 54px minmax(90px, 1fr) 66px; gap: 10px; align-items: center; padding: 8px 0; border-bottom: 1px solid var(--line-soft, var(--line)); }
+.cs-rank .no { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; background: var(--accent); color: var(--accent-ink); }
+.cs-rank .nm { font-weight: 700; font-size: 13.5px; } .cs-rank .nm span { display: block; font-weight: 400; font-size: 12px; color: var(--ink-soft); }
+.cs-rank .mp { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; }
+@media (max-width: 1000px) { .cs-layout { grid-template-columns: minmax(0, 1fr); } .cs-rank li { grid-template-columns: 28px minmax(0, 1fr) 54px 66px; } .cs-rank li .cs-meter { display: none; } }
+.cs-stack i { display: block; height: 100%; }
+
+/* imported files list: one row per sheet, the file name spans its sheets */
+.cs-files { table-layout: fixed; font-size: 13px; min-width: 980px; }
+.cs-files th, .cs-files td { padding: 4px 10px; white-space: nowrap; vertical-align: middle; }
+.cs-files th:nth-child(1) { width: 17%; } .cs-files th:nth-child(2) { width: 15%; } .cs-files th:nth-child(3) { width: 11%; }
+.cs-files th:nth-child(4) { width: 14%; } .cs-files th:nth-child(5) { width: 8%; } .cs-files th:nth-child(6) { width: 6%; }
+.cs-files th:nth-child(7) { width: 7%; } .cs-files th:nth-child(8) { width: 11%; } .cs-files th:nth-child(9) { width: 9%; } .cs-files th:nth-child(10) { width: 0; padding: 0; }
+.cs-files .cs-name { vertical-align: top; padding-top: 7px; border-right: 1px solid var(--line); white-space: normal; overflow: hidden; }
+.cs-files .cs-fname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.cs-files .cs-cut { overflow: hidden; text-overflow: ellipsis; max-width: 0; }
+/* the round slate key is the shared Classes one (styles.css .row-float .fab): on hover, at the row's right edge; it removes the whole file */
+.cs-files tbody tr:hover > .cs-name { background: transparent; }
+.cs-files .cs-dup td:not(.row-actions) { opacity: .6; }
+.cs-files .cs-skip td { font-size: 12px; }
+.cs-files .chip { padding: 1px 8px; font-size: 12px; }
+.cs-files .chip + .chip { margin-left: 4px; }
+.cs-filters { margin-bottom: 8px; align-items: flex-end; flex-wrap: wrap; }
+.cs-filters .field select { min-width: 150px; max-width: 230px; }
+
+.cs-filters { margin: 0 0 10px; align-items: flex-end; }
+
+/* the report toolbar: the title takes its own row, then the pickers and the Print / Download keys sit on one line and wrap together (the shared .rs-bar grid has only four slots) */
+.rs-bar.cs-bar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 14px; margin-bottom: 14px; }
+.rs-bar.cs-bar h3 { flex: 1 0 100%; margin: 0; }
+.rs-bar.cs-bar .field { flex: 0 1 190px; min-width: 150px; margin-bottom: 0; }
+.rs-bar.cs-bar .field:nth-of-type(3) { flex: 1 1 280px; max-width: 420px; }
+.rs-bar.cs-bar .btn { flex: 0 0 auto; }
+
+/* competencies: the LC tag and the verdict stay on one line, the competency text takes the spare width */
+.rs-t.cs-comp th:nth-child(1), .rs-t.cs-comp td:nth-child(1), .rs-t.cs-comp th:nth-child(6), .rs-t.cs-comp td:nth-child(6) { white-space: nowrap; }
+.rs-t.cs-comp td:nth-child(2) { width: 100%; line-height: 1.4; }
+.rs-t.cs-comp th:nth-child(2) { text-align: left; }
+.rs-t.cs-comp td:nth-child(n+3):not(:nth-child(6)) { white-space: nowrap; }
+
+/* the gear in the top right corner of the report card (same place and key as the Class record's Setup gear); the toolbar leaves room for it */
+.cs-card { position: relative; }
+.cs-gear { position: absolute; top: 16px; right: 16px; z-index: 2; }
+/* .rbtn (styles.css) sets position: relative with the same weight, so the gear fell into the flow, left of the title; three classes keep it in the corner */
+.cs-card .cs-gear.rbtn { position: absolute; top: 16px; right: 16px; }
+.cs-card .rs-bar.cs-bar { padding-right: 48px; }
+@media (max-width: 640px) { .cs-card .rs-bar.cs-bar { padding-right: 0; padding-top: 40px; } }
+
+/* report settings dialog */
+.modal.cs-set { width: min(720px, 100%); }
+.cs-set-sec { padding: 4px 0 14px; border-bottom: 1px solid var(--line); margin-bottom: 14px; }
+.cs-set-sec:last-of-type { border-bottom: 0; margin-bottom: 0; }
+.cs-set-sec h4 { margin: 0 0 4px; font-size: 15px; }
+.cs-set-sec > p.muted { margin: 0 0 8px; font-size: 13px; }
+.cs-set-list { list-style: none; margin: 0 0 8px; padding: 0; max-height: 260px; overflow: auto; border: 1px solid var(--line); border-radius: 10px; }
+.cs-set-list li { display: flex; align-items: center; gap: 10px; padding: 4px 10px; border-bottom: 1px solid var(--line); }
+.cs-set-list li:last-child { border-bottom: 0; }
+.cs-set-list li.off .cs-set-name { color: var(--ink-soft); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--ink-soft) 60%, transparent); }
+.cs-set-move { display: inline-flex; flex: none; }
+.cs-set-move .icon-btn { padding: 3px; color: var(--ink-soft); }
+.cs-set-move .icon-btn:hover:not(:disabled) { color: var(--ink); }
+.cs-set-move .icon-btn:disabled { opacity: .3; }
+.cs-set-name { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 13.5px; }
+.cs-set-name .chip { padding: 1px 8px; font-size: 11.5px; font-weight: 500; }
+.cs-set-grades { display: flex; gap: 14px; flex-wrap: wrap; }
+.cs-set-grades .field { margin-bottom: 8px; min-width: 170px; }
+.cs-set-presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.cs-set-ref { font-size: 12.5px; }
+.cs-set-group { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-top: 10px; background: var(--surface-2); }
+.cs-set-ghead { display: flex; align-items: flex-end; gap: 10px; justify-content: space-between; }
+.cs-set-ghead .field { flex: 1; margin-bottom: 8px; }
+.cs-set-parts { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 4px 12px; margin: 2px 0 8px; font-size: 13px; }
+
+/* the Imported files bars keep their own flex layout. Another page's stylesheet (resultsCompact.css: .rs-bar as a 4-column grid) stays loaded after
+   you have visited Test Results, Builder or a saved result, and it squeezed the Import key into 110px and the filters into the grid; two classes win over it. */
+.rs-bar.cs-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px; margin-bottom: 14px; }
+.rs-bar.cs-top .btn { flex: 0 0 auto; grid-column: auto; }
+.rs-bar.cs-filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 14px; margin: 0 0 12px; }
+.rs-bar.cs-filters .field { flex: 0 1 230px; min-width: 150px; max-width: 230px; margin-bottom: 0; }
+.rs-bar.cs-filters .field select { width: 100%; min-width: 0; max-width: none; }
+.rs-bar.cs-filters .btn { flex: 0 0 auto; grid-column: auto; }

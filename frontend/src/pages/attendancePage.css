@@ -1,0 +1,55 @@
+/* ecrprev S3: attendance record (SF2). Same card, table-wrap, chip and summary table as the class record. */
+.att-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin-bottom: 10px; }
+.att-bar .field { min-width: 180px; }
+.att-bar .chips { margin: 0 0 14px; }
+.att-ask { border: 1px solid var(--pencil); border-radius: 10px; padding: 8px 12px; font-size: 14px; margin: 0 0 10px; }
+.att-wrap { margin-top: 6px; }
+.att-table { border-collapse: separate; border-spacing: 0; font-size: 13px; }
+.att-table th, .att-table td { padding: 2px; text-align: center; border-right: 1px solid var(--line); }
+.att-table thead { position: sticky; top: 0; z-index: 3; background: var(--surface-2); }
+.att-table thead th { position: static; white-space: nowrap; }
+.att-table th.att-name, .att-table td.att-name { position: sticky; left: 0; z-index: 1; text-align: left; white-space: nowrap; background: var(--surface); min-width: 170px; max-width: 230px; overflow: hidden; text-overflow: ellipsis; padding-left: 10px; }
+.att-table th.att-name { z-index: 2; background: var(--surface-2); }
+.att-table tr.att-band td { background: var(--surface-2); font-weight: 700; font-size: 12px; text-align: left; padding-left: 10px; }
+.att-table .att-d, .att-table .att-wd, .att-table .att-c { width: 32px; min-width: 32px; }
+.att-table .alt { background: color-mix(in srgb, var(--accent) 5%, transparent); }
+.att-table .off { background: repeating-linear-gradient(135deg, var(--surface-2), var(--surface-2) 4px, transparent 4px, transparent 8px); color: var(--ink-soft); }
+.att-table .att-wd { font-size: 11px; color: var(--ink-soft); font-weight: 600; }
+.att-table .att-tot { min-width: 48px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.att-day { all: unset; box-sizing: border-box; display: block; width: 100%; cursor: pointer; font-size: 12px; font-weight: 700; padding: 3px 0; border-radius: 6px; color: var(--ink); }
+.att-day:hover:not(:disabled), .att-day:focus-visible { background: color-mix(in srgb, var(--accent) 12%, transparent); outline: 2px solid var(--accent); outline-offset: 0; }
+.att-day:disabled { cursor: default; }
+.att-m { box-sizing: border-box; width: 28px; height: 26px; font: inherit; font-weight: 700; font-size: 12px; color: var(--ink); text-align: center; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; padding: 0; }
+.att-m:disabled { cursor: default; }
+.att-m:focus-visible { outline: 3px solid var(--edge-gold); outline-offset: 0; border-color: var(--accent); }
+.att-m.A { background: color-mix(in srgb, var(--red) 16%, transparent); border-color: var(--red); }
+.att-m.L { background: color-mix(in srgb, var(--pencil) 26%, transparent); border-color: var(--pencil); }
+.att-legend { margin-top: 8px; }
+.att-sum { margin-top: 14px; max-width: 560px; }
+@media screen and (max-width: 640px) {
+  .att-bar .field { min-width: 0; flex: 1 1 140px; }
+  .att-table th.att-name, .att-table td.att-name { min-width: 120px; max-width: 140px; }
+}
+
+/* attset S1: gear, clickable names, status tag */
+.att-table .att-who { all: unset; box-sizing: border-box; display: flex; align-items: center; gap: 6px; max-width: 100%; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.att-table .att-who:hover, .att-table .att-who:focus-visible { text-decoration: underline; }
+.att-table .att-who:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.att-tag { flex: none; padding: 0 6px; border-radius: 999px; border: 1px solid var(--pencil); font-size: 10px; font-weight: 700; text-transform: none; }
+
+/* ecrprev S7: filters (class, month, chips) stay on the left; every button is pinned to the right, level with the selects. */
+.att-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 14px auto; }
+@media (max-width: 640px) { .att-actions { margin-left: 0; width: 100%; justify-content: flex-end; } }
+
+/* ecrprev S7b: the "Saved" chip sits with the buttons (no extra row above the card that pushed the grid down), and the school-days chips are centred on the selects. */
+.att-actions .chip { margin: 0; }
+
+/* ecrprev S7c: same card layout as the class record: gear in the card corner, buttons right on the first row, chips right on the second row, plain learner names. */
+.att-card .att-bar { padding-right: 48px; }
+/* the chips row: its own flex row (not .rec-tabs, whose space-between put a lone chip on the left when the class record's CSS loaded after this one) */
+.att-card .att-sub { display: flex; flex-wrap: wrap; justify-content: flex-end; margin: 0 0 10px; }
+.att-card .att-sub .chips { margin: 0; justify-content: flex-end; }
+@media (max-width: 640px) { .att-card .att-bar { padding-right: 0; padding-top: 40px; } }
+
+/* attendance S8: the Saved chip is gone from the buttons; Import / Download / Preview wrap together at the right like the class record. */
+.att-actions .btn { margin: 0; }

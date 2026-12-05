@@ -1,0 +1,31 @@
+/* avatar A1: Dong, the clock companion. Layout. */
+.dong { display: block; flex: none; overflow: visible; }
+
+/* avatar A3: on the dark theme the slate arms, legs and feet get a silver edge (slate alone is about 1:1 there). */
+.dong .dong-edge { display: none; }
+:root[data-theme='dark'] .dong .dong-edge { display: inline; }
+:root[data-theme='dark'] .dong .dong-foot { stroke: var(--silver-lo); stroke-width: 1.2; }
+
+/* avatar A2: motion. Dong is still by default; every rule below needs data-motion="on" (lib/dongLife.js decides). */
+.dong .dong-lids { transform-origin: 60px 42px; }
+.dong .dong-marker, .dong .dong-ride { transform-origin: 60px 60px; }
+.dong .dong-wave { transform-origin: 112px 68px; }
+.dong .dong-pulse { transform-box: fill-box; transform-origin: center; }   /* the shoulder */
+.dong[data-motion='on'] .dong-follow { transition: transform .12s ease-out; }
+.dong[data-motion='on'] .dong-ride { transition: transform .25s linear; }   /* A6: the progress marker glides between two counts */
+.dong[data-motion='on'][data-blink] .dong-lids { transform: scaleY(.12); }
+.dong[data-motion='on'] .dong-tick { animation: dong-turn 60s steps(60) infinite; }
+.dong[data-motion='on'] .dong-fast { animation: dong-turn 1.1s linear infinite; }    /* same pace as kw-m-work */
+.dong[data-motion='on'] .dong-wave { animation: dong-wave 4s ease-in-out infinite; }
+.dong[data-motion='on'] .dong-bob { animation: dong-bob 3.2s ease-in-out infinite; }
+/* avatar A8: one-time touches. The shine sweeps over the dial once (happy); the marker glows once (worry). */
+.dong[data-motion='on'] .dong-shine { animation: dong-shine 1.1s ease-out .3s 1 both; }
+.dong[data-motion='on'] .dong-pulse { animation: dong-pulse 1.2s ease-out .4s 1; }
+@keyframes dong-shine { from { transform: translateX(-10px); } to { transform: translateX(135px); } }
+@keyframes dong-pulse { 0%, 100% { transform: scale(1); } 40% { transform: scale(1.9); } }
+@keyframes dong-turn { to { transform: rotate(360deg); } }
+@keyframes dong-wave { 0%, 52%, 100% { transform: rotate(0deg); } 62% { transform: rotate(-12deg); } 72% { transform: rotate(8deg); } 82% { transform: rotate(-12deg); } 92% { transform: rotate(4deg); } }
+@keyframes dong-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.5px); } }
+/* Only animation and transition are switched off here. "transform: none" would also undo the SVG transform attributes (K2 on the belly, the eyes) and the progress marker. */
+@media (prefers-reduced-motion: reduce) { .dong * { animation: none !important; transition: none !important; } }
+@media print { .dong * { animation: none !important; transition: none !important; } }

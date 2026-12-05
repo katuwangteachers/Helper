@@ -1,0 +1,161 @@
+/* lively L3: the sign-in scenery and the colours of the stage. Tokens only in the drawing; the palettes live HERE, one block per mood.
+   .auth-stage[data-mood] sets the --scene-* tokens for the scene AND the clock text, so text always sits on a sky it was tested against.
+   Dark theme forces the calm night palette. Only transform and opacity ever move. */
+.auth-stage {
+  /* day is the default; the other moods override it */
+  --scene-sky-top: #BFE3F5; --scene-sky-bot: #EAF6FB; --scene-ink: #1E262C; --scene-ink-soft: #3B474F; --scene-accent: #6B5200;
+  --scene-sun: #F6C945; --scene-sun-o: 1; --scene-sun-x: 1260px; --scene-sun-y: 170px; --scene-moon: #F3EEDC; --scene-moon-shade: #D5CFB8; --scene-moon-o: 0; --scene-star-o: 0;
+  --scene-cloud: #FFFFFF; --scene-cloud-o: .9;
+  --scene-hill-far: #9CC6A0; --scene-hill-near: #6FA67A; --scene-ground: #5E9467;
+  --scene-wall: #F2E8CF; --scene-roof: #2C5FB3; --scene-win: #8FB8D8; --scene-door: #5B3A2E;
+  --scene-trunk: #6B4A36; --scene-leaf: #3F7D4E; --scene-pole: #7B8790; --scene-flag: #D4AF37; --scene-bird: #3B474F;
+  --scene-flag-blue: #0038A8; --scene-flag-red: #CE1126; --scene-flag-white: #FFFFFF; --scene-skin: #E2B48F;
+  --scene-shadow-x: 64px; --scene-shadow-o: .2; --scene-haze-o: .5;
+  --scene-lamp: #FFD98A; --scene-lamp-o: 0;
+}
+.auth-stage[data-mood='dawn'] {
+  --scene-sky-top: #E7C9DD; --scene-sky-bot: #FBE6D0; --scene-ink: #1E262C; --scene-ink-soft: #3B474F; --scene-accent: #6B5200;
+  --scene-sun: #F4A261; --scene-sun-o: 1; --scene-sun-x: 330px; --scene-sun-y: 560px; --scene-moon: #F3EEDC; --scene-moon-shade: #D5CFB8; --scene-moon-o: 0; --scene-star-o: 0;
+  --scene-cloud: #FFF1F0; --scene-cloud-o: .85;
+  --scene-hill-far: #B7A9C9; --scene-hill-near: #8FA58F; --scene-ground: #7C9B7E;
+  --scene-wall: #EFDCCB; --scene-roof: #4B69A8; --scene-win: #C9B5C7; --scene-door: #6A4638;
+  --scene-trunk: #6B4A36; --scene-leaf: #5A8A63; --scene-pole: #8A8F9A; --scene-flag: #D4AF37; --scene-bird: #4A4458;
+  --scene-shadow-x: 160px; --scene-shadow-o: .16; --scene-haze-o: .7; --scene-lamp-o: .55;
+}
+.auth-stage[data-mood='golden'] {
+  --scene-sky-top: #F4C48A; --scene-sky-bot: #FCE3B8; --scene-ink: #1E262C; --scene-ink-soft: #3B474F; --scene-accent: #5E4700;
+  --scene-sun: #F08A3C; --scene-sun-o: 1; --scene-sun-x: 1330px; --scene-sun-y: 540px; --scene-moon: #F3EEDC; --scene-moon-shade: #D5CFB8; --scene-moon-o: 0; --scene-star-o: 0;
+  --scene-cloud: #FFE2BA; --scene-cloud-o: .85;
+  --scene-hill-far: #C4A079; --scene-hill-near: #8E8A55; --scene-ground: #7A7A48;
+  --scene-wall: #F0D8B0; --scene-roof: #34559A; --scene-win: #F5C26B; --scene-door: #5B3A2E;
+  --scene-trunk: #6B4A36; --scene-leaf: #6B7F3C; --scene-pole: #8A8F9A; --scene-flag: #D4AF37; --scene-bird: #5A3E2B;
+  --scene-shadow-x: 10px; --scene-shadow-o: .26; --scene-haze-o: .55; --scene-lamp-o: .35;
+}
+.auth-stage[data-mood='night'],
+:root[data-theme='dark'] .auth-stage {
+  --scene-sky-top: #0F1A2E; --scene-sky-bot: #2A3B5E; --scene-ink: #F4F1E8; --scene-ink-soft: #C9D3DE; --scene-accent: #F1D77A;
+  --scene-sun: #F6C945; --scene-sun-o: 0; --scene-sun-x: 1260px; --scene-sun-y: 170px; --scene-moon: #F3EEDC; --scene-moon-shade: #D5CFB8; --scene-moon-o: 1; --scene-star-o: .9;
+  --scene-cloud: #5C6F94; --scene-cloud-o: .35;
+  --scene-hill-far: #1F2F4A; --scene-hill-near: #17243A; --scene-ground: #121D2F;
+  --scene-wall: #2B3A57; --scene-roof: #1D2F55; --scene-win: #F1D77A; --scene-door: #121C2E;
+  --scene-trunk: #231D1A; --scene-leaf: #1B3A33; --scene-pole: #8A97A6; --scene-flag: #D4AF37; --scene-bird: #C9D3DE;
+  --scene-flag-blue: #1B3A7A; --scene-flag-red: #8C1B2C; --scene-flag-white: #D3D8E3;
+  --scene-shadow-x: 100px; --scene-shadow-o: .3; --scene-haze-o: .22; --scene-lamp-o: 1;
+}
+
+/* the drawing: a full-page layer behind everything (fixed, so a tall card scrolls over it) */
+.auth-scene { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; background: linear-gradient(to bottom, var(--scene-sky-top), var(--scene-sky-bot)); }
+.login-scene { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.ls-stars circle { fill: var(--scene-moon); }
+.ls-stars { opacity: var(--scene-star-o); }
+.ls-sun { transform: translate(var(--scene-sun-x), var(--scene-sun-y)); opacity: var(--scene-sun-o); }
+.ls-sun circle { fill: var(--scene-sun); }
+.ls-sun .ls-sun-glow { fill: url(#ls-g-sun); }
+.ls-moon { transform: translate(var(--scene-moon-x, 1260px), var(--scene-moon-y, 170px)); opacity: var(--scene-moon-o); }
+.ls-moon circle { fill: var(--scene-moon); }
+.ls-moon .ls-crater { fill: var(--scene-moon-shade); }
+.ls-moon .ls-moon-dark { fill: var(--scene-moon-shade); opacity: .22; } /* the unlit part: a faint disc, so a thin crescent still reads as a moon */
+.ls-cloud { opacity: var(--scene-cloud-o); }
+.ls-cloud ellipse { fill: var(--scene-cloud); }
+.ls-far { fill: url(#ls-g-far); }
+.ls-near { fill: url(#ls-g-near); }
+.ls-ground { fill: url(#ls-g-ground); }
+.ls-wall { fill: url(#ls-g-wall); }
+.ls-roof { fill: var(--scene-roof); }
+.ls-win { fill: var(--scene-win); }
+.ls-door { fill: var(--scene-door); }
+.ls-pole { fill: var(--scene-pole); }
+.ls-finial, .ls-pf-gold { fill: var(--scene-flag); }
+.ls-pf-blue { fill: var(--scene-flag-blue); }
+.ls-pf-red { fill: var(--scene-flag-red); }
+.ls-pf-white { fill: var(--scene-flag-white); }
+/* the school flag: up from the Monday raising to the Friday retreat, down on the weekend. Raising and lowering take 20 s (transform only);
+   when it is down it sits at the foot of the pole and is hidden. Calm and "reduce motion" make the change instant (authMotion.css). */
+.ls-flag-rise { transform: translateY(0); opacity: 1; transition: transform 20s linear; }
+.auth-stage[data-flag='down'] .ls-flag-rise { transform: translateY(236px); opacity: 0; transition: transform 20s linear, opacity .3s linear 19.7s; }
+.ls-trunk { fill: var(--scene-trunk); }
+.ls-fall { fill: var(--scene-leaf); opacity: 0; }
+.ls-kid-head { fill: var(--scene-skin); }
+.ls-kid-body { fill: var(--scene-flag-white); }
+.ls-leg { fill: var(--scene-roof); }
+.ls-leaf { fill: var(--scene-leaf); }
+
+/* lively L8: depth. Far things are paler (mist), near things darker; light falls from the side the sun is on; shade under the eave and on the roof. Tokens and black only. */
+.ls-s-far-a { stop-color: var(--scene-hill-far); } .ls-s-far-b { stop-color: color-mix(in srgb, var(--scene-hill-far) 55%, var(--scene-sky-bot)); }
+.ls-s-near-a { stop-color: var(--scene-hill-near); } .ls-s-near-b { stop-color: color-mix(in srgb, var(--scene-hill-near) 80%, black); }
+.ls-s-ground-a { stop-color: var(--scene-ground); } .ls-s-ground-b { stop-color: color-mix(in srgb, var(--scene-ground) 75%, black); }
+.ls-s-wall-a { stop-color: var(--scene-wall); } .ls-s-wall-b { stop-color: color-mix(in srgb, var(--scene-wall) 80%, black); }
+.ls-s-haze-a { stop-color: var(--scene-sky-bot); stop-opacity: 0; } .ls-s-haze-b { stop-color: var(--scene-sky-bot); stop-opacity: var(--scene-haze-o); }
+.ls-s-dusk-a { stop-color: black; stop-opacity: 0; } .ls-s-dusk-b { stop-color: black; stop-opacity: .26; }
+.ls-s-sun-a { stop-color: var(--scene-sun); stop-opacity: .6; } .ls-s-sun-b { stop-color: var(--scene-sun); stop-opacity: 0; }
+.ls-mtn { fill: color-mix(in srgb, var(--scene-hill-far) 45%, var(--scene-sky-bot)); }
+.ls-cone { fill: color-mix(in srgb, var(--scene-hill-far) 58%, var(--scene-sky-bot)); }
+.ls-treeline ellipse { fill: color-mix(in srgb, var(--scene-leaf) 40%, var(--scene-hill-far)); }
+.ls-haze { fill: url(#ls-g-haze); }
+.ls-dusk { fill: url(#ls-g-dusk); }
+.ls-walkway { fill: color-mix(in srgb, var(--scene-ground) 55%, var(--scene-wall)); opacity: .75; }
+.ls-shadow { fill: black; opacity: var(--scene-shadow-o); transform: translateX(calc(var(--scene-shadow-x) - 100px)); }
+.ls-ksh { transform: none; }
+.ls-found, .ls-trunk-shade { fill: black; opacity: .2; }
+.ls-eave { fill: black; opacity: .22; }
+.ls-roofshade { fill: black; opacity: .14; }
+.ls-frame { fill: color-mix(in srgb, var(--scene-wall) 58%, black); }
+.ls-step { fill: color-mix(in srgb, var(--scene-wall) 82%, black); }
+.ls-leaf-lo { fill: color-mix(in srgb, var(--scene-leaf) 76%, black); }
+.ls-leaf-hi { fill: color-mix(in srgb, var(--scene-leaf) 76%, white); opacity: .6; }
+.ls-shrub { fill: color-mix(in srgb, var(--scene-leaf) 60%, black); }
+
+/* lively L9: lamps, fence and gate, school details, bench, hedges, fireflies, pupils, guard. Tokens only; lamps glow by --scene-lamp-o (dawn, golden, night). */
+.ls-s-lamp-a { stop-color: var(--scene-lamp); stop-opacity: .7; } .ls-s-lamp-b { stop-color: var(--scene-lamp); stop-opacity: 0; }
+.ls-lpole { fill: color-mix(in srgb, var(--scene-pole) 70%, black); }
+.ls-lhead { fill: color-mix(in srgb, var(--scene-pole) 55%, black); }
+.ls-lglow { fill: url(#ls-g-lamp); opacity: var(--scene-lamp-o); }
+.ls-bulb { fill: var(--scene-lamp); opacity: calc(.35 + .65 * var(--scene-lamp-o)); }
+.ls-pool { fill: var(--scene-lamp); opacity: calc(var(--scene-lamp-o) * .3); }
+.ls-pickets { fill: color-mix(in srgb, var(--scene-wall) 70%, white); }
+.ls-rail { fill: color-mix(in srgb, var(--scene-wall) 70%, black); }
+.ls-gpost { fill: color-mix(in srgb, var(--scene-wall) 55%, black); }
+.ls-lock { fill: var(--scene-flag); opacity: 0; transition: opacity .6s linear; }
+.auth-stage[data-gate='closed'] .ls-lock { opacity: 1; }
+.ls-gl { transform-box: fill-box; transition: transform 2.5s ease-in-out; }
+.ls-gl-l { transform-origin: 0% 50%; } .ls-gl-r { transform-origin: 100% 50%; }
+.auth-stage[data-gate='open'] .ls-gl { transform: scaleX(.12); }
+.ls-mull { fill: none; stroke: color-mix(in srgb, var(--scene-wall) 58%, black); stroke-width: 2; }
+.ls-sill { fill: color-mix(in srgb, var(--scene-wall) 70%, white); }
+.ls-dline { fill: none; stroke: color-mix(in srgb, var(--scene-door) 60%, black); stroke-width: 2; }
+.ls-knob { fill: none; stroke: var(--scene-flag); stroke-width: 2.4; stroke-linecap: round; }
+.ls-plate { fill: var(--scene-roof); }
+.ls-ridge { fill: color-mix(in srgb, var(--scene-roof) 70%, white); }
+.ls-hedge { fill: color-mix(in srgb, var(--scene-leaf) 80%, black); }
+.ls-seat { fill: color-mix(in srgb, var(--scene-trunk) 80%, white); }
+.ls-legs { fill: none; stroke: color-mix(in srgb, var(--scene-trunk) 70%, black); stroke-width: 4; }
+.ls-ff { fill: var(--scene-lamp); }
+.ls-fireflies { opacity: var(--scene-star-o); }
+.ls-hair { fill: color-mix(in srgb, var(--scene-trunk) 55%, black); }
+.ls-bag { fill: var(--scene-flag-red); }
+.ls-guard .ls-kid-body { fill: var(--scene-roof); }
+.ls-guard .ls-hair { fill: color-mix(in srgb, var(--scene-roof) 70%, black); }
+.ls-lantern { fill: var(--scene-lamp); }
+/* guard: curfew only; pupils fade in and out with the hour */
+.ls-guard { opacity: 0; transition: opacity 1.5s linear; }
+.auth-stage[data-curfew='on'] .ls-guard { opacity: 1; }
+.ls-wk { transition: opacity 1.5s linear; }
+.auth-stage[data-walkers='0'] .ls-wk, .auth-stage[data-walkers='1'] .ls-wk2, .auth-stage[data-walkers='1'] .ls-wk3, .auth-stage[data-walkers='2'] .ls-wk3 { opacity: 0; }
+
+/* very slow drift, parallax by CSS only (no scripts, no mouse): far things move least */
+.ls-c1 { animation: ls-drift 90s linear -30s infinite; }
+.ls-c2 { animation: ls-drift 130s linear -80s infinite; }
+.ls-c3 { animation: ls-drift 70s linear -10s infinite; }
+.ls-c4 { animation: ls-drift 110s linear -50s infinite; }
+.ls-c5 { animation: ls-drift 100s linear -75s infinite; }
+.ls-far { animation: ls-sway-far 100s ease-in-out infinite alternate; }
+.ls-near { animation: ls-sway-near 60s ease-in-out infinite alternate; }
+.ls-treeline { animation: ls-sway-far 100s ease-in-out infinite alternate; }
+@keyframes ls-drift { from { transform: translateX(-300px); } to { transform: translateX(1900px); } }
+@keyframes ls-sway-far { from { transform: translateX(-40px); } to { transform: translateX(40px); } }
+@keyframes ls-sway-near { from { transform: translateX(-60px); } to { transform: translateX(60px); } }
+
+/* narrow windows: a quiet backdrop (sky, hills, ground only); the card never moves */
+@media (max-width: 520px) { .ls-school, .ls-tree, .ls-c2, .ls-c3, .ls-c4, .ls-c5, .ls-walkers, .ls-fence, .ls-guard, .ls-fireflies { display: none; } }
+@media (prefers-reduced-motion: reduce) { .ls-cloud, .ls-hill { animation: none !important; } }
+@media print { .auth-scene { display: none; } .ls-cloud, .ls-hill { animation: none !important; } }

@@ -1,0 +1,11 @@
+/* Premium emblem (plan "license" T5). Brand gold tokens only; the outline follows the theme so it reads in light and dark. */
+.prem-emblem { display: inline-block; vertical-align: middle; flex: none; }
+.prem-emblem .pe-shield { stroke: var(--ink); stroke-width: 2.2; stroke-linejoin: round; }
+.prem-emblem .pe-crown, .prem-emblem .pe-base { fill: var(--accent-ink); stroke: var(--ink); stroke-width: 1; stroke-linejoin: round; }
+.prem-emblem .pe-crown { fill: var(--paper, #fff); }
+.prem-emblem .pe-base { fill: var(--ink); }
+.prem-chip { display: inline-flex; align-items: center; gap: 6px; border-color: var(--gold); color: var(--ink); }
+.prem-chip .prem-emblem { margin-left: -4px; }
+.prem-emblem .pe-star { fill: var(--ink); }
+.side-brand { display: inline-flex; align-items: center; gap: 6px; }
+.sidebar.collapsed .side-emblem { display: none; }

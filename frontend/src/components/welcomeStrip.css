@@ -1,0 +1,5 @@
+/* lively L5: the welcome line sits on the card's own surface (a pill), so it reads on every sky. Tokens only. */
+.auth-welcome { width: fit-content; max-width: min(440px, 100%); margin: 14px auto 0; padding: 8px 16px; text-align: center; font-size: 13px; line-height: 1.4; color: var(--ink-soft); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; }
+.auth-stage .auth-main { align-content: start; }
+@media (max-width: 520px) { .auth-welcome { border-radius: 12px; } }
+@media print { .auth-welcome { display: none; } }

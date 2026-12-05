@@ -1,0 +1,32 @@
+KATUWANG - WINDOWS QUICK START
+==============================
+
+Install and open the app
+------------------------
+1. Save Katuwang.zip somewhere you can find it, such as Downloads.
+2. In File Explorer, right-click Katuwang.zip and choose "Extract All...".
+   Choose a normal folder you can write to, such as Documents. Do not run
+   Katuwang.exe from inside the ZIP.
+3. Open the extracted Katuwang folder. Keep Katuwang.exe and the data folder
+   together; do not move or rename either one.
+4. Double-click Katuwang.exe. Katuwang opens in an app window. Microsoft Edge,
+   Google Chrome, or Brave must be installed.
+5. When finished, close the Katuwang app window. This also stops the app.
+
+Your records and backups
+------------------------
+Katuwang keeps its records in the data folder beside Katuwang.exe. Keep the
+whole Katuwang folder in a place you can write to, such as Documents; avoid
+protected locations such as Program Files.
+
+To move Katuwang to another computer, close the app and copy the whole
+Katuwang folder. To make a manual backup, close the app and copy the data
+folder to a safe place. Do not edit or rename files inside data. You can also
+use the app's built-in backup feature.
+
+If Windows Firewall asks, only allow access on private networks if you want
+to connect to Katuwang from another device on your home or school network.
+
+This ZIP contains Katuwang.exe, this guide, the data folder, and third-party
+software notices. Keep the folder contents together when using or moving the
+app.

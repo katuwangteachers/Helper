@@ -1,0 +1,5 @@
+/* brandtheme S6: busy mark (BrandLogo motion="work" beside a line of text) */
+.busy-mark { display: inline-flex; align-items: center; gap: 10px; color: var(--ink-soft); font-size: 14px; }
+.busy-mark .kw-logo { flex: none; }
+.busy-mark.on-block { display: flex; margin: 10px 0 4px; }
+@media print { .busy-mark { display: none; } }

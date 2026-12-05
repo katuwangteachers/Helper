@@ -1,0 +1,20 @@
+.drop { border: 2px dashed var(--line-field); border-radius: var(--radius); padding: 16px; text-align: center; background: var(--sunk); transition: border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease); }
+.drop.gap { margin-top: 14px; }
+.drop.compact { padding: 12px 16px; }
+.drop.over { border-color: var(--edge-gold); background: color-mix(in srgb, var(--pencil) 18%, var(--sunk)); }
+.drop-main { margin: 0 0 6px; font-size: 15px; }
+.drop-hint { margin: 0; font-size: 13px; }
+.import-file { margin: 12px 0 4px; }
+.paste-box { margin-top: 12px; }
+.paste-box summary { cursor: pointer; color: var(--ink-soft); margin-bottom: 8px; }
+.warn-line { color: var(--red); margin: 8px 0 0; font-size: 14px; }
+/* several class files at once (Add class): each row is a small card; its fields are the app's own .field wells */
+.batch-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; max-height: 44vh; overflow: auto; padding: 2px; }
+.batch-list li { border: 1px solid var(--line-card); border-radius: var(--radius); padding: 12px; background: var(--surface); box-shadow: var(--e1), var(--hl); }
+.batch-list li.bad { border-color: var(--red); }
+.batch-top { display: flex; justify-content: space-between; gap: 12px; align-items: center; font-size: 15px; }
+.batch-top > span { min-width: 0; overflow-wrap: anywhere; }
+.batch-top .linklike { flex: none; font-size: 14px; font-weight: 600; }
+.batch-fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.2fr); gap: 10px; margin-top: 10px; align-items: start; }
+.batch-fields .field { margin: 0; min-width: 0; }
+@media (max-width: 640px) { .batch-fields { grid-template-columns: 1fr; } }

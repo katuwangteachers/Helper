@@ -1,0 +1,126 @@
+/* Check page (s15) */
+.check-layout { display: grid; grid-template-columns: minmax(320px, 430px) minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 860px) { .check-layout { grid-template-columns: 1fr; } }
+.check-drop { position: relative; display: block; margin-top: 14px; border: 0; border-radius: var(--radius); padding: 20px 18px; text-align: center; cursor: pointer; color: var(--line); }
+.check-drop > :not(svg) { color: var(--ink); position: relative; }
+.check-drop .muted { color: var(--ink-soft, inherit); }
+/* the dashed border is an SVG so it always draws on all four sides */
+.check-drop-line { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.check-drop-line rect { width: calc(100% - 2px); height: calc(100% - 2px); fill: none; stroke: currentColor; stroke-width: 2; stroke-dasharray: 7 6; }
+.check-drop:hover, .check-drop:focus-visible, .check-drop.over { color: var(--edge-gold); }
+.check-drop.over { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.check-drop input { display: none; }
+.check-layout > .card { min-width: 0; }
+.check-list { list-style: none; margin: 12px 0 0; padding: 0 4px 0 0; display: grid; gap: 10px; max-height: min(64vh, 560px); overflow-y: auto; overflow-x: hidden; }
+.check-list > li { display: grid; gap: 8px; min-width: 0; border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; background: var(--surface, transparent); }
+.check-list > li.on { border-color: var(--edge-gold); box-shadow: 0 0 0 1px var(--edge-gold) inset; background: var(--surface-2, var(--surface)); }
+.check-item { display: grid; gap: 6px; width: 100%; min-width: 0; text-align: left; border: 0; border-radius: 0; padding: 0; background: transparent; box-shadow: none; color: inherit; font: inherit; font-size: 15px; line-height: 1.35; cursor: pointer; }
+.check-item:disabled { cursor: default; opacity: .75; }
+.check-item .ck-title { font-size: 16px; font-weight: 700; color: var(--ink); overflow-wrap: anywhere; }
+.check-item .ck-sub { font-size: 13px; color: var(--ink-soft); overflow-wrap: anywhere; }
+.check-item .ck-sub:empty { display: none; }
+.check-item .ck-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.check-item .chip { white-space: normal; font-size: 13.5px; padding: 3px 10px; }
+.check-item .chip.ck-score { font-weight: 700; font-size: 15px; color: var(--ink); border-color: var(--edge-gold); }
+.check-view canvas { width: 100%; max-width: min(100%, 880px); height: auto; display: block; margin-left: auto; margin-right: auto; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
+.check-flags { margin: 8px 0; padding-left: 18px; }
+
+/* s15b: what the QR code says */
+.check-qr { margin: 4px 0 8px; display: grid; gap: 6px; }
+.check-qr .print-warn { margin: 0; }
+
+/* s16: score and answers read */
+.check-score { margin: 4px 0 10px; display: grid; gap: 8px; }
+.check-score .print-warn { margin: 0; }
+.check-total b { font-size: 34px; line-height: 1; }
+.check-total span { font-size: 18px; color: var(--ink-soft, inherit); }
+.check-total small { color: var(--ink-soft, inherit); margin-left: 6px; }
+.check-answers summary { cursor: pointer; font-weight: 600; }
+.check-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(54px, 1fr)); gap: 4px; margin-top: 8px; }
+.check-cell { display: flex; flex-direction: column; align-items: stretch; gap: 1px; border: 1px solid var(--line); border-radius: 8px; padding: 3px 7px; font-weight: 600; font-size: 13px; }
+.check-cell i { font-style: normal; font-weight: 400; font-size: 11px; color: var(--ink-soft, inherit); min-width: 16px; }
+.check-cell.good { border-color: var(--good); background: color-mix(in srgb, var(--good) 12%, transparent); }
+.check-cell.bad { border-color: var(--red); background: color-mix(in srgb, var(--red) 12%, transparent); }
+.check-cell.warn { border-color: var(--warn); background: color-mix(in srgb, var(--warn) 16%, transparent); }
+.check-cell.void { opacity: .5; }
+
+/* s17: batch progress, whose paper, saving, missing learners */
+.check-progress { display: flex; align-items: center; gap: 10px; margin: 10px 0 4px; }
+.check-progress progress { flex: 1; height: 10px; accent-color: var(--accent); }
+.check-list > li .check-note { margin: 0; }
+.check-note { margin: 4px 2px 6px; display: grid; gap: 6px; font-size: 14px; }
+.check-note .print-warn { margin: 0; }
+.check-note.ok { color: var(--good); font-weight: 600; margin: 4px 2px 8px; }
+.check-who { display: grid; gap: 4px; font-weight: 600; }
+.check-who .combo input { padding: 6px 56px 6px 10px; width: 100%; }
+.check-missing { margin-top: 14px; }
+.check-missing summary { cursor: pointer; font-weight: 600; }
+
+/* s19: fix a reading by tapping */
+.check-cell { background: transparent; color: inherit; font-family: inherit; cursor: pointer; text-align: left; }
+.check-cell.sel { outline: 2px solid var(--ink); outline-offset: 1px; }
+.check-cell.fixed { box-shadow: inset 0 0 0 2px rgba(110, 70, 190, 0.7); }
+.check-fix { display: grid; gap: 6px; border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; }
+.check-fix-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* s19b: place the corners by hand */
+/* s35: the box takes the shape of the photo (tall photo = tall box), so the sheet is never stretched */
+.corner-box { position: relative; width: min(100%, calc(62vh * var(--ar, 1))); margin: 8px auto; touch-action: none; user-select: none; background: #000; border-radius: 8px; overflow: hidden; }
+.corner-box img { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.corner-line { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.corner-line polygon { fill: rgba(212, 175, 55, 0.14); stroke: var(--gold); stroke-width: 2; }
+.corner-h { position: absolute; transform: translate(-50%, -50%); width: 34px; height: 34px; border-radius: 50%; border: 2px solid #fff; background: var(--gold); color: #1E262C; font: 700 14px/1 inherit; cursor: grab; padding: 0; touch-action: none; }
+.corner-h:focus-visible { outline: 3px solid var(--edge-gold); }
+@media (pointer: coarse) { .corner-h { width: 44px; height: 44px; } }
+.check-hand { margin: 0; justify-self: start; }
+/* s19c: found by itself + flat preview beside the photo */
+.corner-note { margin: 4px 0; padding: 6px 10px; border-radius: 8px; font-size: 0.92em; background: color-mix(in srgb, var(--good) 10%, transparent); }
+.corner-note.guessed, .corner-note.none { background: color-mix(in srgb, var(--warn) 16%, transparent); }
+.corner-wrap { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-items: start; }
+.corner-flat { margin: 8px auto; width: min(100%, 320px); text-align: center; }
+.corner-flat canvas { display: block; width: 100%; height: auto; max-height: 62vh; background: #f4f1e8; border: 1px solid var(--line); border-radius: 8px; object-fit: contain; }
+.corner-flat canvas[width="0"] { display: none; }
+.corner-flat figcaption { margin-top: 4px; font-size: 0.88em; }
+@media (min-width: 900px) { .corner-wrap { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); } .corner-wrap .corner-box { margin: 8px 0; } }
+
+/* s18: phone camera */
+.check-buttons { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 14px; }
+.check-buttons .btn { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; }
+.check-buttons + .check-drop { margin-top: 10px; }
+.cam-box { position: relative; width: 100%; background: #000; border-radius: 10px; overflow: hidden; aspect-ratio: 3 / 4; max-height: 66vh; margin: 8px auto; }
+.cam-box video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cam-box.flash::after { content: ''; position: absolute; inset: 0; background: #fff; opacity: .55; }
+.cam-guide { position: absolute; inset: 6% 12%; pointer-events: none; }
+.cam-guide i { position: absolute; width: 34px; height: 34px; border: 0 solid var(--gold); }
+.cam-guide i:nth-child(1) { left: 0; top: 0; border-width: 4px 0 0 4px; border-top-left-radius: 8px; }
+.cam-guide i:nth-child(2) { right: 0; top: 0; border-width: 4px 4px 0 0; border-top-right-radius: 8px; }
+.cam-guide i:nth-child(3) { right: 0; bottom: 0; border-width: 0 4px 4px 0; border-bottom-right-radius: 8px; }
+.cam-guide i:nth-child(4) { left: 0; bottom: 0; border-width: 0 0 4px 4px; border-bottom-left-radius: 8px; }
+.cam-pill { position: absolute; left: 10px; right: 10px; bottom: 10px; padding: 8px 12px; border-radius: 999px; text-align: center; font-weight: 600; font-size: .92rem; color: #fff; background: rgba(181, 66, 43, .94); }
+.cam-pill.partial { background: rgba(122, 78, 0, .95); }
+.cam-pill.good { background: rgba(47, 107, 90, .95); }
+.cam-shutter { min-width: 150px; min-height: 48px; }
+@media (max-width: 420px) { .check-buttons { grid-template-columns: 1fr; } }
+
+/* s33: Connect a phone: the pop-up styles are in components/phoneLink.css */
+.phone-chip { margin-top: 12px; cursor: pointer; font: inherit; font-size: 13px; color: var(--accent-text); border-color: var(--accent-text); }
+.phone-chip svg { vertical-align: -2px; }
+.phone-ok { display: flex; align-items: center; gap: 8px; color: var(--good); font-size: 17px; margin-bottom: 6px; }
+
+/* the answer key preview above the photos */
+.check-key { border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 12px; margin: 10px 0; }
+.check-key > summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; list-style: none; }
+.check-key > summary::-webkit-details-marker { display: none; }
+.check-key-sets { display: flex; gap: 6px; margin-top: 8px; }
+.check-key-grid { max-height: 240px; overflow: auto; }
+.check-key-cell { cursor: default; }
+.check-key .actions { margin-top: 8px; }
+.check-key .chip.key-bad { color: var(--red); border-color: var(--red); }
+
+/* sheets S1: the "Checked answer sheets" button under Connect a phone */
+.check-review { margin-top: 12px; width: 100%; justify-content: center; }
+.check-review svg { vertical-align: -3px; }
+
+.check-cell .ck-read { display: flex; align-items: baseline; gap: 5px; }
+.check-cell .ck-key { font-size: 11px; font-weight: 700; line-height: 1.1; min-height: 12px; text-align: right; color: var(--accent-text); }
+.check-cell .ck-key:empty::before { content: '\00a0'; }

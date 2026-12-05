@@ -1,0 +1,42 @@
+/* brandtheme S2: animated emblem. Everything is visible by default; motion only adds on top (and stops for reduced motion). */
+.kw-logo { overflow: visible; display: block; }
+.kw-logo .kw-fillhalf, .kw-logo .kw-glow, .kw-logo .kw-hand { transform-origin: 60px 60px; }
+.kw-m-none .kw-hand { display: none; }
+.kw-logo .kw-glow { opacity: .22; }
+/* intro: ring draws, gold half fills, the pulse draws left to right in 0.8s, then one soft gold glow */
+.kw-m-intro .kw-ring, .kw-m-loop .kw-ring { animation: kw-draw 1.1s var(--ease, ease-out) both; }
+.kw-m-intro .kw-fillhalf, .kw-m-loop .kw-fillhalf { animation: kw-shade .9s ease-out .5s both; }
+.kw-m-intro .kw-div, .kw-m-loop .kw-div { animation: kw-fade .4s ease-out .9s both; }
+.kw-logo .kw-lit { opacity: 0; }
+/* the K draws first (the name comes out of it), then the 2 (the subtitle comes out of it); a gold glow lights each letter as its text leaves */
+.kw-m-intro .kw-k { animation: kw-draw .4s cubic-bezier(.5, 0, .2, 1) .9s both; }
+.kw-m-intro .kw-two { animation: kw-draw .4s cubic-bezier(.5, 0, .2, 1) 1.3s both; }
+.kw-m-intro .kw-lit-k, .kw-m-loop .kw-lit-k { animation: kw-lit .7s ease-out 1.2s both; }
+.kw-m-intro .kw-lit-two, .kw-m-loop .kw-lit-two { animation: kw-lit .7s ease-out 1.6s both; }
+.kw-m-intro .kw-glow { animation: kw-flash 1.2s ease-out 2s both; }
+.kw-m-loop .kw-pulse, .kw-m-loop .kw-pglow { animation-name: kw-draw, kw-beat; animation-duration: .4s, 6s; animation-timing-function: cubic-bezier(.5, 0, .2, 1); animation-delay: var(--kd, .9s), 3.4s; animation-iteration-count: 1, infinite; animation-fill-mode: both; }
+.kw-m-loop .kw-two { --kd: 1.3s; }
+.kw-m-loop .kw-glow { animation: kw-flash 1.2s ease-out 2s both, kw-breathe 4s ease-in-out 3.4s infinite both; }
+/* the clock: winds once after the pulse, then steps once a second like a quartz hand */
+.kw-m-intro .kw-hand { animation: kw-wind 1s var(--ease, ease-out) 2.2s both; }
+.kw-m-loop .kw-hand { animation: kw-wind 1s var(--ease, ease-out) 2.2s both, kw-clock 60s steps(60) 3.3s infinite; }
+/* heavy work: "less time on heavy work", the clock runs fast and the pulse beats quickly; used as the busy mark */
+.kw-m-work .kw-hand { animation: kw-clock 1.1s linear infinite; }
+.kw-m-work .kw-pulse, .kw-m-work .kw-pglow { animation: kw-beat 1.8s cubic-bezier(.5, 0, .2, 1) infinite; }
+.kw-m-work .kw-glow { animation: kw-breathe 1.4s ease-in-out infinite; }
+.kw-m-loop .kw-shine { animation: kw-sweep 6s ease-in-out 2.6s infinite both; }
+/* hover on the emblem or the whole lockup: one light sweep across the gold */
+.kw-logo:hover .kw-shine, .kw-lockup:hover .kw-shine { animation: kw-sweep .9s ease-out both; }
+.kw-m-intro .kw-cap, .kw-m-loop .kw-cap { animation: kw-fade .3s ease-out 1.1s both; }
+@keyframes kw-wind { 0% { transform: rotate(0); opacity: 0; } 12% { opacity: 1; } 100% { transform: rotate(360deg); opacity: 1; } }
+@keyframes kw-clock { to { transform: rotate(360deg); } }
+@keyframes kw-lit { 0% { opacity: 0; } 35% { opacity: .95; } 100% { opacity: 0; } }
+@keyframes kw-draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+@keyframes kw-beat { 0%, 80% { stroke-dashoffset: 0; } 88% { stroke-dashoffset: -100; } 88.1% { stroke-dashoffset: 100; } 100% { stroke-dashoffset: 0; } }
+@keyframes kw-shade { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes kw-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes kw-flash { 0% { opacity: .22; transform: scale(.96); } 40% { opacity: .6; transform: scale(1.08); } 100% { opacity: .22; transform: scale(1); } }
+@keyframes kw-breathe { 0%, 100% { opacity: .18; transform: scale(.97); } 50% { opacity: .38; transform: scale(1.05); } }
+@keyframes kw-sweep { 0%, 60% { transform: translateX(-70px) skewX(-20deg); } 100% { transform: translateX(150px) skewX(-20deg); } }
+@media (prefers-reduced-motion: reduce) { .kw-logo * { animation: none !important; } .kw-logo .kw-shine { display: none; } }
+@media print { .kw-logo * { animation: none !important; } .kw-logo .kw-shine, .kw-logo .kw-glow { display: none; } }

@@ -1,0 +1,72 @@
+/* The printed class record, copied from the DepEd ECR2026 class record (colours, borders, header, summary). Paper: always white, black ink. */
+.ecr-doc, .ecr-doc * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.ecr-doc { font-family: Arial, Helvetica, sans-serif; color: #000; background: #fff; }
+.ecr-top { display: grid; grid-template-columns: 31mm minmax(0, 1fr) 40mm; align-items: center; column-gap: 4mm; }
+.ecr-seal img { display: block; width: 28mm; height: 28mm; object-fit: contain; }
+.ecr-dep img { display: block; width: 38mm; height: auto; object-fit: contain; }
+.ecr-mid { text-align: center; min-width: 0; }
+.ecr-title { font-size: 23px; font-weight: 800; line-height: 1.1; margin: 0 0 4px; }
+.ecr-pursuant { font-size: 11px; font-style: italic; margin: 0 0 7px; }
+.ecr-fields { display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content minmax(0, 1fr) max-content minmax(0, 1fr) max-content minmax(0, 1fr); gap: 5px 9px; align-items: center; text-align: left; }
+.ecr-fields b { font-size: 9.5px; letter-spacing: .4px; text-align: right; white-space: nowrap; }
+.ecr-box { min-height: 19px; padding: 2px 5px; border: 2px solid #000; background: #fff; text-align: center; font-size: 9.5px; line-height: 1.15; overflow: hidden; word-break: break-word; }
+.ecr-fields b.r2 { grid-column: 1; }
+.ecr-box.name { grid-column: 2 / 5; }
+
+.ecr-doc table { width: 100%; border-collapse: collapse; }
+.ecr-info { margin-top: 4mm; border: 2px solid #000; border-bottom: 0; font-size: 9.5px; }
+.ecr-info td { border: 1px solid #000; padding: 1.6mm 2.4mm; text-align: left; vertical-align: middle; }
+.ecr-info td:first-child { width: 13%; background: #f5f5f5; font-weight: 700; }
+.ecr-info td b { margin-right: 6px; }
+
+.ecr-grid { border: 2px solid #000; font-size: 7.5pt; }
+.ecr-grid th, .ecr-grid td { border: 1px solid #000; padding: 0.9mm 0.6mm; text-align: center; vertical-align: middle; }
+.ecr-grid th { font-weight: 700; background: #fff; }
+.ecr-grid th small { display: block; font-size: 6.5pt; font-weight: 700; }
+.ecr-grid th.navy { background: #002060; color: #fff; }
+.ecr-grid th.grp, .ecr-grid th.num { background: #C9DAF8; }
+.ecr-grid th.calc, .ecr-grid th.hps, .ecr-grid th.hpl { background: #F3F3F3; }
+.ecr-grid th.calc { font-weight: 400; }
+.ecr-grid th.hpl { text-align: left; font-size: 7pt; }
+.ecr-grid td.rn { background: #CFE2F3; font-weight: 700; }
+.ecr-grid td.nm { text-align: left; font-weight: 700; text-transform: uppercase; white-space: nowrap; }
+.ecr-grid td.b { font-weight: 700; }
+.ecr-grid td.tx { text-align: left; padding-left: 1.2mm; }
+.ecr-grid tr.ecr-band td { background: #999; color: #fff; font-weight: 700; text-align: left; padding: 1mm 1.4mm; }
+
+.ecr-foot { display: flex; gap: 14mm; align-items: flex-start; margin-top: 8mm; padding: 0 3mm; }
+.ecr-sumbox { flex: 1; min-width: 80mm; border: 1.5px solid #000; background: #fff; }
+.ecr-sumhead { padding: 5px 10px; background: #f0f0f0; border-bottom: 1.5px solid #000; font-size: 10px; font-weight: 700; letter-spacing: .5px; }
+.ecr-sum { font-size: 9.5px; }
+.ecr-sum th { padding: 4px 8px; border-bottom: 1px solid #000; border-right: 1px solid #ccc; font-size: 8.5px; text-transform: uppercase; letter-spacing: .3px; text-align: center; background: #fff; }
+.ecr-sum th:first-child { text-align: left; }
+.ecr-sum td { padding: 3px 8px; border-bottom: 1px solid #ddd; border-right: 1px solid #ddd; text-align: center; font-variant-numeric: tabular-nums; }
+.ecr-sum td:last-child, .ecr-sum th:last-child { border-right: 0; }
+.ecr-sum td.lab { text-align: left; font-weight: 700; }
+.ecr-sum td.lab i { display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, .25); }
+.ecr-avg { margin: 8px; border: 1.5px solid #000; }
+.ecr-avg-h { padding: 3px 8px; background: #f0f0f0; border-bottom: 1px solid #000; font-size: 8.5px; font-weight: 700; letter-spacing: .5px; }
+.ecr-avg-row { display: flex; }
+.ecr-avg-row div { flex: 1; text-align: center; padding: 5px 4px; border-right: 1px solid #000; }
+.ecr-avg-row div:last-child { border-right: 0; }
+.ecr-avg-row .all { background: #e8e8e8; }
+.ecr-avg-row small { display: block; font-size: 8px; color: #444; font-weight: 700; letter-spacing: .4px; margin-bottom: 2px; }
+.ecr-avg-row b { font-size: 13px; font-variant-numeric: tabular-nums; }
+
+.ecr-signs { flex: 1; min-width: 80mm; font-size: 10px; text-align: center; }
+.ecr-signs .cert, .ecr-signs .att { text-align: left; font-style: italic; margin: 0 0 24px; }
+.ecr-signs .att { margin: 22px 0 18px; }
+.ecr-signs .who { min-height: 14px; }
+.ecr-signs .line { width: 68mm; margin: 0 auto; border-top: 1px solid #000; }
+.ecr-signs .cap { font-style: italic; margin-top: 2px; }
+
+/* ecrprev S4: the attendance record (SF2) uses the same sheet; only the day grid is new. */
+.ecr-att { table-layout: fixed; }
+.ecr-att th, .ecr-att td { padding: 0.7mm 0.2mm; overflow: hidden; }
+.ecr-att td.nm { overflow: hidden; text-overflow: ellipsis; padding-left: 1.2mm; }
+.ecr-att td.mk { font-weight: 700; height: 4.6mm; }
+.ecr-att td.mk.mA { color: #000; background: #F4CCCC; }
+.ecr-att td.mk.mL { color: #000; background: #FFF2CC; }
+.ecr-att th.off, .ecr-att td.off { background: repeating-linear-gradient(135deg, #e6e6e6, #e6e6e6 1.2px, #fff 1.2px, #fff 2.6px); }
+.ecr-att tr.ecr-tot td { background: #F3F3F3; font-weight: 700; }
+.ecr-att tr.ecr-tot td.off { background: repeating-linear-gradient(135deg, #e6e6e6, #e6e6e6 1.2px, #fff 1.2px, #fff 2.6px); }

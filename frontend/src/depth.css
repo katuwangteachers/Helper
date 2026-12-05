@@ -1,0 +1,167 @@
+/* depth plan D1: one scale of borders and shading, so the page has a back, a middle and a front. Loaded after styles.css.
+   Restrained on purpose: no glow, no gradient page, no coloured shadows. Depth comes from value steps (page darker than card),
+   crisp edges and short, tight shadows, like paper on a desk. Tokens only: pages never pick their own edge or shadow. */
+:root {
+  /* edges: soft = dividers inside a card and table rows, card = card and dialog edge, field = inputs and buttons (3:1 on white) */
+  --line-soft: #EDF0F4;
+  --line-card: #D6DCE4;
+  --line-field: #75818C;
+  --line-field-hover: #6A7683;
+  --line: var(--line-card);
+  --sunk: #F3F1EB;                       /* wells: nested boxes, inputs, table heads sit lower than the card */
+  --hl: inset 0 1px 0 rgba(255, 255, 255, .85);
+  --inset: inset 0 1px 2px rgba(30, 38, 44, .09);
+  --e1: 0 1px 1px rgba(30, 38, 44, .06), 0 2px 6px rgba(30, 38, 44, .06);
+  --e2: 0 2px 3px rgba(30, 38, 44, .08), 0 6px 16px rgba(30, 38, 44, .10);
+  --e3: 0 6px 12px rgba(30, 38, 44, .10), 0 18px 44px rgba(30, 38, 44, .22);
+  --shadow: var(--e1);
+  --radius: 10px;
+  /* D3: fields and keys */
+  --warn: #B7791F;                       /* status amber: border, dot and bar fill (never text) */
+  --warn-text: #7A4E00;                  /* amber as text on light surfaces (6:1 on white) */
+  --ctl-r: 10px;                         /* radius of every button and field */
+  --ctl-r-sm: 8px;                       /* compact fields and buttons inside a row or a table */
+  --ctl-r-xs: 6px;                       /* typing cells of a grid */
+  --edge-gold: #9C7C1F;                  /* focus edge and the bottom edge of a gold key (3:1 on white) */
+  --ring: rgba(212, 175, 55, .35);       /* focus ring: a plain 3px ring, never a blurred glow */
+  --chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%235A6670' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  /* D2: side panel */
+  --side-cast: 3px 0 10px rgba(30, 38, 44, .22);
+  --side-edge: inset -1px 0 0 rgba(255, 255, 255, .06);
+  --side-raise: inset 0 1px 0 rgba(255, 255, 255, .09), 0 1px 2px rgba(0, 0, 0, .35);
+}
+:root[data-theme='dark'] {
+  --line-soft: #263139;
+  --line-card: #34404A;
+  --line-field: #667480;
+  --line-field-hover: #8A98A4;
+  --line: var(--line-card);
+  --sunk: #151B20;
+  --hl: inset 0 1px 0 rgba(255, 255, 255, .05);
+  --inset: inset 0 1px 2px rgba(0, 0, 0, .35);
+  --e1: 0 1px 1px rgba(0, 0, 0, .35), 0 2px 6px rgba(0, 0, 0, .25);
+  --e2: 0 2px 3px rgba(0, 0, 0, .4), 0 6px 16px rgba(0, 0, 0, .35);
+  --e3: 0 6px 12px rgba(0, 0, 0, .4), 0 18px 44px rgba(0, 0, 0, .6);
+  --shadow: var(--e1);
+  --side-cast: 3px 0 10px rgba(0, 0, 0, .45);
+  --edge-gold: #C9A53A;
+  --warn: #E0A23A;
+  --warn-text: #F0BE62;
+  --ring: rgba(227, 196, 90, .40);
+  --chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%239DAAB2' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+/* cards: crisp edge, a faint light edge on top, one short shadow; clickable tool cards rise a step on hover */
+.card { border-color: var(--line-card); box-shadow: var(--e1), var(--hl); }
+.card.empty, .tool-card.placeholder { box-shadow: none; }
+.card, .tool-card { transition: background-size var(--dur) var(--ease), border-color var(--dur-fast), box-shadow var(--dur) var(--ease); }
+.tool-card { transition: transform var(--dur-fast) var(--ease), border-color var(--dur-fast), background-size var(--dur) var(--ease), box-shadow var(--dur) var(--ease); }
+@media (hover: hover) { button.tool-card:hover { box-shadow: var(--e2), var(--hl); } }
+
+/* a box inside a card (a test part) is a well, not another card */
+.part { background: var(--sunk); border-color: var(--line-card); box-shadow: var(--inset); }
+
+/* dialogs sit highest */
+.modal { border-color: var(--line-card); box-shadow: var(--e3); }
+
+/* D2: the side panel stands in front of the page (it casts a short shadow onto it); phones keep their drawer shadow from styles.css */
+@media (min-width: 861px) {
+  .sidebar { position: relative; z-index: 11; box-shadow: var(--side-edge), var(--side-cast); }
+}
+/* the current page in the menu is a raised key, not a grey block; the gold bar on its left stays */
+.nav-item[aria-current='page'] { box-shadow: var(--side-raise); }
+.nav-item[aria-current='page']:hover { box-shadow: var(--side-raise); }
+
+/* D2: the top bar sits on the page: a firm edge and a short shadow (the scrolled state in styles.css still adds the gold hairline) */
+.topbar { border-bottom-color: var(--line-card); box-shadow: 0 1px 2px rgba(30, 38, 44, .06), 0 2px 6px rgba(30, 38, 44, .04); }
+:root[data-theme='dark'] .topbar { box-shadow: 0 1px 2px rgba(0, 0, 0, .35), 0 2px 6px rgba(0, 0, 0, .25); }
+/* language and theme buttons in the bar: raised like the cards, same edge */
+.top-theme { background: var(--surface); border-color: var(--line-card); box-shadow: var(--e1), var(--hl); transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur) var(--ease); }
+.top-theme:hover { border-color: var(--line-field-hover); box-shadow: var(--e2), var(--hl); }
+/* the current step in the page header */
+.stepper .now button { box-shadow: var(--e1), var(--hl); }
+
+/* ---------- D3: fields, dropdowns and buttons ---------- */
+/* a field is a well: warm fill, a firm 3:1 edge, a faint inset shadow; it darkens on hover and takes a plain gold ring on focus */
+.field input, .field select, .paste, .search, .check-who .combo input, .comp-row input, .comp-row select {
+  border-color: var(--line-field); border-radius: 8px; box-shadow: var(--inset);
+  transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+.field input:hover:not(:disabled), .field select:hover:not(:disabled), .paste:hover, .search:hover, .comp-row input:hover, .comp-row select:hover { border-color: var(--line-field-hover); }
+.field input:focus, .field select:focus, .paste:focus, .search:focus-within, .comp-row input:focus, .comp-row select:focus {
+  border-color: var(--edge-gold); outline: 2px solid transparent; box-shadow: var(--inset), 0 0 0 3px var(--ring);
+}
+.field input:disabled, .field select:disabled { background: var(--sunk); border-color: var(--line-card); box-shadow: none; opacity: .7; }
+.comp-row input[aria-invalid="true"] { border-color: var(--red); }
+/* the arrow on dropdowns is drawn, so it matches the icons and the searchable lists */
+.field select:not([multiple]) { appearance: none; -webkit-appearance: none; padding-right: 34px; background-image: var(--chev); background-repeat: no-repeat; background-position: right 12px center; background-size: 12px 8px; }
+/* the list that opens under a searchable field */
+.combo-list { border-color: var(--line-field); box-shadow: var(--e2); }
+
+/* gold key: a top light edge, a darker bottom edge, a neutral shadow. It rises 1px on hover and goes DOWN when pressed. */
+.btn { border-color: var(--edge-gold); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), 0 1px 0 var(--edge-gold), 0 2px 4px rgba(30, 38, 44, .16); }
+.btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), 0 1px 0 var(--edge-gold), 0 4px 8px rgba(30, 38, 44, .20); }
+.btn:active:not(:disabled) { transform: translateY(1px); box-shadow: inset 0 1px 2px rgba(30, 38, 44, .30); }
+.btn:disabled { box-shadow: none; }
+/* white key */
+.btn.secondary { border-color: var(--line-field); box-shadow: var(--e1), var(--hl); }
+.btn.secondary:hover:not(:disabled) { border-color: var(--line-field-hover); box-shadow: var(--e2), var(--hl); }
+.btn.secondary:active:not(:disabled) { box-shadow: var(--inset); }
+.btn.secondary:disabled { box-shadow: none; }
+/* red key */
+.btn.danger { border-color: color-mix(in srgb, var(--red) 70%, #000); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 0 1px 0 color-mix(in srgb, var(--red) 70%, #000), 0 2px 4px rgba(30, 38, 44, .16); }
+.btn.danger:hover:not(:disabled) { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 0 1px 0 color-mix(in srgb, var(--red) 70%, #000), 0 4px 8px rgba(30, 38, 44, .22); }
+.btn.danger:active:not(:disabled) { box-shadow: inset 0 1px 2px rgba(0, 0, 0, .35); }
+.btn.danger:disabled { box-shadow: none; }
+/* outline button: flat on purpose (the quiet third level, used in rows); it has the same firm edge */
+.ghost { border-color: var(--line-field); background: var(--surface); transition: border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease); }
+.ghost:hover { border-color: var(--line-field-hover); background: var(--surface-2); box-shadow: var(--e1); }
+.ghost:disabled { border-color: var(--line-card); box-shadow: none; }
+@media (prefers-reduced-motion: reduce) { .btn:hover:not(:disabled), .btn:active:not(:disabled) { transform: none; } }
+
+/* ---------- D4: section headings inside long forms (School, Print) ---------- */
+/* a plain rule above and a firmer weight: no chip, no icon, no fill. The first heading in a card has no rule. */
+.form h3, .print-h { font-size: 16px; font-weight: 700; letter-spacing: .01em; }
+.form h3:not(:first-child), .print-h:not(:first-child) { margin-top: 26px; padding-top: 16px; border-top: 1px solid var(--line-soft); }
+
+/* D4: the Parts block. Each part has a header with its number (always shown); the add buttons sit in one bar with a label.
+   The bar is a well like the parts, with a dashed edge so it reads as "room for another". */
+.part-head { padding-bottom: 8px; border-bottom: 1px solid var(--line-soft); }
+.part-no { font-weight: 700; }
+.add-part { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 12px; margin-bottom: 12px; border: 1px dashed var(--line-field); border-radius: var(--radius); }
+.add-part-label { font-weight: 700; margin-right: 4px; }
+
+/* ---------- D5: tables and tabs ---------- */
+/* a table is a sunken head over soft row lines inside a card-edged frame; hovering a row tints it a little */
+:root { --row-hover: color-mix(in srgb, var(--accent) 7%, var(--surface)); --cast-x: 3px 0 4px -2px rgba(30, 38, 44, .20); }
+:root[data-theme='dark'] { --row-hover: color-mix(in srgb, var(--accent) 9%, var(--surface)); --cast-x: 3px 0 4px -2px rgba(0, 0, 0, .55); }
+.table-wrap { border-color: var(--line-card); }
+.table-wrap .table th { background: var(--sunk); border-bottom-color: var(--line-card); }
+.table-wrap .table td { border-bottom-color: var(--line-soft); }
+.table-wrap .table tbody tr:hover { background: var(--row-hover); }
+/* the record sheet: soft column lines, sunken head, and the name column casts a short shadow so it stays in front when you scroll sideways */
+.table-wrap .ecr-table th, .table-wrap .ecr-table td { border-right-color: var(--line-soft); }
+.ecr-table thead, .ecr-table th.ecr-name { background: var(--sunk); }
+.ecr-table th.ecr-name, .ecr-table td.ecr-name { box-shadow: var(--cast-x); }
+.table-wrap .ecr-table tbody tr:hover td.ecr-name { background: var(--row-hover); }
+/* the attendance grid: same soft lines, sunken head, name column that casts a shadow, and the row (name included) tinted on hover */
+.table-wrap .att-table th, .table-wrap .att-table td { border-right-color: var(--line-soft); }
+.table-wrap .att-table thead, .table-wrap .att-table th.att-name { background: var(--sunk); }
+.table-wrap .att-table th.att-name, .table-wrap .att-table td.att-name { box-shadow: var(--cast-x); }
+.table-wrap .att-table tbody tr:hover td.att-name { background: var(--row-hover); }
+/* tabs: an inset track (a groove the active tab sits in); the active tab is a neutral raised key, no glow */
+.seg, .rp-tabs { background: var(--sunk); border-color: var(--line-card); box-shadow: var(--inset); }
+.seg button.on, .rp-tabs button.on { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 1px 2px rgba(30, 38, 44, .22); }
+.rp-tabs.has-pill button.on { box-shadow: none; }
+.slide-pill { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .5), 0 1px 2px rgba(30, 38, 44, .25); }
+
+@media print { .ecr-table th.ecr-name, .ecr-table td.ecr-name, .att-table th.att-name, .att-table td.att-name, .seg, .seg button, .rp-tabs, .rp-tabs button, .slide-pill, .card, .tool-card, .modal, .part, .sidebar, .nav-item, .top-theme, .btn, .ghost, .field input, .field select, .paste, .search { box-shadow: none; } }
+
+/* comply C7: the keyboard focus line must be 3:1 against the page. The brand gold (--pencil) is 1.8:1 on the light page, so the line uses the darker gold edge in both themes (also fine on the dark side panel). */
+:focus-visible { outline-color: var(--edge-gold); }
+
+/* comply C8: skip link (first Tab stop, visible only while focused) and the boxes that take focus by script. Their own focus is not drawn; what is inside them keeps its line. */
+.skip-link { position: fixed; left: 12px; top: 8px; z-index: 1000; padding: 10px 16px; border-radius: 8px; background: var(--surface); color: var(--ink); border: 2px solid var(--edge-gold); font-weight: 600; text-decoration: none; transform: translateY(-200%); }
+.skip-link:focus { transform: none; }
+.main:focus, .modal:focus { outline: none; }
+@media print { .skip-link { display: none; } }

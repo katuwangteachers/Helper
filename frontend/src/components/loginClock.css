@@ -1,0 +1,11 @@
+/* lively L2: the sign-in clock. Tokens only. Information, so it stays readable and still ticks under reduced motion. */
+.login-clock { display: grid; gap: 2px; justify-items: start; color: var(--scene-ink, var(--ink)); pointer-events: auto; }
+.lc-greet { margin: 0; font-size: 15px; font-weight: 700; color: var(--scene-accent, var(--accent-text)); }
+.lc-time { display: inline-flex; align-items: baseline; font-size: clamp(40px, 5.5vw, 64px); line-height: 1.05; font-weight: 800; letter-spacing: .01em; font-variant-numeric: tabular-nums; }
+.lc-colon { padding: 0 .06em; animation: lc-pulse 2s ease-in-out infinite; }
+.lc-suffix { margin-left: .3em; font-size: .3em; font-weight: 700; letter-spacing: .08em; color: var(--scene-ink-soft, var(--ink-soft)); }
+.lc-date { margin: 0; font-size: 14px; color: var(--scene-ink-soft, var(--ink-soft)); }
+.login-clock .lc-flip { color: var(--scene-accent, var(--accent-text)); margin-top: 4px; font-size: 12px; min-height: 24px; }
+@keyframes lc-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .lc-colon { animation: none !important; } }
+@media print { .lc-colon { animation: none !important; } }

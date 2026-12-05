@@ -1,0 +1,70 @@
+/* s40: Answer sheet from another app. Same tokens as the rest of the app (cards, wells, gold edge). */
+.import-sheet { display: grid; gap: 14px; }
+.imp-intro { margin: 0; }
+.imp-status { margin: 0; }
+
+/* the sheet already in use */
+.imp-current { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 14px; background: var(--sunk); border: 1px solid var(--line-card); border-radius: var(--radius); box-shadow: var(--inset, none); }
+.imp-current-ico, .imp-done-ico { display: grid; place-items: center; width: 34px; height: 34px; flex: none; border-radius: 50%; background: var(--good); color: var(--good-ink); }
+.imp-done-ico { width: 44px; height: 44px; }
+.imp-current-text { flex: 1; min-width: 200px; display: grid; gap: 2px; font-size: 14px; }
+.imp-stale { color: var(--red); font-size: 13px; }
+
+/* where the picture comes from: two cards */
+.imp-sources { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.imp-source { position: relative; display: flex; align-items: center; gap: 14px; text-align: left; padding: 16px; font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line-card); border-radius: var(--radius); box-shadow: var(--e1); cursor: pointer; transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur) var(--ease), transform var(--dur-fast) var(--ease); }
+.imp-source:hover:not(:disabled) { border-color: var(--gold); box-shadow: var(--gold-glow); transform: translateY(-1px); }
+.imp-source:focus-visible { outline: 3px solid var(--edge-gold); outline-offset: 2px; }
+.imp-source:disabled { opacity: .5; cursor: not-allowed; }
+.imp-source-ico { display: grid; place-items: center; width: 46px; height: 46px; flex: none; border-radius: 12px; background: var(--side); color: var(--gold); }
+.imp-source-text { display: grid; gap: 2px; min-width: 0; }
+.imp-source-text strong { font-size: 15px; }
+.imp-source-text span { font-size: 13px; color: var(--ink-soft); }
+.imp-dot { position: absolute; top: 12px; right: 12px; width: 10px; height: 10px; border-radius: 50%; background: var(--good); box-shadow: 0 0 0 3px color-mix(in srgb, var(--good) 25%, transparent); }
+
+/* review */
+.imp-review { display: grid; gap: 12px; }
+.imp-stats { display: flex; flex-wrap: wrap; gap: 8px; }
+.imp-chip-bad { color: var(--red); border-color: var(--red); }
+.imp-grid { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: 18px; align-items: start; }
+.imp-preview { display: grid; gap: 8px; padding: 10px; background: var(--sunk); border: 1px solid var(--line-card); border-radius: var(--radius); box-shadow: var(--inset, none); position: sticky; top: 0; }
+.imp-preview canvas { width: 100%; height: auto; display: block; background: #fff; border: 1px solid var(--line-card); border-radius: 6px; box-shadow: var(--e1); }
+.imp-preview p { margin: 0; font-size: 13px; text-align: center; }
+.imp-options { display: grid; gap: 4px; min-width: 0; }
+.imp-options .muted { margin: 0 0 8px; font-size: 13.5px; }
+.imp-options .field { margin-bottom: 10px; }
+.imp-h { font-size: 14px; margin: 10px 0 4px; }
+.imp-h:first-child { margin-top: 0; }
+.imp-two { display: grid; grid-template-columns: 1fr 1.4fr; gap: 12px; }
+.imp-check { margin: 2px 0 8px; }
+.imp-turn { justify-self: start; margin-bottom: 6px; }
+
+/* the two ways to go on */
+.imp-choices { display: grid; gap: 8px; }
+.imp-choice { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; background: var(--surface); border: 1px solid var(--line-card); border-radius: var(--radius); cursor: pointer; transition: border-color var(--dur-fast), box-shadow var(--dur-fast); }
+.imp-choice input { margin-top: 3px; }
+.imp-choice span { display: grid; gap: 2px; font-size: 14px; }
+.imp-choice em { font-style: normal; font-size: 13px; color: var(--ink-soft); }
+.imp-choice:hover:not(.off) { border-color: var(--ink-soft); }
+.imp-choice.on { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold) inset; background: color-mix(in srgb, var(--gold) 8%, var(--surface)); }
+.imp-choice.off { opacity: .55; cursor: not-allowed; }
+
+.imp-done { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: start; padding: 16px; background: var(--sunk); border: 1px solid var(--line-card); border-radius: var(--radius); }
+.imp-done strong { font-size: 16px; }
+.imp-done p { margin: 4px 0 0; }
+.imp-done .modal-foot { grid-column: 1 / -1; margin-top: 4px; }
+
+@media (max-width: 720px) {
+  .imp-sources, .imp-grid { grid-template-columns: 1fr; }
+  .imp-preview { position: static; max-width: 340px; justify-self: center; }
+}
+
+/* what was imported before: the picture and its settings */
+.imp-detail { display: grid; grid-template-columns: minmax(180px, 280px) 1fr; gap: 18px; align-items: start; }
+.imp-detail-pic { border: 1px solid var(--line-card); border-radius: var(--radius); background: var(--sunk); padding: 8px; display: grid; place-items: center; }
+.imp-detail-pic img { max-width: 100%; max-height: 420px; display: block; }
+.imp-list { margin: 8px 0 12px; display: grid; gap: 6px; }
+.imp-row { display: flex; gap: 10px; justify-content: space-between; border-bottom: 1px solid var(--line-card); padding-bottom: 4px; font-size: 14px; }
+.imp-row dt { color: var(--ink-soft, inherit); }
+.imp-row dd { margin: 0; font-weight: 600; text-align: right; }
+@media (max-width: 720px) { .imp-detail { grid-template-columns: 1fr; } }

@@ -1,0 +1,16 @@
+# Terms of Service - Katuwang   (v0.2, 2026-12-06)
+Seller: Katuwang - Teacher's Companion (katuwangteachers@gmail.com). Read together with the Privacy Policy, Refund Policy and Price and Fees.
+
+1. **What Katuwang is.** A program for teachers to build tests, check answer sheets, keep class records and attendance, and print documents. It is an independent tool, **not made, approved or endorsed by the Department of Education (DepEd)**. Forms and formulas follow public DepEd guidance as we understand it; **you must check every output before you submit or print it officially**.
+2. **Who may use it.** Teachers and authorized school staff aged 18 or older. You confirm you may process the learners' data you enter (see Privacy Policy section 4). You are responsible for that data.
+3. **Free plan and Premium.** Free: up to 2 classes and 100 scanned answer sheets in each term, with the Consolidator and random raw-score fill locked. Premium opens what your license code lists (for example: unlimited classes, unlimited sheets, Consolidator, random fill). The Free vs Premium table in the app shows exactly what applies.
+4. **License.** You get a personal, non-exclusive, non-transferable right to use the app on **one computer** for the plan, terms and dates shown on the License page. The license code is for the named licensee. Do not share, resell or post codes. A code that is shared or leaked may be refused by a later version of the app.
+5. **When a license ends.** The app returns to the Free plan. **Nothing is deleted and nothing is locked away from you:** you can still view, print, back up and delete everything. Only the Free limits apply again (for classes beyond the first 2: view, print and delete only; sheets beyond 100 per term cannot be checked until you renew).
+6. **Your data and backups.** Your data is on your computer. Making backups is your job; we cannot recover lost data because we do not have it.
+7. **The date on your computer.** The license uses your computer's date. Setting the clock back to extend a license is not allowed and the app will notice.
+8. **Free trial.** 7 days, once on each computer. It opens the Premium features; afterwards the Free plan applies.
+9. **Updates and support.** Fixes and updates to the features you bought are free during your paid term. New features may be sold at a new price. Ask for help at katuwangteachers@gmail.com or on the Facebook page, Monday to Saturday; we aim to reply within 2 working days.
+10. **No guarantee.** The app is provided "as is". Scanning and scoring can be wrong (bad pictures, light shading, folds). You check the results. To the extent the law allows, we are not liable for lost data, wrong grades or indirect loss, and our total liability is limited to what you paid for the current license.
+11. **Respect.** No copying, reverse engineering or removing the license check, except as the law allows.
+12. **Changes.** We may change these terms or the app; we will show the new version in the app and ask you to accept it. Existing paid licenses keep what they were sold with for their term.
+13. **Law.** Philippine law. Disputes first by talking to us at katuwangteachers@gmail.com; the proper courts of the Philippines.

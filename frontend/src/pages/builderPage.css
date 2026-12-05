@@ -1,0 +1,112 @@
+/* builder S1: Test Results > Builder. The table is the one of Correct responses (resultsPage.css); only the typing cells and the spacing are new. */
+.bd-bar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 14px; margin: 6px 0 4px; }
+.bd-bar .field { margin: 0; min-width: 0; }
+.bd-name { flex: 1 1 280px; }
+.bd-hp { width: 150px; }
+.bd-subj { flex: 0 1 200px; }
+.bd-term { width: 120px; }
+.bd-open, .bd-pick { flex: 1 1 200px; max-width: 320px; }
+.bd-help { margin: 4px 0 6px; font-size: 12.5px; }
+.bd-in { width: 74px; min-height: 0; padding: 3px 6px; text-align: center; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.bd-in.bad { border-color: var(--red); background: color-mix(in srgb, var(--red) 10%, transparent); }
+.bd-ladder { margin-bottom: 0; }
+/* the table grows to the height of the side column (tiles and Computation), with the level legend under it */
+.bd-card .rs-split { align-items: stretch; }
+.bd-card .rs-side { position: static; align-content: start; }
+.bd-card .bd-comp-h { margin: 0; }
+.bd-main { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.bd-fillbox { flex: 1 1 0; min-height: 420px; position: relative; }
+.bd-fillbox .bd-ladder { position: absolute; top: 0; left: 0; right: 0; max-height: 100%; }
+/* the typed cells must not show through around the fixed header and Total rows while the table scrolls */
+.bd-ladder .rs-t thead th { z-index: 2; }
+.bd-ladder .rs-t tfoot th { z-index: 2; bottom: -1px; box-shadow: inset 0 1px 0 var(--line-card, var(--line)), 0 3px 0 var(--sunk, var(--surface-2)); }
+@media (max-width: 900px) { .bd-card .rs-split { grid-template-columns: 1fr; } .bd-fillbox { flex: none; min-height: 0; } .bd-fillbox .bd-ladder { position: static; max-height: 62vh; } }
+/* room under the table: the note and the "Totals match" chip no longer touch the table or the edge of the card */
+.bd-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 14px 0 6px; }
+.bd-foot p { margin: 0; }
+.bd-card { padding-bottom: 22px; }
+.bd-class { flex: 1 1 220px; max-width: 320px; }
+.bd-guide { margin: 6px 0 4px; }
+
+/* builder S5: competencies under the table */
+.bd-comps { margin: 4px 0 14px; } /* the summary bar sits under the name row, above the IP / Non-IP tabs */
+.bd-comps fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+
+/* builder S3: a level for each row, and the fill button */
+.bd-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0 2px; }
+.bd-tools-l { font-size: 13px; color: var(--ink-soft); }
+.bd-lv { cursor: pointer; font: inherit; font-size: 12.5px; font-weight: 600; }
+.bd-lv:hover { filter: brightness(1.12); }
+.bd-tools .btn { min-height: 0; padding: 5px 14px; font-size: 13px; }
+.bd-fill { margin-left: auto; }
+.bd-int { min-height: 0; padding: 2px 26px 2px 10px; font: inherit; font-size: 12.5px; font-weight: 600; border-radius: 999px; border: 1px solid var(--line-field); background-color: var(--surface); color: var(--ink-soft); cursor: pointer; max-width: 190px; box-shadow: none; }
+.bd-int.good { color: var(--good); border-color: var(--good); }
+.bd-int.warn { color: var(--warn-text); border-color: var(--warn); }
+.bd-int.bad { color: var(--red); border-color: var(--red); }
+.bd-int.set { background-color: color-mix(in srgb, currentColor 10%, var(--surface)); }
+.bd-int option { color: var(--ink); background: var(--surface); }
+
+/* builder S5b: drop zone for a TOS above the competency rows */
+.bd-drop { margin: 0 0 12px; }
+
+/* builder S5c: compact top, competencies summary row */
+.bd-bar { margin: 2px 0 8px; }
+.bd-name { flex: 2 1 240px; }
+.bd-class { flex: 1 1 180px; max-width: 280px; }
+.bd-hp { width: 120px; }
+.bd-open { flex: 1 1 160px; max-width: 240px; }
+.bd-top2 { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 6px; }
+.bd-top2 .rec-tabs { margin: 0 !important; }
+.bd-top2 .btn { min-height: 0; padding: 6px 14px; font-size: 13.5px; }
+.bd-top2 .bd-rec { margin-left: auto; }
+.seg button.bd-s-bad { color: var(--red); }
+.seg button.bd-s-good { color: var(--good); }
+.bd-comp-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 10px 12px; border: 1px dashed var(--line-field, var(--line)); border-radius: var(--radius); }
+.bd-comp-bar.over { border-color: var(--edge-gold); background: color-mix(in srgb, var(--pencil) 18%, var(--sunk)); }
+.bd-comp-bar .parts-h { margin: 0; }
+.bd-comp-btns { margin-left: auto; display: flex; gap: 8px; }
+.bd-comp-btns .btn { min-height: 0; padding: 6px 14px; font-size: 13.5px; }
+.bd-comps .rs-h { margin-top: 16px; }
+
+.bd-comps.bd-an { margin: 16px 0 0; }
+
+/* builder S7: the competency ranking dialog before the fill, and the ranking card in the analysis */
+.fr-intro { margin: 0 0 10px; }
+.fr-seg { margin-bottom: 10px; }
+.fr-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; max-height: 46vh; overflow: auto; }
+.fr-list li { display: flex; align-items: center; gap: 10px; padding: 7px 10px; border: 1px solid var(--line); border-radius: var(--radius); }
+.fr-name { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; font-weight: 600; }
+.fr-name small { font-weight: 500; color: var(--ink-soft); }
+.fr-name em { font-style: normal; font-size: 12px; font-weight: 400; color: var(--ink-soft); }
+.fr-btns { display: flex; gap: 6px; flex: none; }
+.fr-tag, .fr-mv { font: inherit; font-size: 12.5px; font-weight: 600; padding: 3px 12px; border-radius: 999px; border: 1px solid var(--line-field); background: var(--surface); color: var(--ink-soft); cursor: pointer; }
+.fr-tag:disabled, .fr-mv:disabled { opacity: .4; cursor: default; }
+.fr-tag.bad.on { color: var(--red); border: 1px solid var(--red); background: color-mix(in srgb, var(--red) 12%, transparent); }
+.fr-tag.good.on { color: var(--good); border: 1px solid var(--good); background: color-mix(in srgb, var(--good) 12%, transparent); }
+.fr-mv { padding: 3px 10px; }
+.fr-n { width: 22px; text-align: center; color: var(--ink-soft); }
+.fr-end { margin: 8px 0 4px; font-size: 12.5px; font-weight: 600; color: var(--ink-soft); }
+.fr-count, .fr-warn { margin: 8px 0 0; font-size: 13px; }
+.fr-skip { margin-right: auto; }
+
+.bd-rank { margin: 0 0 14px; padding: 10px 12px; border: 1px solid var(--line); border-radius: var(--radius); }
+.bd-rank h5 { margin: 0 0 2px; font-size: 14px; }
+.bd-rank p { margin: 0 0 8px; font-size: 12.5px; }
+.bd-rank ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.bd-rank li { display: grid; grid-template-columns: 24px minmax(120px, 1.2fr) minmax(80px, 1fr) auto; align-items: center; gap: 10px; }
+.bd-rank-n { text-align: center; color: var(--ink-soft); }
+.bd-rank-name { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; font-weight: 600; }
+.bd-rank-name small { font-weight: 500; color: var(--ink-soft); }
+.bd-rank-flag { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--red); border: 1px solid var(--red); border-radius: 999px; padding: 0 7px; }
+.bd-rank-bar { height: 8px; border-radius: 999px; background: var(--sunk); overflow: hidden; }
+.bd-rank-bar i { display: block; height: 100%; border-radius: 999px; background: var(--red); }
+.bd-rank-bar i.mid { background: var(--accent); }
+.bd-rank-bar i.good { background: var(--good); }
+@media (max-width: 560px) { .bd-rank li { grid-template-columns: 24px 1fr auto; } .bd-rank-bar { display: none; } .fr-list li { flex-wrap: wrap; } }
+
+/* builder S8: learner standing in the fill pop-up, and chips that stay on one line (competency names can be whole sentences) */
+.bd-tools .bd-chip { max-width: min(100%, 720px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: inline-block; }
+.fr-check { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-weight: 600; cursor: pointer; }
+.fr-fs { border: 0; margin: 0; padding: 0; min-width: 0; }
+.fr-fs:disabled { opacity: .5; }
+.fr-sel { flex: none; min-width: 150px; }

@@ -1,0 +1,16 @@
+{
+  "product": "Katuwang",
+  "subtitle": "Teacher's Companion",
+  "tagline": "Kasama Mo sa Bawat Gawain.",
+  "seller": "Katuwang - Teacher's Companion",
+  "email": "katuwangteachers@gmail.com",
+  "facebook": "https://www.facebook.com/KatuwangTeachers",
+  "facebook_label": "facebook.com/KatuwangTeachers",
+  "currency": "PHP",
+  "prices": {"1": 130, "2": 230, "3": 299},
+  "trial_days": 7,
+  "free_classes": 2,
+  "free_sheets_per_term": 100,
+  "legal_version": "2026-12-06",
+  "disclaimer": "Katuwang is an independent tool. It is not made, approved or endorsed by the Department of Education (DepEd). Check every output before you submit or print it officially."
+}

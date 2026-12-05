@@ -1,0 +1,138 @@
+/* s29c: responsive polish. Loaded LAST (main.jsx), screen only, same colours and shapes as before.
+   Sizes: phone up to 640, tablet 641-1100 (drawer menu up to 860), laptop, wide screen from 1500. */
+@media screen {
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  .shell { height: 100vh; height: 100dvh; }
+  .main {
+    padding-left: max(clamp(16px, 3.5vw, 44px), env(safe-area-inset-left, 0px));
+    padding-right: max(clamp(16px, 3.5vw, 44px), env(safe-area-inset-right, 0px));
+    padding-bottom: max(48px, env(safe-area-inset-bottom, 0px));
+    -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+  }
+  /* Centre the page in the free space instead of leaving an empty strip on the right. */
+  .page { margin-inline: auto; width: 100%; }
+  .page h2 { font-size: clamp(22px, 1.2vw + 17px, 30px); }
+  .table-wrap { -webkit-overflow-scrolling: touch; max-width: 100%; }
+  .class-layout { grid-template-columns: 240px minmax(0, 1fr); }
+  .card { min-width: 0; }
+  img, svg { max-width: 100%; }
+}
+
+/* Wide screens */
+@media screen and (min-width: 1500px) {
+  body { font-size: 16px; }
+  .page { max-width: 1000px; }
+  .page.wide { max-width: 1320px; }
+}
+@media screen and (min-width: 1900px) {
+  .page { max-width: 1080px; }
+  .page.wide { max-width: 1480px; }
+}
+
+/* Small laptops and tablets in landscape with the side panel showing: a slimmer panel gives the page more room. */
+@media screen and (min-width: 861px) and (max-width: 1100px) {
+  :root { --side-w: 224px; }
+  .main { padding-top: 22px; }
+  .tool-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+}
+
+/* Touch screens (any size): finger-sized targets. */
+@media screen and (pointer: coarse) {
+  .btn, .ghost, .nav-item, .stepper button, .class-item, .icon-btn { min-height: 44px; }
+  .icon-btn { min-width: 44px; display: inline-grid; place-items: center; }
+  .field input, .field select, .paste, .search input { min-height: 44px; }
+  .search { min-height: 44px; }
+  .table td { padding-top: 10px; padding-bottom: 10px; }
+  .combo-opt { padding: 12px 10px; }
+  .check { min-height: 40px; }
+  .top-theme { min-height: 44px; }
+}
+
+/* Tablets and phones: drawer menu */
+@media screen and (max-width: 860px) {
+  /* 16px stops iPhones zooming into a box when it is tapped. */
+  input, select, textarea, .field input, .field select, .paste, .search input { font-size: 16px; }
+  .page, .page.wide { max-width: none; }
+  .class-layout { grid-template-columns: minmax(0, 1fr); }
+  .class-list { position: static; flex-direction: column; }
+  .school-layout, .preview-card { min-width: 0; }
+  .tool-grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+  .modal-back { padding: 12px; }
+}
+
+/* Phones */
+@media screen and (max-width: 640px) {
+  body { font-size: 15px; }
+  .topbar { padding-left: max(12px, env(safe-area-inset-left, 0px)); padding-right: max(12px, env(safe-area-inset-right, 0px)); }
+  .main { padding-top: 14px; padding-bottom: max(40px, env(safe-area-inset-bottom, 0px)); }
+  .page h2 { font-size: 22px; }
+  .page-head { margin-bottom: 14px; }
+  .card { padding: 14px; }
+  .card.banner { flex-direction: column; align-items: stretch; }
+  .card.banner .btn { width: 100%; }
+  .tool-grid { grid-template-columns: 1fr; gap: 12px; }
+
+  /* Filter bars: two boxes to a row, nothing wider than the screen. */
+  .rs-bar, .mps-bar, .ia-bar, .cp-bar, .rec-bar { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: end; }
+  .rs-bar .field, .mps-bar .field, .ia-bar .field, .cp-bar .field, .rec-bar .field,
+  .rs-mark, .mps-pass, .cp-mark { min-width: 0; max-width: none; width: 100%; }
+  .rs-bar > .btn, .mps-bar > .btn, .ia-bar > .btn, .cp-bar > .btn, .rec-bar > .btn { width: 100%; }
+  /* A bar with one wide field (the test picker) lets it take the whole row. */
+  .ia-bar .field:first-child, .rs-bar .field:first-child, .rec-bar .field:first-child { grid-column: 1 / -1; }
+  .rs-bar > .btn, .mps-bar > .btn, .ia-bar > .btn, .cp-bar > .btn, .rec-bar > .btn { grid-column: 1 / -1; }
+
+  /* Button rows: equal buttons that wrap neatly. */
+  .actions { gap: 8px; }
+  .actions > .btn, .actions > .ghost { flex: 1 1 calc(50% - 8px); text-align: center; justify-content: center; }
+  .head-actions { width: 100%; }
+  .head-actions .ghost { flex: 1; }
+  .roster-head { flex-direction: column; }
+  .toolbar > .btn, .toolbar > .ghost { flex: 1 1 calc(50% - 10px); }
+
+  .chips { gap: 6px; }
+  .chip { padding: 3px 10px; font-size: 12.5px; white-space: normal; }
+  .table { font-size: 13px; }
+  .table th, .table td { padding: 7px 9px; }
+
+  /* Pop-ups come up from the bottom edge like a sheet. */
+  .modal-back { place-items: end center; padding: 0; }
+  .modal, .modal.wide { width: 100%; max-height: 92vh; max-height: 92dvh; border-radius: 16px 16px 0 0; padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .modal-head { padding: 14px 16px 0; }
+  .modal-body { padding: 12px 16px 16px; }
+  .modal-foot { flex-direction: column-reverse; }
+  .modal-foot .btn, .modal-foot .ghost { width: 100%; }
+  .combo-list { max-height: 40vh; }
+}
+
+/* Very small phones */
+@media screen and (max-width: 360px) {
+  .main { padding-left: 12px; padding-right: 12px; }
+  .rs-bar, .mps-bar, .ia-bar, .cp-bar, .rec-bar { grid-template-columns: minmax(0, 1fr); }
+  .actions > .btn, .actions > .ghost { flex-basis: 100%; }
+}
+
+/* Phones turned sideways: short screen, so a slimmer top bar and tighter page. */
+@media screen and (max-height: 500px) and (max-width: 960px) {
+  .topbar { padding-top: calc(4px + env(safe-area-inset-top, 0px)); padding-bottom: 4px; }
+  .main { padding-top: 10px; }
+  .page-head { margin-bottom: 10px; }
+  .modal { max-height: 96vh; }
+}
+
+/* One-screen side panel: on shorter windows the menu rows get a little tighter so the whole menu (and the open Account group) is seen without scrolling. */
+@media screen and (min-width: 861px) and (max-height: 1100px) {
+  .sidebar { padding-top: 10px; padding-bottom: 8px; }
+  .side-head { padding-bottom: 8px; min-height: 48px; }
+  .side-nav { gap: 1px; }
+  .sec-label { margin: 10px 0 2px; }
+  .nav-item { min-height: 34px; padding-top: 5px; padding-bottom: 5px; }
+  .sub-item { min-height: 32px; }
+  .side-foot { margin-top: 4px; padding-top: 6px; }
+  .status { padding-top: 2px; padding-bottom: 4px; }
+}
+@media screen and (min-width: 861px) and (max-height: 820px) {
+  .sec-label { margin: 6px 0 0; }
+  .nav-item { min-height: 30px; padding-top: 3px; padding-bottom: 3px; }
+  .sub-item { min-height: 28px; }
+  .side-head { min-height: 40px; padding-bottom: 4px; }
+}

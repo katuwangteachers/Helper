@@ -1,0 +1,27 @@
+/* s23: MPS and levels */
+.mps-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin-bottom: 6px; }
+.mps-bar .field { min-width: 170px; }
+.mps-pass { min-width: 120px; max-width: 140px; }
+.mps-wrap { max-height: 50vh; margin-top: 10px; }
+.mps-table td { vertical-align: top; }
+.mps-table small { display: block; font-size: 11px; color: var(--ink-soft, inherit); }
+.mps-table tr.on td { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.mps-pick { border: 0; background: transparent; color: inherit; font: inherit; font-weight: 600; text-align: left; padding: 0; cursor: pointer; text-decoration: underline dotted; }
+.mps-title { margin: 0 0 10px; }
+.mps-hero { display: flex; flex-wrap: wrap; gap: 20px; align-items: center; }
+.mps-big { min-width: 120px; padding: 12px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface-2, transparent); text-align: center; }
+.mps-big b { display: block; font-size: 40px; line-height: 1.1; }
+.mps-big span { font-size: 12px; letter-spacing: .08em; color: var(--ink-soft, inherit); }
+.mps-level { margin: 0; font-size: 18px; font-weight: 600; }
+.mps-sub { margin: 20px 0 8px; }
+.mps-chart { display: flex; align-items: flex-end; gap: 6px; height: 180px; padding: 22px 4px 22px; border-bottom: 1px solid var(--line); }
+.mps-col { position: relative; flex: 1 1 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch; min-width: 0; }
+.mps-bar-fill { background: var(--good); border-radius: 4px 4px 0 0; min-height: 2px; }
+.mps-bar-fill.under { background: var(--warn); }
+.mps-count { position: absolute; top: -18px; left: 0; right: 0; text-align: center; font-size: 12px; font-weight: 600; }
+.mps-x { position: absolute; bottom: -20px; left: 0; right: 0; text-align: center; font-size: 11px; color: var(--ink-soft, inherit); }
+
+/* s25: trend and compare sections */
+.mps-meter { height: 8px; width: 140px; max-width: 100%; border-radius: 99px; background: var(--sunk); border: 1px solid var(--line-soft); overflow: hidden; margin-bottom: 3px; }
+.mps-meter i { display: block; height: 100%; background: var(--good); }
+.mps-meter i.under { background: var(--warn); }

@@ -1,0 +1,6 @@
+/* sky S2: the Effects switch for the whole app. lib/effectsStore.js sets <html data-effects="on|off">.
+   Off = nothing moves: no animation, no transition, no smooth scrolling. Everything stays visible (entrance animations only
+   hid things "backwards", and the reveal classes are never added when effects are off). Print never animates either. */
+:root[data-effects='off'] *, :root[data-effects='off'] *::before, :root[data-effects='off'] *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+@media (prefers-reduced-motion: reduce) { :root[data-effects] *, :root[data-effects] *::before, :root[data-effects] *::after { animation: none !important; transition: none !important; } }
+@media print { :root[data-effects] *, :root[data-effects] *::before, :root[data-effects] *::after { animation: none !important; transition: none !important; } }

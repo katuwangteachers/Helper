@@ -1,0 +1,31 @@
+# Katuwang: what must never go to GitHub
+# Signing keys and secrets (the licence key generator keeps its private key here)
+tools/keygen/private/
+*.key
+*.pem
+.env
+.env.*
+
+# The teacher's data and backups
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+data/*.db
+backups/
+
+# Built or installed things
+node_modules/
+dist/
+build/
+*.zip
+__pycache__/
+*.pyc
+.venv/
+venv/
+.vite/
+
+# Computer clutter
+.DS_Store
+Thumbs.db

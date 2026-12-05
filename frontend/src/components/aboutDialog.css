@@ -1,0 +1,90 @@
+/* The About pop-up (brandtheme S9). One screen, no scroll bar: a dark hero with the lockup, the story on the left, the five verbs on the right,
+   a short footer. It plays like the app's introduction; every element waits for its own --d (set in AboutDialog.jsx).
+   Only transform, opacity and clip-path animate. Reduced motion: everything is simply there. Print: no motion, no bezel. */
+.modal.about-modal { position: relative; width: min(900px, 100%); border-radius: 16px; overflow-x: hidden; overflow-y: auto; scrollbar-width: none; animation: ab-pop .45s var(--ease, ease-out) both; }
+.about-modal::-webkit-scrollbar { display: none; }
+.modal-back:has(.about-modal) { animation: ab-fade .3s ease-out both; }
+/* the Modal's own header is only the close button here: it floats over the dark hero, the title stays for screen readers */
+.about-modal .modal-head { position: absolute; top: 10px; right: 10px; z-index: 5; padding: 0; }
+.about-modal .modal-head h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.about-modal .modal-head .icon-btn { color: var(--side-strong); transition: background var(--dur-fast, .15s) var(--ease, ease); }
+.about-modal .modal-head .icon-btn:hover { background: var(--side-hover); }
+.about-modal .modal-body { padding: 0; }
+.about { line-height: 1.5; font-size: 14px; }
+.about p { margin: 0; }
+
+/* hero */
+.ab-hero { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 14px 28px; align-items: center; padding: 20px 52px 20px 24px; background: var(--side); color: var(--side-ink); overflow: hidden; }
+.ab-hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--gold), var(--gold-hi, var(--gold)) 60%, transparent); transform-origin: left; animation: ab-line 1.2s var(--ease, ease-out) .7s both; }
+.ab-hero > :not(.ab-bg) { position: relative; z-index: 1; }
+.ab-bg { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; color: var(--gold); }
+.ab-bg svg { position: absolute; right: -70px; top: 50%; margin-top: -150px; opacity: .09; animation: ab-spin 240s linear infinite; }
+.ab-hook { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 16px; line-height: 1.3; letter-spacing: .02em; color: var(--side-strong); animation: ab-wipe .7s var(--ease, ease-out) var(--d) both; }
+.ab-hook svg { flex: none; color: var(--gold); animation: ab-wiggle .7s ease-out calc(var(--d) + .5s) both; transform-origin: 30% 60%; }
+.ab-hook .ic-hi { stroke: var(--side-strong); }
+.ab-tag { margin-top: 6px; font-size: 16px; font-weight: 700; color: var(--pencil); }
+
+/* body */
+.ab-body { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 20px 26px; padding: 18px 24px 4px; }
+.ab-story { display: grid; gap: 10px; align-content: start; }
+.ab-meet { font-size: 16px; font-weight: 700; }
+.ab-side { display: grid; gap: 8px; align-content: start; }
+.ab-lead { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14.5px; }
+.ab-lead svg { flex: none; color: var(--accent-text); animation: ab-twinkle .8s ease-out calc(var(--d) + .2s) both; }
+.about-modal .ic-hi { stroke: var(--accent-text); }
+.ab-verbs { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.ab-verbs li { position: relative; overflow: hidden; display: flex; align-items: center; gap: 10px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); font-size: 13.5px; line-height: 1.35; animation: ab-in-r .5s var(--ease, ease-out) var(--d) both; transition: transform var(--dur-fast, .15s) var(--ease, ease), border-color var(--dur-fast, .15s) var(--ease, ease); }
+.ab-verbs li:hover { transform: translateY(-1px); border-color: var(--gold); }
+/* one gold light crosses each tile just after it lands */
+.ab-verbs li::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 35%, color-mix(in srgb, var(--gold) 30%, transparent) 50%, transparent 65%); transform: translateX(-120%); animation: ab-sweep .9s ease-out calc(var(--d) + .35s) both; }
+.ab-ico { flex: none; width: 34px; height: 34px; border-radius: 9px; display: grid; place-items: center; background: color-mix(in srgb, var(--gold) 16%, transparent); color: var(--accent-text); animation: ab-pop-i .45s cubic-bezier(.3, 1.5, .5, 1) calc(var(--d) + .15s) both; }
+.ab-verbs b { letter-spacing: .04em; }
+
+/* footer */
+.ab-foot { display: grid; gap: 10px; padding: 12px 24px 16px; }
+.ab-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; padding-top: 10px; border-top: 1px solid var(--line); }
+.ab-contact { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 14px; margin: 0; font-size: 13px; color: var(--ink-soft); }
+.ab-contact a { display: inline-flex; align-items: center; gap: 4px; color: var(--accent-text); text-decoration: underline; text-underline-offset: 2px; }
+.ab-contact a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 3px; }
+.ab-sign { display: flex; align-items: center; gap: 8px; font-weight: 700; }
+.about-heart svg { color: var(--gold); display: block; animation: ab-beat 1.1s ease-in-out calc(var(--d) + .3s) 2 both; transform-origin: center; }
+.about-heart svg path { fill: var(--gold); }
+.ab-tags { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 6px; margin: 0; padding: 0; list-style: none; font-size: 12px; color: var(--ink-soft); }
+.ab-tags li { padding: 2px 9px; border: 1px solid var(--line); border-radius: 999px; animation: ab-pop-i .4s cubic-bezier(.3, 1.4, .5, 1) var(--d) both; }
+
+/* text that rises in */
+.ab-up { animation: ab-up .5s var(--ease, ease-out) var(--d) both; }
+
+@keyframes ab-fade { from { opacity: 0; } }
+@keyframes ab-pop { from { opacity: 0; transform: translateY(16px) scale(.96); } }
+@keyframes ab-up { from { opacity: 0; transform: translateY(10px); } }
+@keyframes ab-in-r { from { opacity: 0; transform: translateX(22px); } }
+@keyframes ab-wipe { from { opacity: 0; clip-path: inset(0 100% 0 0); transform: translateX(-12px); } to { opacity: 1; clip-path: inset(0 0 0 0); transform: none; } }
+@keyframes ab-line { from { transform: scaleX(0); } }
+@keyframes ab-pop-i { from { opacity: 0; transform: scale(.55); } }
+@keyframes ab-sweep { to { transform: translateX(120%); } }
+@keyframes ab-wiggle { 0% { transform: rotate(0); } 30% { transform: rotate(-14deg); } 60% { transform: rotate(8deg); } 100% { transform: rotate(0); } }
+@keyframes ab-twinkle { from { opacity: 0; transform: scale(.4) rotate(-60deg); } }
+@keyframes ab-beat { 0%, 100% { transform: scale(1); } 30% { transform: scale(1.35); } 55% { transform: scale(1); } 75% { transform: scale(1.18); } }
+@keyframes ab-spin { to { transform: rotate(360deg); } }
+
+/* shorter windows: the same page, a little smaller, so it still fits without a scroll bar */
+@media (max-height: 720px) and (min-width: 761px) { .about { zoom: .9; } }
+@media (max-height: 620px) and (min-width: 761px) { .about { zoom: .8; } }
+/* narrow windows and phones: one column (the pop-up is a sheet there and may scroll, with the bar hidden) */
+@media (max-width: 760px) {
+  .ab-hero { grid-template-columns: 1fr; padding: 18px 48px 16px 18px; }
+  .ab-body { grid-template-columns: 1fr; padding: 14px 18px 2px; }
+  .ab-foot { padding: 10px 18px 16px; }
+  .ab-tags { justify-content: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modal.about-modal, .modal-back:has(.about-modal), .about-modal *, .about-modal *::after { animation: none !important; }
+  .ab-verbs li, .about-modal .modal-head .icon-btn { transition: none; }
+}
+@media print {
+  .ab-bg { display: none; }
+  .modal.about-modal, .about-modal *, .about-modal *::after { animation: none !important; }
+  .ab-verbs li { break-inside: avoid; }
+}

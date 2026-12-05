@@ -1,0 +1,114 @@
+/* s26: test results, class result and result slips */
+.rs-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin-bottom: 6px; }
+.rs-bar .field { min-width: 180px; }
+.rs-mark { min-width: 120px; max-width: 140px; }
+.rs-wrap { max-height: 55vh; margin-top: 10px; }
+.rs-title { margin: 0 0 8px; }
+.rs-preview { max-width: 110mm; margin-top: 12px; }
+
+/* printed pages: hidden on screen, the only thing printed in the print window */
+.rep-print { display: none; }
+.rep-head { display: flex; align-items: center; gap: 12px; justify-content: center; margin-bottom: 6mm; }
+.rep-head-text { display: flex; flex-direction: column; text-align: center; line-height: 1.3; }
+.rep-head-text b { font-size: 15pt; }
+.rep-head-text span { font-size: 9.5pt; }
+.rep-logo { width: 18mm; height: 18mm; object-fit: contain; }
+.rep-logo.sm { width: 11mm; height: 11mm; }
+.rep-title { text-align: center; font-size: 14pt; letter-spacing: .08em; margin: 2mm 0 1mm; }
+.rep-sub { text-align: center; font-size: 10.5pt; margin: 0 0 5mm; }
+.rep-table { width: 100%; border-collapse: collapse; font-size: 10pt; }
+.rep-table th, .rep-table td { border: 0.3mm solid #444; padding: 1.2mm 2mm; text-align: left; }
+.rep-table th { background: #eee; }
+.rep-table thead { display: table-header-group; }
+.rep-table tr { break-inside: avoid; page-break-inside: avoid; }
+.rep-sum { display: flex; flex-wrap: wrap; gap: 2mm 8mm; margin-top: 5mm; font-size: 10pt; break-inside: avoid; }
+.rep-sign { margin-top: 16mm; display: flex; justify-content: flex-end; break-inside: avoid; }
+.rep-sign div { width: 70mm; text-align: center; display: flex; flex-direction: column; }
+.rep-sign i { border-bottom: 0.3mm solid #000; height: 8mm; }
+.rep-sign span { font-size: 9pt; }
+
+.rep-slips { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, 1fr); break-after: page; page-break-after: always; overflow: hidden; }
+.rep-slips:last-child { break-after: auto; page-break-after: auto; }
+.rep-slip { border: 0.25mm dashed #888; padding: 7mm 8mm; display: flex; flex-direction: column; gap: 1.6mm; font-size: 9.5pt; color: #000; background: #fff; overflow: hidden; }
+.rep-slip-head { display: flex; align-items: center; gap: 3mm; justify-content: center; }
+.rep-slip-head .rep-head-text b { font-size: 10.5pt; }
+.rep-slip-head .rep-head-text span { font-size: 8pt; }
+.rep-slip-title { margin: 1mm 0 0; text-align: center; font-size: 10pt; letter-spacing: .1em; }
+.rep-slip-name { margin: 0; text-align: center; font-weight: 700; font-size: 11.5pt; }
+.rep-slip-info { margin: 0; text-align: center; font-size: 8.5pt; line-height: 1.35; }
+.rep-slip-score { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 2mm; text-align: center; margin: 1mm 0; }
+.rep-slip-score div { border: 0.25mm solid #666; border-radius: 1.5mm; padding: 1.2mm 1mm; display: flex; flex-direction: column; }
+.rep-slip-score b { font-size: 12pt; }
+.rep-slip-score span { font-size: 7pt; }
+.rep-slip-score .low b { color: #a6311a; }
+.rep-slip-line { margin: 0; font-size: 8.5pt; line-height: 1.3; }
+.rep-slip-sign { margin-top: auto; display: flex; justify-content: space-between; gap: 6mm; font-size: 7.5pt; text-align: center; }
+.rep-slip-sign span { flex: 1; border-top: 0.25mm solid #000; padding-top: 0.8mm; }
+
+/* the preview on screen keeps the app colours */
+.rs-preview .rep-slip { color: inherit; background: var(--surface, #fff); border: 1px dashed var(--line, #bbb); border-radius: 10px; font-size: 14px; min-height: 280px; }
+.rs-preview .rep-logo.sm { width: 38px; height: 38px; }
+.rs-preview .rep-head-text b { font-size: 15px; }
+.rs-preview .rep-head-text span, .rs-preview .rep-slip-info, .rs-preview .rep-slip-line { font-size: 12.5px; }
+.rs-preview .rep-slip-name { font-size: 16px; }
+.rs-preview .rep-slip-score b { font-size: 18px; }
+.rs-preview .rep-slip-score span, .rs-preview .rep-slip-sign { font-size: 11px; }
+.rs-preview .rep-slip-score div { border-color: var(--line, #bbb); }
+.rs-preview .rep-slip-sign span { border-top-color: var(--ink-soft, #666); }
+
+@media print {
+  html, body { background: #fff !important; margin: 0 !important; padding: 0 !important; }
+  #root { display: none !important; }
+  .rep-print { display: block; color: #000; background: #fff; }
+}
+
+/* s27: printed report documents */
+.rep-h { margin: 5mm 0 2mm; font-size: 11pt; }
+.rep-note { font-size: 8.5pt; margin: 2mm 0 0; line-height: 1.35; }
+.rep-doc .rep-table { font-size: 9pt; }
+.rep-doc .rep-table td, .rep-doc .rep-table th { vertical-align: top; }
+.rep-section { break-inside: auto; }
+
+/* results S1b: Correct responses, MPS and Competencies on the app theme (tokens only: cards, sunk wells, soft row lines; works in Light and Dark) */
+.rs-split { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(280px, 1fr); gap: 18px; align-items: start; }
+.rs-ladder { max-height: 68vh; }
+.rs-side { display: grid; gap: 12px; position: sticky; top: 0; }
+.rs-panel { background: var(--surface); border: 1px solid var(--line-card, var(--line)); border-radius: var(--radius); box-shadow: var(--shadow); padding: 12px 16px; }
+.rs-h { margin: 16px 0 8px; font-size: 15px; font-weight: 600; }
+.rs-split > div > .rs-h:first-child { margin-top: 0; }
+.rs-info, .rs-bands { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; margin: 0; font-size: 14px; align-items: center; }
+.rs-info dt, .rs-bands dt { color: var(--ink-soft); }
+.rs-info dd, .rs-bands dd { margin: 0; text-align: right; font-weight: 600; }
+.rs-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.rs-tile { background: var(--sunk, var(--surface-2)); border: 1px solid var(--line-soft, var(--line)); border-radius: 10px; padding: 10px 12px; display: grid; gap: 2px; }
+.rs-tile.wide { grid-column: 1 / -1; }
+.rs-tile b { font-size: 22px; line-height: 1.15; font-variant-numeric: tabular-nums; order: 3; }
+.rs-tile span { font-size: 13px; color: var(--ink-soft); order: 2; }
+.rs-tile small { font-size: 11px; color: var(--ink-soft); opacity: .85; order: 1; }
+.rs-tiles.two .rs-tile span { color: var(--ink); font-weight: 600; }
+.rs-t th, .rs-t td { vertical-align: middle; }
+.rs-t th { text-align: center; white-space: normal; }
+.rs-t th:first-child { text-align: left; }
+.rs-t td.rs-n, .rs-t th.rs-n { text-align: center; font-variant-numeric: tabular-nums; }
+.rs-t tfoot th { position: sticky; bottom: 0; background: var(--sunk, var(--surface-2)); border-top: 1px solid var(--line-card, var(--line)); color: var(--ink); }
+.rs-t tr.rs-dim td { color: var(--ink-soft); }
+.rs-t td.rs-n b { font-weight: 600; }
+.rs-int { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 600; white-space: nowrap; border: 1px solid transparent; }
+.rs-int.good { color: var(--good); background: color-mix(in srgb, var(--good) 14%, transparent); border-color: color-mix(in srgb, var(--good) 35%, transparent); }
+.rs-int.warn { color: var(--accent-text); background: color-mix(in srgb, var(--accent) 16%, transparent); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+.rs-int.bad { color: var(--red); background: color-mix(in srgb, var(--red) 12%, transparent); border-color: color-mix(in srgb, var(--red) 35%, transparent); }
+.rs-comp { max-height: none; }
+.rs-comp .rs-name { min-width: 280px; max-width: 460px; line-height: 1.4; white-space: normal; }
+.rs-comp .rs-name small { display: block; font-size: 11px; font-weight: 600; letter-spacing: .04em; color: var(--accent-text); }
+.rs-conclusion { margin: 14px 0 0; padding: 12px 16px; background: var(--sunk, var(--surface-2)); border: 1px solid var(--line-soft, var(--line)); border-left: 3px solid var(--accent); border-radius: 10px; font-size: 14px; line-height: 1.55; }
+@media (max-width: 900px) { .rs-split { grid-template-columns: 1fr; } .rs-side { position: static; } }
+
+/* results S1c: the top bar lines up (a .field keeps a bottom margin, which pushed the buttons below the inputs) */
+.rs-bar { align-items: flex-end; margin-bottom: 14px; }
+.rs-bar .field { margin-bottom: 0; }
+.rs-bar .btn { min-height: 42px; white-space: nowrap; }
+.rs-note { margin: -6px 0 10px; padding: 0; white-space: normal; min-height: 0; }
+.rs-act { white-space: nowrap; text-align: right; }
+.rs-act > * + * { margin-left: 8px; }
+.rs-t td.rs-name small, td.rs-name small { display: block; font-size: 11px; color: var(--ink-soft); }
+.rs-headline { display: flex; align-items: flex-start; gap: 12px; }

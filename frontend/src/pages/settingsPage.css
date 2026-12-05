@@ -1,0 +1,70 @@
+/* s28: Settings. Reuses .card, .field, .btn, .chip and the table styles. */
+.st-title { margin: 0 0 6px; }
+.st-seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line-card); border-radius: var(--ctl-r); box-shadow: var(--inset); background: var(--sunk); overflow: hidden; background: var(--surface); margin: 8px 0; }
+.st-seg button { background: none; border: 0; padding: 8px 14px; font-size: 14px; color: var(--ink-soft); cursor: pointer; }
+.st-seg button.on { background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+.st-try { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin: 8px 0; }
+.st-try .field { max-width: 160px; margin-bottom: 0; }
+.st-try .st-out { min-height: 42px; }
+.st-out { min-height: 40px; display: flex; align-items: center; padding: 0 16px; border: 1px solid var(--line); border-radius: 10px; color: var(--ink-soft); }
+.st-out b { font-size: 24px; color: var(--ink); margin-right: 6px; }
+.table-wrap.st-wrap { max-width: 460px; max-height: 46vh; margin-top: 10px; scrollbar-width: thin; scrollbar-color: var(--line-field) transparent; }
+/* grade tables: two equal number columns and a narrow action column, so a row is not stretched across the card */
+.st-grid { table-layout: fixed; font-variant-numeric: tabular-nums; }
+.st-grid th, .st-grid td { padding-left: 14px; padding-right: 14px; }
+.st-grid th { z-index: 1; }
+.st-edit th:last-child { width: 64px; }
+.st-edit td { padding-top: 6px; padding-bottom: 6px; }
+.st-edit td:last-child { padding-left: 0; padding-right: 10px; }
+.st-edit input {
+  font: inherit; width: 100%; color: var(--ink); background: var(--surface-2); border: 1px solid var(--line-field); box-shadow: var(--inset);
+  border-radius: var(--ctl-r-sm); padding: 7px 11px; transition: border-color var(--dur-fast) var(--ease);
+}
+.st-edit input:hover { border-color: var(--line-field-hover); }
+.st-edit input:focus { border-color: var(--edge-gold); outline: 2px solid transparent; box-shadow: var(--inset), 0 0 0 3px var(--ring); }
+.st-del { width: 36px; height: 36px; margin-left: auto; color: var(--ink-soft); transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease); }
+.st-del:hover, .st-del:focus-visible { color: var(--red); background: color-mix(in srgb, var(--red) 12%, transparent); }
+.st-table-actions { flex-wrap: wrap; }
+@media (max-width: 640px) {
+  .st-grid th, .st-grid td { padding-left: 8px; padding-right: 8px; }
+  .st-edit th:last-child { width: 52px; }
+  .st-del { width: 44px; height: 44px; }
+}
+.st-pass { max-width: 160px; }
+.st-problem { border: 1px solid var(--red); border-radius: 10px; padding: 8px 12px; margin: 8px 0; color: var(--red); }
+.st-problem p { margin: 2px 0; font-size: 14px; }
+
+/* Quick template: my subjects (s30) */
+.st-grades button { min-width: 40px; }
+.st-group { margin-top: 12px; }
+.st-group-name { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); margin: 12px 0 6px; }
+.st-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.st-chip { font: inherit; font-size: 13.5px; color: var(--ink); background: var(--surface); border: 1px solid var(--line-field); border-radius: 999px; padding: 5px 12px; cursor: pointer; }
+.st-chip.on { background: var(--accent); border-color: var(--edge-gold); color: var(--accent-ink); }
+.st-chip.mine { cursor: default; display: inline-flex; align-items: center; gap: 6px; padding-right: 6px; background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.st-chip.mine button { width: 24px; height: 24px; display: grid; place-items: center; flex: none; border: 0; border-radius: 50%; background: none; color: var(--ink-soft); cursor: pointer; padding: 0; }
+.st-chip.mine button:hover, .st-chip.mine button:focus-visible { color: var(--red); background: color-mix(in srgb, var(--red) 12%, transparent); }
+.st-chip.mine button svg { margin: 0; }
+
+/* s: DepEd table and my own table side by side */
+.st-compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 8px; }
+.st-side { display: flex; flex-direction: column; min-width: 0; padding: 14px; border: 1px solid var(--line-card); border-radius: 12px; }
+.st-side.on { border-color: var(--edge-gold); box-shadow: 0 0 0 1px var(--edge-gold); }
+.st-side-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 28px; }
+.st-side-head h4 { margin: 0; font-size: 15px; }
+.st-side > p { flex: 1; font-size: 13.5px; }
+.st-side .table-wrap.st-wrap { max-width: none; height: 46vh; min-height: 240px; }
+.st-compare .st-grid tbody tr { height: 52px; }
+.table-wrap .st-edit tbody tr.diff { background: color-mix(in srgb, var(--accent) 18%, transparent); }
+.st-out { gap: 6px; }
+.st-out.on { border-color: var(--edge-gold); color: var(--ink); }
+.st-out b { margin: 0; }
+@media (max-width: 900px) { .st-compare { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { .st-side { padding: 10px; } }
+
+/* sky S3: Effects and animation card. Reuses .card and .st-seg. */
+.fx-now { margin: 6px 0 10px; }
+
+/* sky S8b: the internet moon switch sits under a line in the Effects card. */
+.fx-sep { border: 0; border-top: 1px solid var(--line); margin: 16px 0 12px; }
+.fx-sub { margin: 0 0 6px; font-size: 15px; }

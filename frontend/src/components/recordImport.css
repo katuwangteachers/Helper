@@ -1,0 +1,40 @@
+/* Import class record pop-up: same drop well, chips, field wells and cards as the rest of the app; tokens only (light and dark follow the theme). */
+.ri-drop { display: flex; align-items: center; gap: 14px; text-align: left; padding: 18px 20px; }
+.ri-drop.compact { padding: 10px 14px; gap: 10px; }
+.ri-drop-ico { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--surface); border: 1px solid var(--line-card); color: var(--accent-text); box-shadow: var(--e1), var(--hl); }
+.ri-drop.compact .ri-drop-ico { width: 32px; height: 32px; }
+.ri-drop.over .ri-drop-ico { border-color: var(--edge-gold); }
+.ri-drop-text { min-width: 0; }
+.ri-drop .drop-main { margin: 0 0 4px; }
+.ri-drop.compact .drop-main { margin: 0; font-size: 14px; }
+.ri-drop .drop-hint { margin: 0; font-size: 13px; }
+
+.ri-file { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; padding: 12px 14px; border: 1px solid var(--line-card); border-radius: var(--radius); background: var(--surface); box-shadow: var(--e1), var(--hl); }
+.ri-file-main { min-width: 0; }
+.ri-file-name { display: block; overflow-wrap: anywhere; }
+.ri-chips { margin: 6px 0 0; gap: 6px; }
+.ri-into { margin: 10px 2px 4px; font-size: 14px; color: var(--ink-soft); }
+.ri-into-k { font-weight: 700; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; margin-right: 6px; color: var(--accent-text); }
+
+.ri-sheets { list-style: none; margin: 10px 0 0; padding: 2px; display: grid; gap: 10px; max-height: 42vh; overflow: auto; }
+.ri-sheet { padding: 12px 14px; border: 1px solid var(--line-card); border-left: 3px solid var(--pencil); border-radius: var(--radius); background: var(--surface); box-shadow: var(--e1), var(--hl); transition: opacity var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease); }
+.ri-sheet.off { border-left-color: var(--line-card); background: var(--surface-2); box-shadow: none; }
+.ri-sheet.off .ri-sheet-name, .ri-sheet.off .ri-chips { opacity: .65; }
+.ri-sheet.bad { border-left-color: var(--red); }
+.ri-sheet-top { display: flex; align-items: center; gap: 10px; }
+.ri-pick { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; cursor: pointer; }
+.ri-pick input, .ri-check input { width: 18px; height: 18px; flex: none; }
+.ri-sheet-name { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+.ri-sheet-name small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; margin: 0; }
+.ri-arrow { flex: none; color: var(--ink-soft); display: grid; }
+.ri-term { margin: 0; flex: none; width: 150px; }
+.ri-term select { width: 100%; }
+.ri-callout { margin: 8px 0 0; padding: 8px 12px; border: 1px solid var(--line-card); border-left: 3px solid var(--red); border-radius: 10px; background: var(--surface-2); color: var(--ink); font-size: 14px; }
+.ri-callout.warn { border-left-color: var(--pencil); }
+.ri-callout.bad { border-left-color: var(--red); color: var(--red); }
+summary.ri-callout { cursor: pointer; }
+.ri-miss { margin-top: 2px; }
+.ri-note { margin: 6px 2px 0; font-size: 13px; overflow-wrap: anywhere; }
+.ri-check { display: flex; gap: 10px; align-items: flex-start; margin: 12px 2px 0; font-size: 14px; cursor: pointer; }
+.ri-check input { margin-top: 2px; }
+@media (max-width: 560px) { .ri-sheet-top { flex-wrap: wrap; } .ri-arrow { display: none; } .ri-term { width: 100%; } .ri-drop { flex-direction: column; text-align: center; } }

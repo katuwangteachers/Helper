@@ -1,0 +1,43 @@
+/* brandtheme S2: emblem + name as one lockup. All sizes come from --s (the emblem height), so the proportions never drift.
+   Colours: --lockup-ink for the name, --lockup-sub for the subtitle (set by the surface it sits on; both are contrast-tested tokens). */
+.kw-lockup { --g: .26; /* gap between emblem and text, in emblem heights */
+  /* where the text starts: the name behind the K (its centre is .35 of the emblem from the left), the subtitle behind the 2 (.64) */
+  --ox-name: calc(var(--s) * (-.654 - var(--g))); --oy-name: calc(var(--s) * .12);
+  --ox-sub: calc(var(--s) * (-.358 - var(--g))); --oy-sub: calc(var(--s) * -.2);
+  --lockup-ink: var(--side-strong); --lockup-sub: var(--pencil); display: inline-flex; align-items: center; gap: calc(var(--s) * var(--g)); max-width: 100%; }
+.kw-lockup .kw-text { display: grid; gap: calc(var(--s) * .1); line-height: 1; min-width: 0; white-space: nowrap; }
+.kw-word { font-weight: 800; font-size: calc(var(--s) * .5); letter-spacing: .035em; color: var(--lockup-ink); }
+/* the subtitle letters are spread edge to edge under the name (like the logo), whatever font the computer has */
+.kw-sub { display: flex; justify-content: space-between; font-weight: 700; font-size: calc(var(--s) * .195); text-transform: uppercase; color: var(--lockup-sub); }
+.kw-sub i { font-style: normal; }
+.kw-sub .sp { width: .5em; }
+.kw-l-compact .kw-word { font-size: calc(var(--s) * .47); letter-spacing: .1em; }
+.kw-l-compact .kw-sub { font-size: max(8px, calc(var(--s) * .215)); }
+.kw-l-compact { --g: .3; gap: calc(var(--s) * .3); }
+.kw-l-icon { gap: 0; }
+.kw-lockup .kw-logo { position: relative; z-index: 2; }
+.kw-lockup .kw-text { position: relative; z-index: 1; }
+
+/* the same light crosses the name after it crosses the emblem (hover, and once after the intro) */
+@supports (-webkit-background-clip: text) or (background-clip: text) {
+  .kw-word {
+    background: linear-gradient(105deg, var(--lockup-ink) 0 43%, var(--gold-hi) 50%, var(--lockup-ink) 57% 100%) 100% 0 / 250% 100% no-repeat;
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent;
+  }
+  .kw-lockup:hover .kw-word { animation: kwl-sheen .9s ease-out .25s both; }
+  .kw-lm-intro .kw-word, .kw-lm-loop .kw-word { --ox: var(--ox-name); --oy: var(--oy-name); animation: kwl-out .75s var(--ease, ease-out) 1.25s both, kwl-sheen .9s ease-out 2.4s both; }
+}
+.kw-lm-intro .kw-sub, .kw-lm-loop .kw-sub { --ox: var(--ox-sub); --oy: var(--oy-sub); animation: kwl-out .75s var(--ease, ease-out) 1.65s both; }
+/* the name comes OUT of the K and the subtitle out of the 2: each starts hidden behind the emblem at its letter, then slides out to the right while the window that shows it opens (the emblem sits on top) */
+@keyframes kwl-out { 0% { clip-path: inset(0 100% 0 0); transform: translate(var(--ox, 0), var(--oy, 0)); opacity: 0; } 12% { opacity: 1; } 100% { clip-path: inset(0 0 0 0); transform: translate(0, 0); opacity: 1; } }
+@keyframes kwl-sheen { from { background-position: 100% 0; } to { background-position: 0% 0; } }
+/* a still lockup (the trademark button): no hover sweep, nothing moves */
+.kw-still .kw-shine, .kw-still .kw-word, .kw-still .kw-sub { animation: none !important; }
+.kw-still .kw-shine { display: none; }
+@media (prefers-reduced-motion: reduce) { .kw-lockup .kw-word, .kw-lockup .kw-sub { animation: none !important; } }
+@media print { .kw-lockup .kw-word, .kw-lockup .kw-sub { animation: none !important; } }
+
+/* on light surfaces (phone top bar) */
+.topbar .kw-lockup { --lockup-ink: var(--ink); --lockup-sub: var(--accent-text); }
+/* collapsed side panel shows the emblem only */
+@media (min-width: 861px) { .sidebar.collapsed .kw-text { display: none; } }

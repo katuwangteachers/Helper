@@ -1,0 +1,32 @@
+/* ecrprev-s1: print preview pop-up. Same Modal, .btn, .seg and .chip as the rest of the app; only the sheets are new. */
+.modal.wide.pp-modal { width: min(1200px, 100%); }
+.pp-modal .modal-body { display: flex; flex-direction: column; gap: 10px; }
+.pp-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; }
+.pp-paper { margin: 0; font-size: 13px; }
+.pp-scroll { overflow: auto; max-height: calc(100vh - 240px); min-height: 160px; padding: 12px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; }
+.pp-slot { margin: 0 auto 14px; }
+.pp-slot:last-child { margin-bottom: 0; }
+
+/* A sheet is the paper itself: always white with black ink, like the printout, in dark mode too. */
+.pp-sheet { position: relative; box-sizing: border-box; padding: 8mm; background: #fff; color: #000; overflow: hidden; transform-origin: top left; box-shadow: var(--shadow, 0 2px 10px rgba(0, 0, 0, .25)); }
+.pp-inner { width: 100%; }
+.pp-num { position: absolute; right: 8mm; bottom: 3mm; font-size: 7.5pt; color: #555; }
+
+/* Measuring only: off screen, at the real paper width, never seen. */
+.pp-stage { position: fixed; left: -20000px; top: 0; visibility: hidden; pointer-events: none; background: #fff; color: #000; }
+
+/* Printing: each sheet is one page of the paper, the margin is in the sheet (so @page margin is 0). */
+.pp-print { box-shadow: none; transform: none; break-after: page; page-break-after: always; }
+.pp-print:last-child { break-after: auto; page-break-after: auto; }
+@media print { .pp-print .pp-num { color: #555; } }
+@media screen and (max-width: 640px) { .pp-scroll { max-height: calc(100vh - 260px); padding: 8px; } .pp-bar .pp-view { margin-left: 0; } }
+
+/* ecrprev-s5: the sheets chosen for one preview (Term 1, 2, 3, Final) sit in the same bar as Fit width / Actual size. */
+
+/* ecrprev S7: the bar reads left to right: page count, paper, the sheets to print (what goes on paper), then on the right the view size.
+   Only the sheet choice is accent-coloured (it changes the printout). The view size is a quiet raised tab, so the bar has one highlight, not two. */
+.pp-bar .pp-pick { flex-wrap: wrap; }
+.pp-bar .pp-pick button.on::before { content: "\2713"; margin-right: 6px; font-weight: 700; }
+.pp-bar .pp-view { margin-left: auto; }
+.pp-bar .pp-view button.on { background: var(--surface-2); color: var(--ink); box-shadow: inset 0 -2px 0 var(--accent); }
+.pp-bar .pp-view button:not(.on):hover { background: var(--surface-2); }

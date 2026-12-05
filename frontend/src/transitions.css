@@ -1,0 +1,33 @@
+/* transitions: moving between pages, tabs, light and dark, and opening the workspace after sign-in.
+   Only transform, opacity and colours move. Everything is skipped for the computer's "reduce motion". Tokens only. */
+
+/* T0: opening the workspace right after sign-in: the side panel slides in, the top bar drops, the page rises (the page uses .page-swap below) */
+@keyframes tr-open { from { opacity: 0; } }
+@keyframes tr-side { from { opacity: 0; transform: translateX(-28px); } }
+@keyframes tr-top { from { opacity: 0; transform: translateY(-14px); } }
+.shell { animation: tr-open .45s var(--ease) backwards; }
+.shell > .sidebar { animation: tr-side .6s cubic-bezier(.22, 1.1, .36, 1) .05s backwards; }
+.shell .content > .topbar { animation: tr-top .5s var(--ease) .18s backwards; }
+@media (max-width: 860px) { .shell > .sidebar { animation: none; } }
+
+/* T1: a new page eases in (the old one leaves at once, so nothing waits). backwards: no transform is left on the page afterwards. */
+@keyframes tr-page { from { opacity: 0; transform: translateY(12px); } }
+.page-swap { animation: tr-page .32s var(--ease) .04s backwards; }
+
+/* T2: tabs and segmented switches: what follows them eases in again (useTabSwap.js) */
+@keyframes tr-swap { from { opacity: .35; transform: translateY(6px); } }
+.swap-in { animation: tr-swap .22s var(--ease) backwards; }
+.nav-item, .sub-item, .group-head, .top-theme, .seg button, .check-key-sets button, .lg-nav button { transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease); }
+
+/* T3: light and dark. Where the window supports it the new theme grows as a circle from the button (lib/themeSwap.js); else a quick colour fade. */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 2; }
+html.theme-fade, html.theme-fade *, html.theme-fade *::before, html.theme-fade *::after {
+  transition: background-color .4s ease, color .4s ease, border-color .4s ease, fill .4s ease, stroke .4s ease, box-shadow .4s ease !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .shell, .shell > .sidebar, .shell .content > .topbar, .page-swap, .swap-in { animation: none !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+@media print { .shell, .shell > .sidebar, .shell .content > .topbar, .page-swap, .swap-in { animation: none !important; } }

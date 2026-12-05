@@ -1,0 +1,5 @@
+/* Reports: the three reports have their own sub-links in the side panel. */
+/* The reports keep their own page code: hide their title block and let them fill the tab. */
+.rp-body .page-head { display: none; }
+.rp-body > :first-child { margin-top: 0; }
+.rp-body .page, .rp-body .page.wide { max-width: none; width: auto; margin: 0; }

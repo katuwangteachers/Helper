@@ -1,0 +1,12 @@
+/* avatar A3: Dong's speech bubble. The .card and .btn look, theme tokens only. No motion. */
+.card.dong-bubble { position: relative; width: min(300px, calc(100vw - 32px)); padding: 14px 16px; border-color: var(--accent-text); overflow-wrap: anywhere; }
+.card.dong-bubble.warn { border-color: var(--red); }
+.dong-bubble-text { max-height: max(140px, calc(100vh - 300px)); overflow-y: auto; }
+.dong-bubble-text strong { display: block; }
+.dong-bubble-text p { margin: 4px 0 0; }
+.dong-bubble-btns { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin-top: 12px; }
+/* the tail: a small square turned 45 degrees, showing two of its borders */
+.dong-bubble::after { content: ''; position: absolute; width: 12px; height: 12px; background: var(--surface); border: solid; border-color: inherit; transform: rotate(45deg); }
+.dong-bubble.tail-down::after { bottom: -7px; right: 44px; border-width: 0 1px 1px 0; }
+.dong-bubble.tail-right::after { right: -7px; bottom: 26px; border-width: 1px 1px 0 0; }
+@media print { .card.dong-bubble { display: none; } }

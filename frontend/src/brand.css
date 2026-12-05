@@ -1,0 +1,59 @@
+/* s12e / brandtheme S2: brand. Same colour variables as the rest of the app (light and dark); loaded after styles.css. */
+.top-brand { letter-spacing: .12em; font-weight: 800; }
+
+.brand-hero {
+  position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 20px 24px; align-items: center;
+  margin: 0 0 20px; padding: 26px 28px; border-radius: 16px; background: var(--side); color: var(--side-ink);
+  border: 1px solid var(--side-line);
+}
+.brand-hero-tag { margin: 14px 0 0; font-size: 20px; font-weight: 600; color: var(--side-strong); }
+.brand-hero-about { margin: 6px 0 0; max-width: 62ch; font-size: 14px; line-height: 1.55; }
+.brand-verbs { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 16px 0 0; list-style: none; border-top: 1px solid var(--side-line); }
+.brand-verbs li { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px 7px 10px; border-radius: 999px; background: var(--side-hover); color: var(--side-strong); font-weight: 600; font-size: 14px; }
+.brand-verbs li svg { color: var(--side-strong); }
+.brand-verbs li + li::before { content: none; }
+@media (max-width: 640px) {
+  .brand-hero { grid-template-columns: 1fr; padding: 20px; }
+  .brand-hero-lock { --s: 64px !important; }
+  .brand-hero-tag { font-size: 17px; }
+}
+
+/* ---------- brandtheme S5: Home ---------- */
+/* watermark: a slow clock bezel behind the hero, clipped to the hero, paused when the tab is hidden */
+.brand-hero > :not(.brand-hero-bg) { position: relative; z-index: 1; }
+.brand-hero-bg { position: absolute; inset: 0; z-index: 0; overflow: hidden; border-radius: inherit; pointer-events: none; color: var(--gold); }
+.brand-hero-bg svg { position: absolute; right: -90px; top: 50%; margin-top: -170px; opacity: .08; animation: bw-spin 240s linear infinite; }
+.brand-hero.paused .brand-hero-bg svg { animation-play-state: paused; }
+@keyframes bw-spin { to { transform: rotate(360deg); } }
+/* heartbeat divider */
+.hb-divider { margin: -4px 0 12px; height: 28px; overflow: hidden; }
+.hb-divider svg { display: block; }
+.hb-line.hb-arm { stroke-dashoffset: 100; }
+.hb-line.hb-go { animation: hb-draw 1.4s cubic-bezier(.5, 0, .2, 1) both; }
+@keyframes hb-draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+/* real counts */
+.home-stats { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 16px; padding: 0; list-style: none; }
+.home-stats li { display: flex; align-items: baseline; gap: 8px; padding: 8px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+.home-stats b { font-size: 22px; font-weight: 800; color: var(--accent-text); font-variant-numeric: tabular-nums; }
+.home-stats span { font-size: 13px; color: var(--ink-soft); }
+/* cards rise in once (useReveal); hidden only after the hook has armed them */
+.rv { opacity: 0; transform: translateY(14px); }
+.rv.rv-in { opacity: 1; transform: none; transition: opacity .5s var(--ease) var(--rv-d, 0s), transform .5s var(--ease) var(--rv-d, 0s); }
+@media (prefers-reduced-motion: reduce) {
+  .brand-hero-bg svg, .hb-line { animation: none !important; }
+  .rv { opacity: 1; transform: none; }
+}
+@media print { .brand-hero-bg, .hb-divider { display: none; } .rv { opacity: 1; transform: none; } }
+
+/* typewriter lines: the invisible full text holds the space, the typed text sits on top of it */
+.tw { position: relative; }
+.tw-ghost { opacity: 0; }
+.tw-live { position: absolute; inset: 0; user-select: none; }
+.tw-caret { display: inline-block; width: 2px; height: 1em; margin-left: 2px; vertical-align: -.14em; background: var(--gold); animation: tw-blink 1s steps(1) infinite; }
+@keyframes tw-blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .tw-caret { animation: none; } }
+@media print { .tw-ghost { opacity: 1; } .tw-live { display: none; } }
+
+/* comply C5: the independent-tool line */
+.disclaimer { margin: 0; font-size: 12px; line-height: 1.45; color: var(--ink-soft); }
+.page > .disclaimer { margin-top: 18px; }

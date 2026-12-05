@@ -1,0 +1,8 @@
+/* s22: item analysis */
+.ia-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin-bottom: 10px; }
+.ia-bar .field { min-width: 240px; }
+.ia-wrap { max-height: 70vh; margin-top: 10px; }
+.ia-table td { vertical-align: top; }
+.ia-table small { display: block; font-size: 11px; color: var(--ink-soft, inherit); }
+.ia-note { max-width: 320px; margin-top: 2px; }
+.ia-choices { font-size: 13px; white-space: nowrap; }

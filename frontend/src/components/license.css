@@ -1,0 +1,148 @@
+/* License (plan "license" S5/S6): chip, entry box, page, Home notice, About line. Katuwang tokens only. */
+.lic-chip { cursor: pointer; font: inherit; font-size: 13px; }
+.lic-chip:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+
+.lic-entry { display: grid; gap: 10px; }
+.lic-entry textarea { min-height: 96px; font-family: ui-monospace, Consolas, monospace; font-size: 13px; word-break: break-all; }
+.lic-entry .lic-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.lic-entry .lic-file { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+
+.lic-sum { display: grid; grid-template-columns: auto 1fr auto; gap: 6px 16px; align-items: center; }
+.lic-sum dl { display: grid; grid-template-columns: max-content 1fr; gap: 4px 14px; margin: 0; grid-column: 1 / -1; }
+.lic-sum dt { color: var(--ink-soft); font-size: 13px; }
+.lic-sum dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.lic-ico { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--surface-2); color: var(--accent-text); }
+
+.lic-notice { display: flex; align-items: center; gap: 12px; border-left: 4px solid var(--accent-text); }
+.lic-notice p { margin: 0; flex: 1; }
+.lic-notice.bad { border-left-color: var(--red); }
+
+.ab-lic { margin: 0; font-size: 13px; color: var(--ink-soft); display: flex; align-items: center; gap: 6px; }
+
+/* T4-T6: Free and Premium */
+.lic-locked { display: grid; justify-items: center; gap: 8px; }
+.lic-limit { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; }
+.lic-limit.full { border-color: var(--accent-text); color: var(--accent-text); }
+.lic-plans { display: grid; gap: 12px; }
+.lic-periods { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.lic-periods select { min-width: 0; }
+.lic-total { font-size: 20px; font-weight: 700; }
+.lic-lock { opacity: .75; }
+
+/* ---------- One-screen layout (License page and first-run screen). Same tokens; only spacing and arrangement change. ---------- */
+.lic-foot { margin-top: 10px; }
+
+.lic-entry.compact { gap: 8px; }
+.lic-entry.compact textarea { min-height: 64px; height: 64px; }
+.lic-entry.compact .auth-note { margin-bottom: 0; padding: 7px 10px; font-size: 13px; }
+
+/* License page */
+.license-page { display: grid; gap: 14px; align-content: start; }
+.license-page > .card, .license-page > .card + .card { margin-top: 0; }
+.license-page .card { padding: 14px 18px; }
+.license-page .card h3 { display: flex; align-items: center; gap: 8px; font-size: 16px; margin-bottom: 8px; }
+.license-page .auth-note { margin-bottom: 0; }
+.lic-layout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 14px; align-items: stretch; } /* both columns end at the same height: the shorter column's cards grow to fill it */
+.lic-layout.single { grid-template-columns: minmax(0, 560px); justify-content: center; }
+.lic-col { display: grid; gap: 14px; align-content: stretch; min-width: 0; }
+.lic-col .card, .lic-col .card + .card { margin-top: 0; }
+.lic-sum { padding: 12px 18px !important; }
+.lic-sum dl { display: flex; flex-wrap: wrap; gap: 6px 32px; padding-top: 8px; border-top: 1px solid var(--line-soft, var(--line)); }
+.lic-sum dl > div { display: grid; gap: 1px; min-width: 0; }
+.lic-sum dt { font-size: 12px; }
+.lic-sum dd { font-size: 14px; }
+.lic-sum .lic-ico { width: 40px; height: 40px; }
+
+.lic-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.lic-steps li { display: grid; grid-template-columns: 28px 1fr; gap: 12px; align-items: start; }
+.lic-steps b { display: block; font-size: 14.5px; }
+.lic-steps p { margin: 2px 0 0; font-size: 13.5px; line-height: 1.4; color: var(--ink-soft); }
+.lic-steps .btn { margin-top: 8px; min-height: 36px; }
+.lic-steps .error { margin-top: 6px; }
+.lic-n { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 14px; color: var(--accent-ink); background: var(--accent); }
+
+.lic-plans { gap: 8px; }
+.lic-priceRow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.lic-plans .muted { margin: 0; font-size: 13px; }
+
+@media (max-width: 960px) {
+  .lic-layout, .lic-layout.single { grid-template-columns: minmax(0, 1fr); }
+}
+/* no card needs the extra gold line to be tall: the page keeps the free vertical room for the content */
+.main:has(.license-page) { padding-top: 16px; padding-bottom: 16px; }
+
+/* First-run screen: one wide card, two columns, no scrolling at normal window sizes */
+.lic-two { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 20px 28px; align-items: start; }
+.lic-two-r { display: grid; gap: 4px; min-width: 0; }
+.lic-or { display: flex; align-items: center; gap: 10px; margin: 6px 0 2px; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--ink-soft); }
+.lic-or::before, .lic-or::after { content: ''; flex: 1; height: 1px; background: var(--line-soft, var(--line)); }
+.lic-two-r .auth-actions { margin-top: 6px; gap: 8px; }
+.lic-two-r .auth-actions .btn { flex: 1 1 auto; justify-content: center; }
+@media (max-width: 860px) { .lic-two { grid-template-columns: minmax(0, 1fr); } }
+
+/* short windows (small laptops): a little tighter still, so the License page keeps fitting */
+@media (max-height: 780px) {
+  .license-page, .lic-layout, .lic-col { gap: 10px; }
+  .license-page .card { padding: 10px 16px; }
+  .license-page .card h3 { margin-bottom: 6px; }
+  .lic-steps { gap: 8px; }
+  .lic-entry.compact textarea { min-height: 52px; height: 52px; }
+}
+
+/* ---------- Consistency pass: the same table, fields, headings and step numbers as the rest of Katuwang ---------- */
+.lic-cell { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.lic-cell svg { flex: none; color: var(--accent-text); }
+.table-wrap .lic-compare th, .table-wrap .lic-compare td { padding: 8px 14px; }
+.table-wrap .lic-compare tbody th { position: static; background: transparent; color: var(--ink); font-weight: 600; white-space: normal; border-bottom: 1px solid var(--line-soft); }
+.lic-th { display: inline-flex; align-items: center; gap: 8px; }
+.lic-mark { padding: 0 8px; font-size: 11px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; }
+/* the column of the plan you are on gets the same soft gold wash the app uses for a selected option */
+.table-wrap .lic-compare .lic-on { background-image: linear-gradient(color-mix(in srgb, var(--accent) 11%, transparent), color-mix(in srgb, var(--accent) 11%, transparent)); color: var(--ink); font-weight: 600; }
+.lic-compare tbody tr:last-child th { border-bottom: 0; }
+
+.license-page .card { padding: 16px 20px; }
+.license-page .card h3 { font-size: 18px; margin-bottom: 12px; }
+.license-page .card h3 svg { color: var(--accent-text); }
+.lic-periods { display: grid; grid-template-columns: repeat(2, minmax(0, 170px)); gap: 14px; }
+.lic-periods .field { margin-bottom: 0; }
+.lic-priceRow { align-items: flex-end; }
+.lic-total { text-align: right; font-size: 26px; line-height: 1.1; font-weight: 700; letter-spacing: -.01em; }
+.lic-total small { display: block; margin-bottom: 2px; font-size: 13px; font-weight: 600; color: var(--ink-soft); letter-spacing: 0; }
+.lic-plans .muted { font-size: 14px; }
+.lic-steps p { font-size: 14px; }
+.lic-steps b { font-size: 15px; }
+.lic-n { background: var(--pencil); border: 2px solid var(--pencil); color: #1F2A30; }
+.lic-entry .field-label { font-size: 14px; }
+@media (max-height: 780px) {
+  .license-page .card { padding: 12px 18px; }
+  .license-page .card h3 { margin-bottom: 8px; }
+  .table-wrap .lic-compare th, .table-wrap .lic-compare td { padding: 5px 12px; }
+  .lic-total { font-size: 22px; }
+  .license-page .field select { padding-top: 6px; padding-bottom: 6px; }
+  .lic-periods { gap: 10px; }
+  .lic-priceRow { gap: 4px 16px; }
+  .license-page .lic-foot { margin-top: 6px; font-size: 12.5px; }
+  .license-page .lic-sum { padding: 8px 18px !important; }
+  .lic-sum dl { padding-top: 4px; }
+  .lic-steps { gap: 6px; }
+  .lic-steps p { font-size: 13.5px; line-height: 1.3; }
+}
+/* very short windows: drop the two reassurance lines (the first-run screen keeps its own) so the page still fits */
+@media (max-height: 700px) {
+  .license-page .lic-foot { display: none; }
+  .license-page .card h3 { margin-bottom: 6px; }
+  .lic-entry.compact textarea { min-height: 44px; height: 44px; }
+}
+
+/* C9: "Renew" and "Not now" side by side, same size; the price list and the "Before you pay" rules */
+.lic-notice-btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.lic-prices th, .lic-prices td { padding: 6px 12px; }
+.lic-prices tbody th { position: static; background: transparent; color: var(--ink); font-weight: 600; white-space: normal; }
+.lic-fair { font-size: 13.5px; color: var(--ink-soft); }
+.lic-fair b { color: var(--ink); font-size: 14px; }
+.lic-fair ul { margin: 4px 0 0; padding-left: 18px; display: grid; gap: 4px; }
+.lic-sub { margin: 12px 0 2px; font-size: 14px; }
+
+/* Terms and Privacy card (License page and Settings): the acceptance line. */
+.legal-card-status { display: flex; align-items: flex-start; gap: 8px; margin: 0 0 6px; font-weight: 600; color: var(--good); }
+.legal-card-status svg { flex: none; margin-top: 2px; }

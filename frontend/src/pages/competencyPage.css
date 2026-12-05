@@ -1,0 +1,17 @@
+/* s24: competency report */
+.cp-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin-bottom: 6px; }
+.cp-bar .field { min-width: 170px; }
+.cp-mark { min-width: 120px; max-width: 140px; }
+.cp-wrap { max-height: 60vh; margin-top: 10px; }
+.cp-table td { vertical-align: top; }
+.cp-table small, .cp-title small { display: block; font-size: 11px; color: var(--ink-soft, inherit); font-weight: 400; }
+.cp-table tr.on td { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.cp-none td { color: var(--ink-soft, inherit); }
+.cp-pick { border: 0; background: transparent; color: inherit; font: inherit; font-weight: 600; text-align: left; padding: 0; cursor: pointer; text-decoration: underline dotted; }
+.cp-meter { height: 8px; width: 120px; max-width: 100%; border-radius: 99px; background: var(--sunk); border: 1px solid var(--line-soft); overflow: hidden; margin-bottom: 3px; }
+.cp-meter i { display: block; height: 100%; background: var(--good); }
+.cp-meter i.under { background: var(--warn); }
+.cp-title { margin: 0 0 8px; }
+.cp-sub { margin: 16px 0 8px; }
+.cp-list { display: flex; flex-wrap: wrap; gap: 6px; }
+.cp-list .chip { white-space: normal; }

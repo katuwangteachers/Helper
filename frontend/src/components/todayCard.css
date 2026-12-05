@@ -1,0 +1,12 @@
+/* lively H1: the Today card on Home. Tokens only; no motion. */
+.today { padding: 16px 20px; }
+.today-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; margin-bottom: 8px; }
+.today-ok { display: flex; align-items: center; gap: 8px; margin: 4px 0 0; color: var(--ink-soft); }
+.today-list { list-style: none; margin: 0; padding: 0; }
+.today-list li + li { border-top: 1px solid var(--line); }
+.today-item { width: 100%; display: flex; align-items: center; gap: 12px; padding: 12px 4px; font: inherit; color: var(--ink); text-align: left; background: none; border: 0; border-radius: 8px; cursor: pointer; }
+.today-item:hover { background: var(--surface-2); }
+.today-item:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+.today-text { flex: 1; min-width: 0; }
+.today-n { flex: none; min-width: 28px; padding: 2px 10px; text-align: center; font-size: 13px; color: var(--accent-text); background: var(--surface-2); border: 1px solid var(--line); border-radius: 999px; }
+@media print { .today { display: none; } }

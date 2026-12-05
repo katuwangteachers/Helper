@@ -1,0 +1,65 @@
+/* controls plan: one look for every button, field, dropdown, status chip and link-button, in both themes.
+   Loaded after depth.css and before responsive.css (main.jsx).
+   The base rules use :where(), so they have no weight: a page keeps its own size and layout, and only gets the look
+   it never styled (a bare <select>, an input outside .field). Tokens: --ctl-r / --ctl-r-sm / --ctl-r-xs (depth.css). */
+
+/* ---------- fields: input, textarea, dropdown ---------- */
+:where(select, textarea, input:not([type='checkbox'], [type='radio'], [type='file'], [type='range'], [type='color'], [type='button'], [type='submit'], [type='hidden'], [type='image'])) {
+  font: inherit; color: var(--ink); background-color: var(--surface-2);
+  border: 1px solid var(--line-field); border-radius: var(--ctl-r); padding: 9px 11px; box-shadow: var(--inset);
+  transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease);
+}
+:where(textarea) { resize: vertical; line-height: 1.4; }
+:where(select, textarea, input:not([type='checkbox'], [type='radio'], [type='file'], [type='range'], [type='color'], [type='button'], [type='submit'], [type='hidden'], [type='image'])):focus {
+  border-color: var(--edge-gold); outline: 2px solid transparent; box-shadow: var(--inset), 0 0 0 3px var(--ring);
+}
+:where(select, textarea, input:not([type='checkbox'], [type='radio'])):disabled { background-color: var(--sunk); border-color: var(--line-card); box-shadow: none; opacity: .7; cursor: not-allowed; }
+::placeholder { color: var(--ink-soft); opacity: .85; }
+/* the one dropdown arrow: drawn (depth.css --chev), so every list matches the icons and the searchable lists */
+:where(select:not([multiple], [size])) {
+  appearance: none; -webkit-appearance: none; padding-right: 34px; cursor: pointer;
+  background-image: var(--chev); background-repeat: no-repeat; background-position: right 12px center; background-size: 12px 8px;
+}
+select option { color: var(--ink); background: var(--surface); }
+/* tick boxes and round buttons: one gold */
+:where(input[type='checkbox'], input[type='radio']) { accent-color: var(--edge-gold); }
+/* the same radius on every field of the form pages */
+.field input, .field select, .paste, .search, .check-who .combo input { border-radius: var(--ctl-r); }
+.search input { box-shadow: none; border-radius: 0; }
+.search input:focus { box-shadow: none; }
+/* typing cells inside a table: same edge and the same plain gold ring as a field, no inset shadow, so a full grid stays calm */
+.bd-in, .ecr-in, .ecr-remark-in { box-shadow: none; }
+.bd-in { border: 1px solid var(--line-field); border-radius: var(--ctl-r-xs); background-color: var(--surface); }
+.bd-in:hover:not(:disabled), .ecr-in:hover:not(:disabled), .ecr-remark-in:hover:not(:disabled):not([readonly]) { border-color: var(--line-field-hover); }
+.bd-in:focus { border-color: var(--edge-gold); box-shadow: 0 0 0 3px var(--ring); }
+.bd-in.bad { border-color: var(--red); background-color: color-mix(in srgb, var(--red) 10%, var(--surface)); }
+.ecr-remark-in[readonly] { background: transparent; border-color: transparent; }
+
+/* ---------- buttons ---------- */
+.btn, .ghost { border-radius: var(--ctl-r); font: inherit; font-weight: 600; line-height: 1.5; }
+/* the outline button is the white key at the same size (it used to be shorter and lighter than the key next to it) */
+.ghost { color: var(--ink); padding: 9px 18px; box-shadow: var(--e1), var(--hl); }
+.ghost:active:not(:disabled) { box-shadow: var(--inset); }
+.ghost:disabled { opacity: .45; cursor: not-allowed; }
+.ghost.danger, .btn.secondary.danger { color: var(--red); }
+/* small keys (Add part, Remove, row tools): one size */
+.btn.sm, .ghost.sm { padding: 5px 12px; font-size: 13px; border-radius: var(--ctl-r-sm); }
+/* a chosen key (paper size, set A to D, filter): gold edge and tint; the same on every page */
+.btn.secondary.on, .btn.secondary.on:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent) 22%, var(--surface)); border-color: var(--edge-gold);
+  box-shadow: 0 0 0 1px var(--edge-gold) inset, var(--e1); font-weight: 700;
+}
+/* text-only buttons: one gold link */
+.linklike, .link-btn, .auth-link {
+  background: none; border: 0; padding: 0; font: inherit; cursor: pointer; color: var(--accent-text);
+  text-decoration: underline; text-underline-offset: 3px;
+}
+.link-btn { font-size: 13px; text-align: left; }
+.auth-link { padding: 2px 0; }
+.linklike:hover, .link-btn:hover, .auth-link:hover { color: var(--ink); }
+
+/* ---------- status chips and bars: one set of colours (good, warn, bad), made from the tokens ---------- */
+.chip.good { border-color: var(--good); background: color-mix(in srgb, var(--good) 12%, var(--surface)); color: var(--ink); }
+.chip.warn { border-color: var(--warn); background: color-mix(in srgb, var(--warn) 16%, var(--surface)); color: var(--ink); }
+.chip.bad { border-color: var(--red); background: color-mix(in srgb, var(--red) 12%, var(--surface)); color: var(--ink); }
+.chip.good, .chip.warn, .chip.bad { opacity: 1; }

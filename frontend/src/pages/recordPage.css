@@ -1,0 +1,87 @@
+/* s31: class record */
+.rec-bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin-bottom: 10px; }
+.rec-bar .field { min-width: 180px; }
+.rec-bar > .btn { margin-bottom: 14px; }
+.rec-bar .rec-subject { min-width: 260px; }
+.rec-tabs { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.rec-tabs .chips { margin: 0; }
+button.rec-back { cursor: pointer; border-color: var(--pencil); }
+.rec-parts, .rec-free { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 0 0 10px; }
+.rec-parts .muted { margin: 0; }
+.rec-free { border: 1px solid var(--pencil); border-radius: 10px; padding: 8px 12px; font-size: 14px; }
+
+.ecr-wrap { margin-top: 10px; } /* S10: no height limit, so no inner up/down scroll bar: every learner shows at once and the page itself scrolls. Left/right scroll stays for narrow windows. */
+.ecr-table { border-collapse: separate; border-spacing: 0; font-size: 13px; }
+.ecr-table th, .ecr-table td, .table.ecr-table th, .table.ecr-table td { padding: 3px 2px; text-align: center; border-right: 1px solid var(--line); }
+.ecr-table thead { position: sticky; top: 0; z-index: 3; background: var(--surface-2); }
+.ecr-table thead th { position: static; white-space: nowrap; }
+.ecr-table .ecr-group { font-size: 12px; color: var(--ink); }
+.ecr-table th.ecr-name, .ecr-table td.ecr-name { position: sticky; left: 0; z-index: 1; text-align: left; white-space: nowrap; background: var(--surface); min-width: 150px; max-width: 220px; overflow: hidden; text-overflow: ellipsis; padding-left: 10px; }
+.ecr-table th.ecr-name { z-index: 2; background: var(--surface-2); }
+.ecr-table tr.ecr-band td { background: var(--surface-2); font-weight: 700; font-size: 12px; text-align: left; }
+.ecr-table thead th.ecr-half { white-space: normal; line-height: 1.2; }
+.ecr-table th.ecr-half, .ecr-table td.ecr-half { width: 48px; min-width: 48px; max-width: 56px; }
+.ecr-table .ecr-calc { background: color-mix(in srgb, var(--accent) 7%, transparent); font-variant-numeric: tabular-nums; min-width: 34px; }
+.ecr-table .ecr-grade { font-weight: 700; font-size: 15px; min-width: 46px; }
+.ecr-table .ecr-grade.low { color: var(--red); }
+.ecr-cell { min-width: 38px; }
+.ecr-in, .ecr-linked, .ecr-max { box-sizing: border-box; width: 100%; min-width: 34px; font: inherit; color: var(--ink); text-align: center; border-radius: var(--ctl-r-xs); padding: 4px 2px; }
+.ecr-in { max-width: 54px; background: var(--surface); border: 1px solid var(--line-field); font-variant-numeric: tabular-nums; }
+.ecr-in:focus { border-color: var(--edge-gold); outline: 2px solid transparent; box-shadow: 0 0 0 3px var(--ring); }
+.ecr-linked { border: 1px solid var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); cursor: pointer; }
+.ecr-linked.mark { border-color: var(--pencil); background: color-mix(in srgb, var(--pencil) 22%, transparent); }
+.ecr-max { border: 1px solid var(--line); background: var(--surface); font-weight: 700; cursor: pointer; }
+.ecr-max.empty { border-style: dashed; font-weight: 400; color: var(--ink-soft); }
+.ecr-max.linked { border-color: var(--accent-text); color: var(--accent-text); }
+.rec-sum { margin-top: 14px; max-width: 560px; }
+
+.ecr-weights { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 12px; }
+.ecr-checks { border: 0; padding: 0; margin: 0 0 14px; display: flex; flex-wrap: wrap; gap: 16px; }
+.ecr-checks legend { margin-bottom: 6px; }
+
+/* the printed class record is styled in components/ecrPrint.css */
+
+@media screen and (max-width: 640px) {
+  .rec-bar > .btn { margin-bottom: 0; }
+  .rec-bar .field.rec-subject { grid-column: 1 / -1; min-width: 0; }
+  .ecr-table th.ecr-name, .ecr-table td.ecr-name { min-width: 120px; max-width: 140px; }
+  .ecr-weights { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* s31b: descriptive class record (Kindergarten, Grade 1) */
+.dsc-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 0 0 12px; }
+.dsc-terms { border: 0; padding: 0; margin: 0; display: flex; align-items: center; gap: 10px; }
+.dsc-terms legend { float: left; margin: 0 8px 0 0; padding: 0; }
+.dsc-empty { border: 1px dashed var(--line); border-radius: 10px; padding: 16px; margin: 8px 0; }
+.dsc-empty p { margin: 0 0 10px; }
+.dsc-table th.dsc-comp { min-width: 96px; max-width: 160px; vertical-align: bottom; }
+.dsc-head { all: unset; box-sizing: border-box; display: block; width: 100%; cursor: pointer; font-size: 12px; font-weight: 600; line-height: 1.25; text-align: center; color: var(--ink); padding: 2px; border-radius: 6px; }
+.dsc-head:hover, .dsc-head:focus-visible { background: color-mix(in srgb, var(--accent) 10%, transparent); outline: 2px solid var(--accent); outline-offset: 0; }
+.dsc-mark { box-sizing: border-box; width: 100%; min-width: 38px; font: inherit; font-weight: 700; color: var(--ink); text-align: center; border-radius: 6px; padding: 4px 2px; border: 1px solid var(--line-field); background: var(--surface); cursor: pointer; }
+.dsc-mark.none { font-weight: 400; color: var(--ink-soft); border-style: dashed; }
+.dsc-mark:focus-visible { outline: 3px solid var(--edge-gold); outline-offset: 0; border-color: var(--accent); }
+.dsc-mark.B, .dsc-chip.B { background: color-mix(in srgb, var(--red) 15%, transparent); border-color: var(--red); }
+.dsc-mark.D, .dsc-chip.D { background: color-mix(in srgb, var(--pencil) 26%, transparent); border-color: var(--pencil); }
+.dsc-mark.C, .dsc-chip.C { background: color-mix(in srgb, var(--accent) 16%, transparent); border-color: var(--accent); }
+.dsc-all { display: flex; flex-wrap: wrap; gap: 8px; }
+.dsc-all .dsc-chip { color: var(--ink); }
+@media screen and (max-width: 640px) { .dsc-bar > .btn { flex: 1 1 40%; } .dsc-table th.dsc-comp { min-width: 84px; } }
+
+/* Final sheet: Final Grade and Descriptor stay narrow so Remarks has the room, and Remarks can be typed in. */
+.ecr-table th.ecr-slim, .ecr-table td.ecr-slim { width: 1%; white-space: nowrap; padding-left: 8px; padding-right: 8px; }
+.ecr-table th.ecr-remarks, .ecr-table td.ecr-remarks { min-width: 240px; text-align: left; padding-left: 6px; padding-right: 6px; }
+.ecr-remark-in { box-sizing: border-box; width: 100%; font: inherit; color: var(--ink); text-align: left; background: var(--surface); border: 1px solid var(--line-field); border-radius: var(--ctl-r-xs); padding: 4px 8px; }
+.ecr-remark-in:focus { border-color: var(--edge-gold); outline: 2px solid transparent; box-shadow: 0 0 0 3px var(--ring); }
+.ecr-remark-in[readonly] { background: transparent; border-color: transparent; }
+
+/* the Setup and weights gear: round button in the top right corner of the class record card; the bar leaves room for it */
+.rec-card { position: relative; }
+.rec-gear { position: absolute; top: 16px; right: 16px; z-index: 2; }
+.rec-card .rec-bar { padding-right: 48px; }
+@media (max-width: 640px) { .rec-card .rec-bar { padding-right: 0; padding-top: 40px; } }
+
+/* ecrprev S7: class, subject (filters) on the left; every button pinned to the right, level with the selects. */
+.rec-bar .rec-actions, .dsc-bar .rec-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 14px auto; }
+.rec-bar .rec-actions > .btn { margin-bottom: 0; }
+@media (max-width: 640px) { .rec-bar .rec-actions, .dsc-bar .rec-actions { margin-left: 0; width: 100%; justify-content: flex-end; } }
+.dsc-bar .rec-actions { margin: 0 0 0 auto; }

@@ -1,0 +1,102 @@
+/* s7: Quick Test builder. Same card/field/chip look as the Classes page. */
+.test-pick { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 14px; margin-bottom: 16px; }
+.test-pick .field { flex: 1 1 260px; margin-bottom: 0; }
+.test-pick-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.parts-h { margin: 8px 0 10px; }
+.part { border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; margin-bottom: 12px; background: var(--surface-2); }
+.part-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 10px; }
+.part-tools { margin-left: auto; display: flex; gap: 14px; }
+.part-tools button:disabled { opacity: .4; cursor: not-allowed; }
+.part-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; align-items: end; }
+.part-grid .field { margin-bottom: 0; }
+.part .check { display: flex; align-items: center; gap: 8px; padding-bottom: 10px; font-size: 14px; }
+.part-sum { margin: 10px 0 0; font-size: 13px; }
+.save-note { min-height: 1.2em; margin: 4px 0 0; font-size: 13px; }
+
+.key-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.key-box { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 6px; }
+.key-problems { color: var(--red); font-size: 14px; margin: 8px 0 0; padding-left: 20px; }
+.key-note { font-size: 13px; margin: 10px 0 0; }
+
+/* s12: answer key pop-up. Cards and chips like the Parts cards; the gold fill is the same as the selected tab (.seg). */
+.ak-bar { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin: -14px -20px 12px; padding: 12px 20px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.ak-prog { display: flex; align-items: center; gap: 12px; flex: 1 1 220px; min-width: 0; }
+.ak-meter { flex: 1 1 120px; max-width: 260px; height: 8px; border-radius: 999px; background: var(--sunk, var(--surface-2)); border: 1px solid var(--line); overflow: hidden; }
+.ak-meter i { display: block; height: 100%; background: var(--accent); border-radius: 999px; transition: width var(--dur) var(--ease); }
+.ak-tools { display: flex; flex-wrap: wrap; gap: 8px; }
+.ak-paste { margin-bottom: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-2); }
+.ak-help { margin: 0 0 12px; font-size: 14px; }
+.ak-part { border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px 14px; margin-bottom: 12px; background: var(--surface-2); }
+.ak-part-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-bottom: 10px; }
+.ak-part-chip { margin-left: auto; align-self: center; }
+.ak-grid { display: grid; gap: 6px 10px; justify-content: space-between; }
+.ak-q { display: flex; align-items: center; gap: 8px; padding: 4px 8px 4px 4px; border: 1px solid transparent; border-radius: 10px; }
+.ak-q:hover { background: var(--surface); border-color: var(--line); }
+.ak-q:focus-within { background: var(--surface); border-color: var(--edge-gold); }
+.ak-n { flex: 0 0 2em; text-align: right; font-size: 13px; font-variant-numeric: tabular-nums; color: var(--ink-soft); }
+.ak-q.has .ak-n { color: var(--ink); font-weight: 600; }
+.ak-bubs { display: flex; gap: 4px; flex: 0 0 auto; }
+.ak-bub { width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--line-field, var(--ink-soft)); background: var(--surface); color: var(--ink-soft); font: inherit; font-size: 12px; font-weight: 600; line-height: 1; padding: 0; cursor: pointer; transition: background var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease); }
+.ak-bub:hover:not(:disabled) { border-color: var(--edge-gold); background: color-mix(in srgb, var(--accent) 18%, var(--surface)); color: var(--ink); }
+.ak-bub.on { background: var(--accent); border-color: var(--edge-gold); color: var(--accent-ink); }
+.ak-bub:disabled { cursor: not-allowed; opacity: .45; }
+.ak-mark { flex: 0 0 3.6em; padding: 3px 0; border: 1px solid var(--line-field); border-radius: var(--ctl-r-sm); background: var(--surface); color: var(--ink-soft); font: inherit; font-size: 12px; cursor: pointer; }
+.ak-mark:hover { border-color: var(--line-field-hover); }
+.ak-mark.on { color: var(--ink); font-weight: 600; border-color: var(--edge-gold); background: color-mix(in srgb, var(--accent) 20%, var(--surface)); }
+.ak-q.is-void { opacity: .7; }
+.ak-q.is-void .ak-n { text-decoration: line-through; }
+.ak-q.is-bonus { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+@media (max-width: 560px) { .ak-bar { margin: -14px -14px 12px; padding: 10px 14px; } }
+
+/* s9: competencies */
+.comp-rows { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.comp-row { display: grid; grid-template-columns: minmax(180px, 3fr) minmax(90px, 1.2fr) minmax(90px, 1.2fr) auto; gap: 8px; align-items: center; }
+.comp-row input, .comp-row select { width: 100%; padding: 7px 10px; }
+.comp-row input[aria-invalid="true"] { border-color: var(--red); }
+.comp-head { font-size: 13px; font-weight: 600; color: var(--ink-soft); }
+.comp-err { margin: 2px 0 4px; font-size: 13px; }
+@media (max-width: 760px) {
+  .comp-head { display: none; }
+  .comp-row { grid-template-columns: 1fr 1fr; padding: 8px; border: 1px solid var(--line); border-radius: 10px; }
+  .comp-row > :first-child { grid-column: 1 / -1; }
+}
+
+/* TOS question, upload pop-up (s10) */
+.tos-box { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 6px; }
+.tos-h { margin: 16px 0 6px; font-size: 15px; }
+.tos-map { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+.tos-sum { margin: 8px 0 0; }
+.tos-notes { margin: 6px 0 0; padding-left: 20px; font-size: 14px; color: var(--ink-soft); }
+.tos-match { margin-top: 10px; padding: 10px 12px; border: 1px solid var(--pencil); border-radius: 10px; }
+.tos-bad td { color: var(--red); }
+
+/* Sets A to D (s11) */
+.sets-box { margin-top: 18px; }
+.set-row { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-top: 8px; }
+.set-row-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.set-row-head .part-tools { margin-left: auto; }
+.set-row summary { cursor: pointer; margin-top: 6px; }
+.set-line { margin: 8px 0 2px; }
+.set-mono { font-family: ui-monospace, Consolas, monospace; font-size: 0.85rem; word-break: break-word; margin: 0; }
+
+/* s12: the Test page is short; parts, key, sets and competencies open in pop-ups. Same card, chip and modal look as the rest. */
+.modal.xwide { width: min(980px, 100%); }
+.modal .key-box:first-child, .modal .sets-box:first-child { margin-top: 0; border-top: 0; padding-top: 0; }
+.setup-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; padding: 12px 14px; margin-bottom: 10px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-2); }
+.setup-main { min-width: 0; flex: 1 1 auto; }
+.setup-h { margin: 0 0 6px; font-size: 16px; display: inline-block; margin-right: 10px; }
+.setup-lines { margin: 6px 0 0; padding-left: 18px; font-size: 14px; color: var(--ink-soft); }
+.setup-btn { flex: 0 0 auto; white-space: nowrap; }
+@media (max-width: 560px) { .setup-row { flex-direction: column; } .setup-btn { align-self: flex-start; } }
+.tpl-save { margin-bottom: 8px; }
+.tpl-save-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px; }
+.tpl-save-row .field { flex: 1 1 260px; margin-bottom: 0; }
+.tpl-note { margin: 6px 0 0; font-size: 13px; }
+.tpl-list { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.tpl-item { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); }
+.tpl-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 240px; }
+.tpl-info .muted { font-size: 13px; }
+.tpl-actions { display: flex; gap: 8px; }
+
+/* builder S5c: a long competency wraps on two lines in the Builder's pop-up */
+.comp-row textarea.comp-name { width: 100%; padding: 7px 10px; line-height: 1.35; resize: vertical; min-height: 56px; }

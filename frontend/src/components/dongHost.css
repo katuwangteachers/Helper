@@ -1,0 +1,13 @@
+/* avatar A5: where Dong stands. Above the page and the top bar, below the phone menu (20, 30) and every pop-up (50). */
+.dong-host { position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(12px, env(safe-area-inset-bottom)); z-index: 15; display: flex; flex-direction: column; align-items: flex-end; gap: 14px; pointer-events: none; }
+.dong-host.tail-right { flex-direction: row; align-items: flex-end; }
+.dong-host .dong-bubble { margin: 0; pointer-events: auto; }
+.dong-host .dong { pointer-events: none; }
+.dong-said { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* narrow windows: Dong goes under the bubble and gets smaller */
+@media (max-width: 560px) {
+  .dong-host.tail-right { flex-direction: column; align-items: flex-end; }
+  .dong-host .dong { width: 96px; height: auto; }
+  .dong-host .dong-bubble.tail-right::after { right: 36px; bottom: -7px; border-width: 0 1px 1px 0; }
+}
+@media print { .dong-host { display: none; } }

@@ -1,0 +1,43 @@
+/* s12: Print page. Same cards, fields, chips and buttons as the other pages. */
+.print-layout { display: grid; grid-template-columns: minmax(0, 360px) minmax(0, 1fr); gap: 20px; align-items: start; }
+.print-controls .card + .card { margin-top: 16px; }
+.print-h { font-size: 16px; margin: 0 0 10px; }
+.print-h:not(:first-child) { margin-top: 20px; }
+.print-controls .check { display: flex; align-items: center; gap: 8px; margin: 6px 0; color: var(--ink); }
+.print-instr { margin: 8px 0 4px 26px; }
+.copies input { max-width: 120px; }
+.print-actions { margin-top: 12px; }
+.print-preview { position: sticky; top: 0; background: var(--surface-2); }
+.print-preview-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
+.print-count { margin: 0; }
+.print-sheets { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; }
+.print-sheet { margin: 0; flex: 1 1 260px; }
+.print-sheet svg { display: block; border: 1px solid var(--line); border-radius: 2px; box-shadow: var(--shadow); background: #fff; }
+.print-page { margin: 0 auto 16px; flex: none; }
+.print-sheet figcaption { text-align: center; font-size: 13px; color: var(--ink-soft); margin-top: 6px; }
+@media (max-width: 960px) {
+  .print-layout { grid-template-columns: 1fr; }
+  .print-preview { position: static; }
+}
+
+/* The print pages exist only while printing. */
+.print-root { display: none; }
+@media print {
+  html, body { background: #fff !important; margin: 0 !important; padding: 0 !important; }
+  #root { display: none !important; }
+  .print-root { display: block; }
+  .phys-page { position: relative; overflow: hidden; break-after: page; page-break-after: always; }
+  .phys-page:last-child { break-after: auto; page-break-after: auto; }
+  .phys-page svg { display: block; flex: none; }
+}
+.print-controls .muted + .field { margin-top: 14px; }
+
+/* s13: who gets a sheet */
+.print-who-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 10px 0 4px; }
+.print-who { max-height: 220px; overflow: auto; border: 1px solid var(--line); border-radius: 10px; padding: 6px 10px; margin-bottom: 8px; background: var(--surface); }
+.print-who .check { display: flex; margin: 4px 0; color: var(--ink); }
+
+/* "Download a file" pop-up: one bordered row for each kind of file. */
+.print-file-pick { display: grid; gap: 10px; }
+.print-file-opt { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px 16px; padding: 12px 14px; }
+.print-file-opt p { margin: 2px 0 0; }

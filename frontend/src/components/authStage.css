@@ -1,0 +1,6 @@
+/* lively L1: stage layout for the sign-in screens. Tokens only; the scene and clock arrive in L2 and L3. */
+.auth-stage { position: relative; isolation: isolate; }
+.auth-clock-slot { position: absolute; top: 0; left: 0; z-index: 3; padding: 16px clamp(16px, 3.5vw, 44px); pointer-events: none; }
+.auth-stage > .auth-top, .auth-stage > .auth-main { position: relative; z-index: 2; }
+/* narrow windows (phone, small tablet): the clock would sit on the centred card, so it steps aside; the card never moves */
+@media (max-width: 1000px) { .auth-clock-slot { display: none; } }
