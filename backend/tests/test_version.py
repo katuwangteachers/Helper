@@ -1,9 +1,11 @@
 """The version: one line in backend/app/version.py, shown at /api/health, raised by commit.py."""
 import re
+import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
@@ -39,3 +41,42 @@ class VersionTests(unittest.TestCase):
     def test_keys_and_user_data_are_refused(self):
         bad = commit.forbidden(["tools/keygen/private/signing.key", "x/y.pem", ".env", "data/app.db", "backend/app/ok.py", "src/App.jsx", "a\\private\\k.txt"])
         self.assertEqual(bad, ["tools/keygen/private/signing.key", "x/y.pem", ".env", "data/app.db", "a\\private\\k.txt"])
+
+    def test_commit_configures_origin_and_pushes_when_missing(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d) / "work"
+            remote = Path(d) / "remote.git"
+            root.mkdir()
+            version_file = root / "backend" / "app" / "version.py"
+            version_file.parent.mkdir(parents=True)
+            version_file.write_text('__version__ = "0.1.0"\n', encoding="utf-8")
+            (root / "change.txt").write_text("first", encoding="utf-8")
+            subprocess.run(["git", "init"], cwd=root, check=True, capture_output=True)
+            subprocess.run(["git", "config", "user.name", "Test"], cwd=root, check=True)
+            subprocess.run(["git", "config", "user.email", "test@example.com"], cwd=root, check=True)
+            subprocess.run(["git", "add", "-A"], cwd=root, check=True)
+            subprocess.run(["git", "commit", "-m", "initial"], cwd=root, check=True, capture_output=True)
+            subprocess.run(["git", "init", "--bare", str(remote)], check=True, capture_output=True)
+            (root / "change.txt").write_text("updated", encoding="utf-8")
+
+            with mock.patch.object(commit, "ROOT", root), \
+                    mock.patch.object(commit, "VERSION_FILE", version_file), \
+                    mock.patch("builtins.input", return_value=str(remote)):
+                self.assertEqual(commit.main(["Update test file"]), 0)
+
+            configured = subprocess.run(
+                ["git", "remote", "get-url", "origin"],
+                cwd=root,
+                check=True,
+                capture_output=True,
+                text=True,
+            ).stdout.strip()
+            self.assertEqual(configured, str(remote))
+            refs = subprocess.run(
+                ["git", "--git-dir", str(remote), "show-ref"],
+                check=True,
+                capture_output=True,
+                text=True,
+            ).stdout
+            self.assertIn("refs/heads/", refs)
+            self.assertIn("refs/tags/v0.1.1", refs)

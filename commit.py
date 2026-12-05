@@ -11,7 +11,8 @@ Usage:
     python commit.py "Describe the change" --dry-run       show what would happen, change nothing
 
 The version lives in backend/app/version.py (the app shows it at /api/health). The commit message becomes "v0.1.1: Describe the change"
-and the commit gets the tag v0.1.1. Files that hold keys, passwords or the teacher's data are never committed: the script stops and names them.
+and the commit gets the tag v0.1.1. If no origin remote is configured, the script asks for its GitHub URL, adds it as origin, and pushes.
+Files that hold keys, passwords or the teacher's data are never committed: the script stops and names them.
 """
 
 import argparse
@@ -109,6 +110,16 @@ def main(argv=None):
         branch = git("symbolic-ref", "--short", "HEAD").stdout.strip()   # also works before the very first commit
         remote = git("remote", "get-url", "origin", check=False)
         has_remote = remote.returncode == 0
+        origin_url = None
+        if not has_remote and not args.no_push and not args.dry_run:
+            try:
+                origin_url = input("No GitHub remote configured. Enter the repository URL for origin: ").strip()
+            except EOFError:
+                print("No repository URL was provided. Configure origin or rerun with --no-push.")
+                return 2
+            if not origin_url:
+                print("No repository URL was provided. Configure origin or rerun with --no-push.")
+                return 2
         if not args.staged and not args.dry_run:
             git("add", "-A")
         if args.staged or not args.dry_run:
@@ -125,7 +136,15 @@ def main(argv=None):
             print("Add them to .gitignore (or git rm --cached <file> if already tracked), then run again.")
             return 1
 
-        print(f"Version {fmt(old)} -> {fmt(new)}   branch {branch}   {'push to ' + remote.stdout.strip() if has_remote and not args.no_push else 'no push'}")
+        if args.no_push:
+            push_status = "no push"
+        elif has_remote:
+            push_status = "push to " + remote.stdout.strip()
+        elif args.dry_run:
+            push_status = "prompt for origin URL, then push"
+        else:
+            push_status = "push to " + origin_url
+        print(f"Version {fmt(old)} -> {fmt(new)}   branch {branch}   {push_status}")
         print(f"Message: {tag}: {message}" if tagging else f"Message: {message}")
         if args.dry_run:
             print(f"{len(changed)} changed file(s). Dry run: nothing was changed.")
@@ -152,10 +171,9 @@ def main(argv=None):
             print(f"Committed{' ' + tag if tagging else ''}. Not pushed (--no-push).")
             return 0
         if not has_remote:
-            print("Committed here. No GitHub remote yet: git remote add origin <your GitHub URL>, then run  git push -u origin " + branch + " --follow-tags")
-            return 0
+            git("remote", "add", "origin", origin_url)
         git("push", "-u", "origin", branch, "--follow-tags", capture=False)
-        print(f"Pushed {branch}{' and ' + tag if tagging else ''} to GitHub.")
+        print(f"Pushed {branch}{' and ' + tag if tagging else ''} to origin.")
         return 0
     except (RuntimeError, ValueError, OSError) as e:
         print(e)
