@@ -99,6 +99,18 @@ first time. Omit `--no-launch` to build and start the executable, or use
 on the LAN on the selected port; allow access through Windows Firewall only on
 private networks if other devices need to connect.
 
+The build prints numbered progress steps. To also create a local, versioned Git
+commit after every requested build step succeeds, add `--commit`, for example:
+
+```powershell
+py build_release.py --no-launch --commit
+```
+
+This calls `commit.py` with `--no-push`; it does not push to a remote. The helper
+bumps the patch version and stages all non-ignored changes, so review your
+working tree before using this option. Set the commit message with
+`--commit-message "Your message"`.
+
 The development launcher also opens the Flask run app in an app window. Its
 terminal remains visible for logs and Ctrl+C; closing the app window stops both
 development servers.

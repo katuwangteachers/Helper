@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a standalone app executable and launch it in the default browser."""
+"""Build a standalone app executable, package it, and optionally launch it."""
 
 import argparse
 import os
@@ -97,6 +97,17 @@ def npm_command(npm, *args):
 def run(command, cwd=ROOT):
     print(f"\n$ {subprocess.list2cmdline([str(part) for part in command])}")
     subprocess.run(command, cwd=cwd, check=True)
+
+
+def commit_changes(python, message):
+    script = ROOT / "commit.py"
+    if not script.is_file():
+        raise RuntimeError(f"The commit helper is missing: {script}")
+    run([python, str(script), message, "--no-push"])
+
+
+def report_step(number, total, description):
+    print(f"\n[{number}/{total}] {description}", flush=True)
 
 
 def build_frontend():
@@ -320,22 +331,59 @@ def main():
     parser.add_argument("--no-keys", action="store_true", help="do not build KatuwangKeys.exe (your license tool)")
     parser.add_argument("--keys-only", action="store_true", help="build only KatuwangKeys.exe")
     parser.add_argument("--release", action="store_true", help="stop unless the real public key is in and ENFORCE is True (without it these are only warnings)")
+    parser.add_argument(
+        "--commit",
+        action="store_true",
+        help="make a local versioned commit after all requested build steps succeed (never pushes)",
+    )
+    parser.add_argument(
+        "--commit-message",
+        default="Build Windows distributable",
+        help="message for the local commit (used only with --commit)",
+    )
     args = parser.parse_args()
     if not 1 <= args.port <= 65535:
         parser.error("--port must be between 1 and 65535")
 
     if args.keys_only:
-        keys = build_keys_executable(ensure_build_environment())
+        total = 1 + int(args.commit)
+        report_step(1, total, "Building the license tool")
+        python = ensure_build_environment()
+        keys = build_keys_executable(python)
         print(f"\nLicense tool created: {keys}  (keep this folder to yourself; do not give it to clients)")
+        if args.commit:
+            report_step(2, total, "Creating a local commit")
+            commit_changes(python, args.commit_message)
         return
     problems = license_problems()
     for text in problems:
         print(f"[license] {'ERROR' if args.release else 'warning'}: {text}")
     if problems and args.release:
         raise RuntimeError("This is not a release build yet. Fix the items above (tools/RELEASE_CHECKLIST.md, part A).")
+    steps = [
+        "Building the frontend",
+        "Preparing the Python build environment",
+        "Generating third-party notices",
+        "Building the executable and clean-install ZIP",
+    ]
+    if not args.no_keys:
+        steps.append("Building the license tool")
+    if not args.no_launch:
+        steps.append("Starting Katuwang")
+    if args.commit:
+        steps.append("Creating a local commit")
+    total = len(steps)
+    step = 1
+    report_step(step, total, steps[step - 1])
     build_frontend()
+    step += 1
+    report_step(step, total, steps[step - 1])
     python = ensure_build_environment()
+    step += 1
+    report_step(step, total, steps[step - 1])
     build_notices(python, strict=args.release)
+    step += 1
+    report_step(step, total, steps[step - 1])
     executable = assemble_release(build_executable(python))
     copy_notices(executable.parent)
     copy_quick_start(executable.parent)
@@ -345,11 +393,19 @@ def main():
     print(f"Release ZIP created: {archive}")
     print("The ZIP contains a clean data folder; any existing records in the release folder are not included.")
     if not args.no_keys:
+        step += 1
+        report_step(step, total, steps[step - 1])
         keys = build_keys_executable(python)
         print(f"License tool created: {keys}  (your own tool, beside the Katuwang folder, NOT inside it)")
     print("Copy the whole release folder to preserve its records; use the ZIP for a clean install.")
     if not args.no_launch:
+        step += 1
+        report_step(step, total, steps[step - 1])
         launch(executable, args.port)
+    if args.commit:
+        step += 1
+        report_step(step, total, steps[step - 1])
+        commit_changes(python, args.commit_message)
 
 
 if __name__ == "__main__":
