@@ -16,8 +16,8 @@ export function LicenseCompare({ license }) {
   const on = license?.enforced ? (license.tier === 'premium' ? 'premium' : 'free') : ''
   const cell = (k) => (
     <span className="lic-cell">
-      {k === 'Locked' && <Icon name="lock" size={14} />}
-      {(k === 'Open' || k === 'No limit') && <Icon name="tick" size={14} />}
+      {(k === 'Locked' || k === 'Preview only') && <Icon name="lock" size={14} />}
+      {(k === 'Open' || k === 'No limit' || k === 'All styles') && <Icon name="tick" size={14} />}
       {say(k)}
     </span>
   )

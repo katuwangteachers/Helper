@@ -108,4 +108,4 @@ export function attendanceTable({ learners, marks = {}, off = {}, month, name, l
 }
 
 // The words printed in the header of the SF2 (like printMeta for the class record).
-export const attendanceMeta = ({ classText, month, teacher, year }) => ({ classText, month: monthLabel(month), teacher: teacher || '', year })
+export const attendanceMeta = ({ classText, month, teacher, year, grade = '', section = '' }) => ({ classText, month: monthLabel(month), monthKey: month, teacher: teacher || '', year, grade, section })

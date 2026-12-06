@@ -27,7 +27,7 @@ test('css: tokens only, keyframes move only transform and opacity, reduced motio
 
 test('a page eases in without keeping a transform (backwards fill), and the key is the page so every move replays it', () => {
   assert.match(css, /\.page-swap \{ animation: tr-page [^;]*backwards;/)
-  assert.match(rd('../App.jsx'), /<div className="page-swap" key=\{page\}>\{view\}<\/div>/)
+  assert.match(rd('../App.jsx'), /<div className="page-swap" key=\{page === 'picker-groups' \? 'picker' : page\}>\{view\}<\/div>/) // Pick One and Make Groups share one page, so the list stays when you switch
 })
 
 test('the theme button goes through swapTheme, on the workspace and on the sign-in screens', () => {

@@ -3,11 +3,15 @@
 // everything is open, so nothing flashes locked and a failed read never blocks.
 export const FREE_CLASSES = 2
 export const FREE_SHEETS = 100
+// Random Picker on Free: Make Groups opens but cannot deal, and Pick One uses only these two styles. Every other style can be previewed, not used.
+export const FREE_PICK_SKINS = ['instant', 'scratch']
 
 export const isPremium = (st) => !st || !st.enforced || st.tier === 'premium'
 // One feature of the license code (plan "features"): 'unlimited_classes' | 'unlimited_sheets' | 'consolidator' | 'random_fill'. The server sends the
 // list in `st.features`. Open while the status is unknown or the build does not enforce licenses. An older server with no list falls back to the tier.
 export const hasFeature = (st, name) => !st || !st.enforced || (Array.isArray(st.features) ? st.features.includes(name) : st.tier === 'premium')
+export const pickSkinOpen = (st, id) => isPremium(st) || FREE_PICK_SKINS.includes(id)
+export const canDealGroups = (st) => isPremium(st)
 export const limitsOf = (st) => ({ classes: st?.limits?.classes ?? FREE_CLASSES, sheets: st?.limits?.sheets ?? FREE_SHEETS })
 
 // "2 of 2 classes" on Free; null on Premium (no limit to show).
@@ -30,6 +34,7 @@ export const COMPARE = [
   { what: 'Classes', free: 'Up to {classes}', premium: 'No limit' },
   { what: 'Answer sheets checked', free: '{sheets} in each term', premium: 'No limit' },
   { what: 'Consolidator', free: 'Locked', premium: 'Open' },
-  { what: 'Fill the raw scores at random', free: 'Locked', premium: 'Open' },
+  { what: 'Pick One styles', free: 'Instant and Scratch card', premium: 'All styles' },
+  { what: 'Make Groups', free: 'Preview only', premium: 'Open' },
   { what: 'Records, attendance, printing, backup', free: 'Open', premium: 'Open' },
 ]

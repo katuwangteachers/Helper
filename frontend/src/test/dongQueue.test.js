@@ -89,7 +89,7 @@ test('only today is remembered, and broken storage is ignored', () => {
 })
 
 test('the host stays away from pop-ups and scans, sits below dialogs, and is not printed', () => {
-  assert.match(read('components/DongHost.jsx'), /BUSY_SCREEN = '\[aria-modal="true"\], \.check-progress'/)
+  assert.match(read('components/DongHost.jsx'), /BUSY_SCREEN = '\[aria-modal="true"\], \.check-progress, \.picker-stage'/)
   assert.match(read('pages/CheckPage.jsx'), /className="check-progress"/)
   assert.ok(!read('components/DongHost.jsx').includes('autoFocus'))
   const css = read('components/dongHost.css')

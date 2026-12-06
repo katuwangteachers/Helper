@@ -174,7 +174,7 @@ export function marks(W, H) {
 // mode 'learner': blank sheet. mode 'key': the same sheet with the key answers filled in.
 // `set`: the set letter of this sheet (A to D). Only used when the test has more than one set; it is printed in a box
 // at the top left and goes into the QR code. Sets share one bubble sheet; only the key sheet differs.
-export function buildSheet({ school = {}, test, cls = null, opts, mode = 'learner', learner = null, set = '' }) {
+export function buildSheet({ school = {}, test, cls = null, opts, mode = 'learner', learner = null, set = '', licensee = '' }) {
   if (test?.customSheet?.bubbles?.length && test.customSheet.image) return customSheetPage(test, mode, set) // s40: a sheet imported from another app
   const o = cleanPrint(opts)
   const { sheetW: W, sheetH: H } = pageGeometry(o)
@@ -360,6 +360,9 @@ export function buildSheet({ school = {}, test, cls = null, opts, mode = 'learne
   pages.forEach((pg) => {
     const label = ['Katuwang · Teacher’s Companion', code, L ? `Set ${L}` : '', pages.length > 1 ? `page ${pg.n} of ${pages.length}` : ''].filter(Boolean).join('  ·  ')
     pg.els.push({ t: 'text', x: W / 2, y: H - 8.2, text: label, size: 2.3, anchor: 'middle', fill: '#888888' })
+    // devlock S6: the name on the license, one small line under the footer (a shared code points back to the buyer)
+    const who = String(licensee || '').trim()
+    if (who) pg.els.push({ t: 'text', x: W / 2, y: H - 5.4, text: fitText(`Licensed to: ${who}`, W - 2 * MARGIN, 2.1), size: 2.1, anchor: 'middle', fill: '#888888' })
   })
   if (o.parentSign && !isKey) {
     const last = pages[pages.length - 1]
@@ -391,10 +394,10 @@ function customSheetPage(test, mode, set) {
 // (so the PDF writer stores each once) and `seq` is the order they print in.
 // `letters` (s11): the sets to hand out, one after the other: learner 1 gets the first, learner 2 the next, and so on
 // (blank copies and extra sheets follow the same turn). The key sheet makes one sheet for every letter. [''] = one set.
-export function buildBatch({ school = {}, test, cls = null, opts, mode = 'learner', copies = 1, people = null, extra = 0, letters = [''] }) {
+export function buildBatch({ school = {}, test, cls = null, opts, mode = 'learner', copies = 1, people = null, extra = 0, letters = [''], licensee = '' }) {
   const sets = letters.length ? letters : ['']
   const made = new Map()
-  const mk = (learner, set = '') => buildSheet({ school, test, cls, opts, mode, learner, set })
+  const mk = (learner, set = '') => buildSheet({ school, test, cls, opts, mode, learner, set, licensee })
   const seq = [], pages = [], added = new Set()
   let first = null
   const take = (sheet, times = 1) => {

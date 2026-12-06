@@ -42,10 +42,10 @@
 .license-page .card { padding: 14px 18px; }
 .license-page .card h3 { display: flex; align-items: center; gap: 8px; font-size: 16px; margin-bottom: 8px; }
 .license-page .auth-note { margin-bottom: 0; }
-.lic-layout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 14px; align-items: stretch; } /* both columns end at the same height: the shorter column's cards grow to fill it */
-.lic-layout.single { grid-template-columns: minmax(0, 560px); justify-content: center; }
-.lic-col { display: grid; gap: 14px; align-content: stretch; min-width: 0; }
-.lic-col .card, .lic-col .card + .card { margin-top: 0; }
+.lic-layout { column-count: 2; column-gap: 14px; } /* balanced columns: the browser splits the cards so both sides end at about the same height */
+.lic-layout > .card, .lic-layout > .card + .card { margin: 0 0 14px; break-inside: avoid; page-break-inside: avoid; display: block; width: 100%; box-sizing: border-box; }
+.lic-layout > .card:last-child { margin-bottom: 0; }
+.lic-layout.single { column-count: 1; max-width: 560px; margin: 0 auto; }
 .lic-sum { padding: 12px 18px !important; }
 .lic-sum dl { display: flex; flex-wrap: wrap; gap: 6px 32px; padding-top: 8px; border-top: 1px solid var(--line-soft, var(--line)); }
 .lic-sum dl > div { display: grid; gap: 1px; min-width: 0; }
@@ -61,12 +61,19 @@
 .lic-steps .error { margin-top: 6px; }
 .lic-n { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 14px; color: var(--accent-ink); background: var(--accent); }
 
+.lic-release { margin-top: 12px; display: grid; gap: 8px; position: relative; }
+.lic-release .auth-help { margin: 0; }
+.lic-release-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.lic-release-row .btn { min-height: 36px; }
+.lic-release .auth-note { margin: 0; }
+.lic-release .lic-file { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+
 .lic-plans { gap: 8px; }
 .lic-priceRow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
 .lic-plans .muted { margin: 0; font-size: 13px; }
 
 @media (max-width: 960px) {
-  .lic-layout, .lic-layout.single { grid-template-columns: minmax(0, 1fr); }
+  .lic-layout, .lic-layout.single { column-count: 1; }
 }
 /* no card needs the extra gold line to be tall: the page keeps the free vertical room for the content */
 .main:has(.license-page) { padding-top: 16px; padding-bottom: 16px; }
@@ -82,7 +89,9 @@
 
 /* short windows (small laptops): a little tighter still, so the License page keeps fitting */
 @media (max-height: 780px) {
-  .license-page, .lic-layout, .lic-col { gap: 10px; }
+  .license-page { gap: 10px; }
+  .lic-layout { column-gap: 10px; }
+  .lic-layout > .card, .lic-layout > .card + .card { margin-bottom: 10px; }
   .license-page .card { padding: 10px 16px; }
   .license-page .card h3 { margin-bottom: 6px; }
   .lic-steps { gap: 8px; }
@@ -146,3 +155,22 @@
 /* Terms and Privacy card (License page and Settings): the acceptance line. */
 .legal-card-status { display: flex; align-items: flex-start; gap: 8px; margin: 0 0 6px; font-weight: 600; color: var(--good); }
 .legal-card-status svg { flex: none; margin-top: 2px; }
+
+/* devlock S1: the license request card */
+.lic-req { display: grid; gap: 10px; }
+.lic-req .field { margin-bottom: 0; }
+.lic-req-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px 14px; }
+.lic-mid { font-family: ui-monospace, Consolas, monospace; font-size: 17px; font-weight: 700; letter-spacing: .04em; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); user-select: all; overflow-wrap: anywhere; }
+.lic-req .lic-actions { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.lic-req-hint { font-size: 13px; }
+.lic-req-text { min-height: 96px; font-family: ui-monospace, Consolas, monospace; font-size: 13px; }
+.lic-req .auth-note { margin-bottom: 0; padding: 7px 10px; font-size: 13px; }
+@media (max-width: 560px) { .lic-req-row { grid-template-columns: minmax(0, 1fr); } }
+
+/* devlock S3: "Moving to another computer?" folds to one line for a working license */
+.lic-move > summary { cursor: pointer; display: flex; align-items: center; gap: 8px; font-size: 16px; list-style: none; }
+.lic-move > summary::-webkit-details-marker { display: none; }
+.lic-move > summary svg { color: var(--accent-text); }
+.lic-move > summary:focus-visible { outline: 2px solid var(--accent-text); outline-offset: 4px; border-radius: 6px; }
+.lic-move[open] > summary { margin-bottom: 8px; }
+.lic-move .lic-steps { margin-top: 8px; }

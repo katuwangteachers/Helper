@@ -13,13 +13,16 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
+from commit import VERSION_FILE, read_version
+
 
 ROOT = Path(__file__).resolve().parent
 FRONTEND_DIR = ROOT / "frontend"
 FRONTEND_DIST = FRONTEND_DIR / "dist"
 DIST_DIR = ROOT / "dist"
 RELEASE_DIR = DIST_DIR / "Katuwang"  # accounts A9: the folder you copy or zip: Katuwang.exe + data/
-RELEASE_ZIP = DIST_DIR / "Katuwang.zip"
+APP_VERSION = ".".join(map(str, read_version(VERSION_FILE.read_text(encoding="utf-8"))))
+RELEASE_ZIP = DIST_DIR / f"Katuwang-{APP_VERSION}.zip"
 QUICK_START = ROOT / "docs" / "QUICK_START.txt"
 PYI_DIST = ROOT / "build" / "pyinstaller"
 KEYS_NAME = "KatuwangKeys"  # license S8: YOUR tool for making license codes. Built into dist/KatuwangKeys/, a sibling of dist/Katuwang/, never inside it.
@@ -158,11 +161,12 @@ def build_executable(python):
 
 
 def build_keys_executable(python):
-    """The seller's window tool (license S8). It signs with ed25519.py, checks with license_check.py and prices with tiers.py, copied in as plain files."""
+    """The seller's window tool (license S8). It signs with ed25519.py, checks with license_check.py, prices with tiers.py and reads the moved-license list with revocation.py, copied in as plain files.
+    Every kt_lic module that keys_core.py imports must be copied here (tools/keygen/test_keys_build.py checks it)."""
     if not KEYS_SCRIPT.is_file():
         raise RuntimeError(f"The license tool is missing: {KEYS_SCRIPT}")
     lib = ROOT / "backend" / "app"
-    for needed in ("ed25519.py", "license_check.py", "tiers.py"):
+    for needed in ("ed25519.py", "license_check.py", "tiers.py", "machine_id.py", "revocation.py"):
         if not (lib / needed).is_file():
             raise RuntimeError(f"The license tool needs {lib / needed}, which is missing.")
     command = [
@@ -173,6 +177,8 @@ def build_keys_executable(python):
         "--add-data", f"{lib / 'ed25519.py'}{os.pathsep}kt_lic",
         "--add-data", f"{lib / 'license_check.py'}{os.pathsep}kt_lic",
         "--add-data", f"{lib / 'tiers.py'}{os.pathsep}kt_lic",  # T7: the keys tool uses the same prices and days as the app
+        "--add-data", f"{lib / 'machine_id.py'}{os.pathsep}kt_lic",  # devlock: license_check imports it (the Machine ID format)
+        "--add-data", f"{lib / 'revocation.py'}{os.pathsep}kt_lic",  # devlock S7: keys_core imports it (the moved-license list); without it the tool stops at start
         "--distpath", str(ROOT / "build" / "pyinstaller_keys"),
         "--workpath", str(ROOT / "build" / "keys"),
         "--specpath", str(ROOT / "build" / "keys"),

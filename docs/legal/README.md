@@ -1,4 +1,4 @@
-# Legal drafts (plan "comply", C2, v0.2 of 2026-12-06)
+# Legal drafts (plan "comply", C2; devlock S9 raised privacy, terms and refund to v0.4/v0.3/v0.3 of 2026-12-08)
 DRAFTS in plain words, written from what the code really does (docs/compliance-audit.md). I am not a lawyer: have a lawyer or the National Privacy Commission (NPC) check them, especially because learner data belongs to minors (Data Privacy Act, RA 10173).
 - No `[FILL]` or `[DECIDE]` marks are left: every choice is made in `seller-details.md` and todo.md. The app and `tools/site/build_site.py` stop or warn if a mark ever comes back.
 - Files: seller-details (private notes), privacy-policy, terms-of-service, refund-policy, local-storage-notice, price-and-fees.

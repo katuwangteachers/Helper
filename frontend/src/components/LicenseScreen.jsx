@@ -1,5 +1,7 @@
 import { AuthFrame } from './AuthScreens.jsx'
 import LicenseEntry from './LicenseEntry.jsx'
+import LicenseRequest from './LicenseRequest.jsx'
+import { deviceProblem } from '../lib/license.js'
 import { useLang } from './LangContext.jsx'
 import { LicenseCompare, TrialButton } from './LicensePlans.jsx'
 
@@ -9,12 +11,16 @@ import { LicenseCompare, TrialButton } from './LicensePlans.jsx'
 export default function LicenseScreen({ license, onDone, theme, onToggleTheme }) {
   const { t } = useLang()
   const ended = license?.state === 'expired'
-  const bad = license?.state === 'invalid'
+  const dev = deviceProblem(license)
+  const bad = license?.state === 'invalid' && !dev
   return (
     <AuthFrame theme={theme} onToggleTheme={onToggleTheme} xl>
-      <h1>{ended ? t('Your Premium license has ended') : bad ? t('Enter your license code again') : t('Welcome to Katuwang')}</h1>
+      <h1>{dev === 'moved' ? t('This license was moved to another computer') : dev ? t('This license is not for this computer') : ended ? t('Your Premium license has ended') : bad ? t('Enter your license code again') : t('Welcome to Katuwang')}</h1>
       <p className="auth-lead">
-        {ended ? t('You are on the Free plan and nothing was deleted. Enter a new code to get Premium again.')
+        {dev === 'moved' ? t('This license was moved to another computer, so it does not open Premium here. Nothing was deleted. If this is a mistake, ask your seller.')
+          : dev === 'wrong_device' ? t('This license was made for a different computer, so it does not open Premium here. Nothing was deleted. Send the request below to your seller to get a code for this computer.')
+          : dev === 'unbound_code' ? t('This code was made before licenses were tied to a computer, so it does not open Premium. Nothing was deleted. Send the request below to your seller to get a new code.')
+          : ended ? t('You are on the Free plan and nothing was deleted. Enter a new code to get Premium again.')
           : bad ? t('The saved code is not valid for this version of Katuwang.')
           : t('Katuwang is free to use with limits. Have a license code? Paste it, or load the .lic file. No internet is needed.')}
       </p>
@@ -23,6 +29,7 @@ export default function LicenseScreen({ license, onDone, theme, onToggleTheme })
           <LicenseCompare license={license} />
         </div>
         <div className="lic-two-r">
+          {dev && <LicenseRequest />}
           <LicenseEntry compact onActivated={onDone} />
           <p className="lic-or"><span>{t('or')}</span></p>
           <div className="auth-actions">

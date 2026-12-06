@@ -13,7 +13,7 @@ import { paperOf } from '../lib/sheet.js'
 import { useT } from '../components/LangContext.jsx'
 import { ReadOnlyNote, useLock } from '../components/ReadOnly.jsx'
 import { listClasses, listAllLearners } from '../lib/classStore.js'
-import { classLabel, learnerName } from '../lib/classes.js'
+import { classLabel, gradeLabel, learnerName } from '../lib/classes.js'
 import { attendanceMeta, attendanceTable, defaultMonth, monthLabel, nextMark, schoolYearMonths } from '../lib/attendance.js'
 import { loadAttendance, saveChanges, saveMark, saveOff } from '../lib/attendanceStore.js'
 import { attendanceXlsx } from '../lib/attendanceXlsx.js'
@@ -260,7 +260,7 @@ export default function AttendancePage({ school, schoolDone, onGo }) {
       )}
       {preview && table && (
         <PrintPreview title={tr('Print preview')} paper={paperOf(paperId)} onClose={() => setPreview(false)}>
-          <AttendancePrint school={school} table={table} meta={attendanceMeta({ classText: classLabel(cls), month, teacher: school.teacherName, year })} />
+          <AttendancePrint school={school} table={table} meta={attendanceMeta({ classText: classLabel(cls), month, teacher: school.teacherName, year, grade: gradeLabel(cls.grade), section: cls.section })} learners={learners} status={status} />
         </PrintPreview>
       )}
     </section>

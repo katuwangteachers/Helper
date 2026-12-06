@@ -9,7 +9,7 @@ Do the one-time setup once. After that, each release is steps A to E.
 5. `KATUWANG_RELEASE=1 python -m unittest backend.tests.test_release_ready` must pass (it fails on the placeholder key or repo).
 
 ## Each release
-A. Raise the version (`python commit.py "what changed"` raises `backend/app/version.py`). The new version must be higher than every installed copy.
+A. Set the version in `backend/app/version.py`, then run `python commit.py "what changed"`. The helper reads the version and tags/releases it only if it differs from HEAD. The GitHub Release on the source repo uses the commit message as notes; it does not provide an in-app update. The signed update is published separately in steps C-D. The new version must be higher than every installed copy.
 B. `python build_release.py --release` (builds the web app and Katuwang.exe).
 C. `python tools/publish_release.py --notes-en "What changed" --notes-fil "Ano ang nagbago"` builds `dist/release/` and sends nothing. Look at the sizes it prints.
 D. `python tools/publish_release.py --notes-en "..." --notes-fil "..." --publish` creates the GitHub Release `v<version>` with `web-<v>.zip`, `full-<v>.zip` and `latest.json`.

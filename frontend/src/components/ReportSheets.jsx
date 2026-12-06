@@ -2,6 +2,7 @@ import { headerLines } from '../lib/school.js'
 import { classLabel } from '../lib/classes.js'
 import { testName } from '../lib/tests.js'
 import { missedText } from '../lib/results.js'
+import LicenseeLine from './LicenseeLine.jsx'
 
 // Printable pieces of the test result reports (s26): the school letterhead, the class result, and one learner's result slip.
 export function Letterhead({ school }) {
@@ -52,6 +53,7 @@ export function ClassReport({ school, test, cls, res, pass }) {
       <div className="rep-sign">
         <div><i /><b>{school.teacherName || ' '}</b><span>{school.designation || 'Teacher'}</span></div>
       </div>
+      <LicenseeLine />
     </div>
   )
 }

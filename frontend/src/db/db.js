@@ -88,7 +88,7 @@ export const yearRequest = async (tail, options = {}, allowNotFound = false) => 
 // browser (like the language and the theme). The settings go to app.db (`/api/settings`). Any other key would still use the old route.
 const PREF_KEYS = new Set(['lastTerm', 'printTest', 'classId', 'ecrLast', 'resultsSaved', 'resultsBuilds', 'attSetup', 'attStatus', 'consolFiles'])
 const BROWSER_KEYS = new Set(['theme', 'sidebar', 'step', 'reportTab', 'savedView'])
-const SETTING_KEYS = new Set(['lang', 'passPct', 'mySubjects', 'gradeTable', 'competencyBank', 'reportPaper', 'trHead', 'printSettings', 'lastBackup', 'testTemplates', 'legalAccepted']) // app.db `setting`: the same for every school year
+const SETTING_KEYS = new Set(['lang', 'passPct', 'mySubjects', 'gradeTable', 'competencyBank', 'reportPaper', 'trHead', 'printSettings', 'lastBackup', 'testTemplates', 'legalAccepted', 'pickerLists']) // app.db `setting`: the same for every school year
 // One Test Result build per key (builder): only the ids the Builder itself makes. These are `pref` keys too.
 const BUILD_KEY = /^resultsBuild(?:Comps)?_bld_[a-z0-9]{1,30}$/
 // The Consolidator keeps the reports of one imported file in `consol_<file id>_<n>` (lib/consolidateStore.js).

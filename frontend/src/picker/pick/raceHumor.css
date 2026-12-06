@@ -1,0 +1,36 @@
+/* RC7 (plan "skins", Race v2): humor - the commentators' booth, their bubbles, emotes over the animals, signs in the crowd, the photo finish.
+   Only transform and opacity move. Calm, Effects Off and reduced motion: bubbles stay hidden (opacity 0 is the base), the booth and the signs stand still. */
+.rc-booth { position: absolute; z-index: 7; right: 0.9em; top: 0.7em; width: 12em; height: 6.4em; pointer-events: none; }
+.rc-booth svg { display: block; filter: drop-shadow(0 0.2em 0.3em rgba(0, 0, 0, 0.35)); }
+.rc-nod { transform-box: fill-box; transform-origin: 50% 100%; animation: rc-nod calc(0.9s * var(--k, 1)) var(--d, 0s) ease-in-out infinite alternate; }
+@keyframes rc-nod { from { transform: translateY(0); } to { transform: translateY(-1.6px); } }
+.rc-say { position: absolute; z-index: 7; right: 13.2em; top: 0.8em; width: max-content; max-width: 21em; padding: 0.4em 0.8em 0.45em; border-radius: 1em; background: rgba(255, 255, 255, 0.96); color: #16294a; border: 0.1em solid rgba(176, 141, 87, 0.9); font: 700 1.15em/1.25 system-ui, sans-serif; opacity: 0; pointer-events: none; animation-fill-mode: both; }
+.rc-say::after { content: ''; position: absolute; right: -0.45em; top: 0.9em; width: 0.8em; height: 0.8em; background: inherit; border: inherit; border-width: 0.1em 0.1em 0 0; transform: rotate(45deg); border-radius: 0 0.2em 0 0; }
+.rc-sayend::after { display: none; }
+.rc-say b { margin-right: 0.35em; font-weight: 400; }
+.rc-gate { animation: rc-gate calc(2.3s * var(--k, 1)) calc(0.15s * var(--k, 1)) both; }
+.rc-sayend { right: auto; left: 0.9em; top: 3.5em; animation: rc-sayin calc(0.4s * var(--k, 1)) calc(0.5s * var(--k, 1)) both; }
+.rc-gag { position: absolute; z-index: 3; font-size: 3em; line-height: 1; opacity: 0; animation: rc-gate calc(2.3s * var(--k, 1)) calc(0.15s * var(--k, 1)) both; }
+@keyframes rc-gate { 0% { opacity: 0; transform: translateY(0.4em); } 14%, 86% { opacity: 1; transform: none; } 100% { opacity: 0; transform: translateY(-0.2em); } }
+@keyframes rc-sayin { from { opacity: 0; transform: translateY(0.4em) scale(0.9); } to { opacity: 1; transform: none; } }
+/* emotes over an animal (they ride on its box, so they follow it) */
+.rc-em, .rc-wh { position: absolute; left: 50%; margin-left: -0.9em; bottom: calc(var(--sz, 1) * 3.1em + 1.55em); font-size: 1.9em; line-height: 1; padding: 0.1em 0.3em; border-radius: 999px; background: rgba(255, 255, 255, 0.95); border: 0.06em solid rgba(15, 36, 64, 0.5); opacity: 0; pointer-events: none; white-space: nowrap; }
+.rc-wh { margin-left: -1.6em; font: 800 0.8em/1.1 system-ui, sans-serif; color: #c0392b; letter-spacing: 0.06em; padding: 0.15em 0.5em; bottom: calc(var(--sz, 1) * 5.4em + 2.2em); }
+/* funny signs in the crowd: they go up when the crowd stands (same clock as the stand), and wave at the reveal */
+.rc-signs { position: absolute; top: 0; pointer-events: none; overflow: visible; }
+.rc-sg { opacity: 0; animation: rc-signup calc(0.5s * var(--k, 1)) calc(2.45s * var(--k, 1) + (var(--ms, 15s) - 2.7s * var(--k, 1)) * var(--ct, 0.85) + var(--d, 0s)) ease-out both; }
+.rc-sg .bd { fill: #fffaf0; stroke: #8c6b3e; stroke-width: 1; } .rc-sg .st { stroke: #8c6b3e; stroke-width: 1.6; } .rc-sg text { fill: #16294a; font: 800 7.4px system-ui, sans-serif; }
+.rc-sw { transform-box: fill-box; transform-origin: 50% 100%; }
+.rk-ov[data-phase='reveal'] .rc-sw { animation: rc-wave calc(0.45s * var(--k, 1)) var(--d, 0s) ease-in-out infinite alternate; }
+@keyframes rc-signup { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes rc-wave { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
+/* photo finish: a banner pops up and the camera flashes */
+.rc-photo { position: absolute; z-index: 9; top: 11em; left: 1.2em; width: 17em; text-align: center; padding: 0.3em 0.6em; border-radius: 0.5em; background: rgba(15, 36, 64, 0.92); border: 0.12em solid #F3DFB5; color: #fff; font: 800 1.7em/1.1 system-ui, sans-serif; letter-spacing: 0.06em; opacity: 0; pointer-events: none; animation: rc-photo calc(2.6s * var(--k, 1)) calc(0.3s * var(--k, 1)) both; }
+.rc-pflash { position: absolute; z-index: 9; inset: 0; background: #fff; opacity: 0; pointer-events: none; animation: rc-pflash calc(0.6s * var(--k, 1)) both; }
+@keyframes rc-photo { 0% { opacity: 0; transform: rotate(-4deg) scale(1.6); } 12% { opacity: 1; transform: rotate(-4deg) scale(1); } 80% { opacity: 1; transform: rotate(-4deg) scale(1); } 100% { opacity: 0; transform: rotate(-4deg) scale(0.95); } }
+@keyframes rc-pflash { 0% { opacity: 0; } 15% { opacity: 0.7; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .rc-nod, .rc-say, .rc-gag, .rc-em, .rc-wh, .rc-photo, .rc-pflash, .rc-sw { animation: none !important; }
+  .rc-say, .rc-gag, .rc-em, .rc-wh, .rc-photo, .rc-pflash { display: none; }
+  .rc-sg { animation: none; opacity: 1; }
+}

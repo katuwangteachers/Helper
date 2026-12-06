@@ -1,3 +1,3 @@
-"""The version of Katuwang. One place only: commit.py raises it with each commit (python commit.py "what changed")."""
+"""The version of Katuwang. Set it here; commit.py reads it and tags when it differs from HEAD."""
 
-__version__ = "0.1.5"
+__version__ = "0.1.6"

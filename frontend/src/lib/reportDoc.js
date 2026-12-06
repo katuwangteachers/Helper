@@ -10,7 +10,7 @@ const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').
 const colName = (i) => (i < 26 ? String.fromCharCode(65 + i) : String.fromCharCode(64 + Math.floor(i / 26)) + String.fromCharCode(65 + (i % 26)))
 const fmt = (v) => (v === null || v === undefined ? '' : v)
 
-export function docXlsx(doc) {
+export function docXlsx(doc, licensee = '') {
   const rows = [] // each row: array of [value, bold]
   rows.push([[doc.title, true]])
   for (const l of doc.lines || []) rows.push([[l]])
@@ -23,6 +23,7 @@ export function docXlsx(doc) {
     rows.push([])
   }
   if (doc.note) rows.push([[doc.note]])
+  if (String(licensee || '').trim()) { rows.push([]); rows.push([[`Licensed to: ${String(licensee).trim()}`]]) } // devlock S6
   const width = rows.reduce((n, r) => Math.max(n, r.length), 1)
   const w = Array.from({ length: width }, () => 8)
   for (const r of rows) if (r.length > 1) r.forEach(([v], c) => { w[c] = Math.max(w[c], Math.min(60, String(v ?? '').length + 2)) })

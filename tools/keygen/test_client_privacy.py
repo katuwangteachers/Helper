@@ -20,7 +20,7 @@ class ClientPrivacy(unittest.TestCase):
         return self.s.clients()[-1], fname
 
     def test_new_columns_at_the_end_and_filled(self):
-        self.assertEqual(core.COLUMNS[-7:], ["promo_ok_date", "testimonial_ok", "erase_requested", "erased_on", "keep_until", "pay_ref", "receipt"])
+        self.assertEqual(core.COLUMNS[-11:-4], ["promo_ok_date", "testimonial_ok", "erase_requested", "erased_on", "keep_until", "pay_ref", "receipt"])
         r, _ = self.sell(promo_ok=True)
         self.assertEqual((r["promo_ok"], r["promo_ok_date"], r["testimonial_ok"], r["keep_until"]), ("Y", "2026-12-05", "N", r["expires"]))
         r2, _ = self.sell("Jose", promo_ok=False)

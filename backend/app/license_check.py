@@ -12,7 +12,7 @@ import json
 import re
 from datetime import date, timedelta
 
-from . import ed25519, tiers
+from . import ed25519, machine_id, tiers
 
 PREFIX = "KTW1-"
 GRACE_DAYS = 7  # decision D4 (plan "license"): after the expiry date the app is still fully usable this long
@@ -23,6 +23,7 @@ PUBLIC_KEY_HEX = "f2aa071c3678bf533eadbd6cd3cca0325a913d628ee125c0f8929b3757f5dd
 
 _DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 _ID = re.compile(r"^[A-Za-z0-9_-]{1,32}$")
+MAX_DEVICES = 1  # devlock D2 (decided): a paid code works on exactly one computer. "dev" stays a list so a later plan can allow more
 PLANS = ("trial", "monthly", "yearly", "school", "periods")  # T7: "yearly" = a full school year (365 days), "periods" = some terms of one
 
 
@@ -57,7 +58,7 @@ def _day(text, field):
 
 def read(code, public_key=None):
     """Check `code` and return its contents as a dict: id, name, plan, issued, expires (dates as ISO text).
-    Raises LicenseError. Spaces and line breaks (from pasting) are ignored."""
+    Also dev (a list of Machine IDs) when the code is bound to a computer. Raises LicenseError. Spaces and line breaks (from pasting) are ignored."""
     key = public_key if public_key is not None else bytes.fromhex(PUBLIC_KEY_HEX)
     text = "".join(str(code or "").split())
     if not text.startswith(PREFIX) or text.count(".") != 1:
@@ -109,6 +110,13 @@ def read(code, public_key=None):
         if not isinstance(feat, list) or not all(isinstance(f, str) for f in feat) or len(feat) > 40:
             raise LicenseError("bad_fields", "The code has an invalid feature list.")
         out["feat"] = [f for f in tiers.FEATURES if f in feat]
+    # plan "devlock", optional: the Machine IDs this code works on (exactly MAX_DEVICES = 1 for now, each KTM-XXXXX-XXXXX-XXXXX-XXXXX). No "dev" = an unbound code
+    # (every code made before devlock; the app now refuses them, D4). The field is inside the signed payload, so it cannot be changed or added without breaking the signature.
+    dev = data.get("dev")
+    if dev is not None:
+        if not isinstance(dev, list) or not 1 <= len(dev) <= MAX_DEVICES or not all(machine_id.is_valid(d) for d in dev) or len(set(dev)) != len(dev):
+            raise LicenseError("bad_fields", "The code has an invalid device list.")
+        out["dev"] = list(dev)
     return out
 
 

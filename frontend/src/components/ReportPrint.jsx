@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Letterhead } from './ReportSheets.jsx'
+import LicenseeLine from './LicenseeLine.jsx'
+import { useTier } from './TierContext.jsx'
 import { docXlsx } from '../lib/reportDoc.js'
 import { paperOf } from '../lib/sheet.js'
 import { getMeta } from '../db/db.js'
@@ -29,6 +31,7 @@ export function ReportDoc({ school, doc }) {
       ))}
       {doc.note && <p className="rep-note">{doc.note}</p>}
       <div className="rep-sign"><div><i /><b>{school.teacherName || ' '}</b><span>{school.designation || 'Teacher'}</span></div></div>
+      <LicenseeLine />
     </div>
   )
 }
@@ -36,6 +39,7 @@ export function ReportDoc({ school, doc }) {
 // "Print" and "Download (Excel)" buttons for any report document. `doc` may be null (buttons are off).
 export default function ReportButtons({ school, doc, fileName }) {
   const t = useT()
+  const licensee = useTier().st?.licensee?.name || ''
   const [job, setJob] = useState(false)
   const [paperId, setPaperId] = useState('a4')
   useEffect(() => { getMeta('reportPaper').then((v) => { if (v) setPaperId(String(v)) }).catch(() => {}) }, [])
@@ -51,7 +55,7 @@ export default function ReportButtons({ school, doc, fileName }) {
   const [w, h] = doc?.landscape ? [paper.h, paper.w] : [paper.w, paper.h]
   const download = () => {
     const a = document.createElement('a')
-    a.href = URL.createObjectURL(new Blob([docXlsx(doc)], { type: XLSX_TYPE }))
+    a.href = URL.createObjectURL(new Blob([docXlsx(doc, licensee)], { type: XLSX_TYPE }))
     a.download = `${fileName}.xlsx`
     document.body.appendChild(a); a.click(); a.remove()
     setTimeout(() => URL.revokeObjectURL(a.href), 2000)

@@ -8,6 +8,45 @@ export const LANGS = [
 export const cleanLang = (v) => (v === 'fil' ? 'fil' : 'en')
 
 export const FIL = {
+  // Random Picker (plan "picker", S6)
+  'Random Picker': 'Random Picker',
+  'Pick one item at random, or split a list into groups.': 'Pumili ng isa nang random, o hatiin ang listahan sa mga pangkat.',
+  'Pick one item at random from any list, or split a list into groups.': 'Pumili ng isang aytem nang random mula sa anumang listahan, o hatiin ang listahan sa mga pangkat.',
+  'List': 'Listahan',
+  'Saved lists': 'Mga naka-save na listahan',
+  'Quick list': 'Mabilis na listahan',
+  'Numbers': 'Mga numero',
+  'Edit list': 'Baguhin ang listahan',
+  'New list': 'Bagong listahan',
+  'What to do': 'Ano ang gagawin',
+  'Pick one': 'Pumili ng isa',
+  'Make groups': 'Gumawa ng pangkat',
+  'This list is empty. Press Edit list to add items.': 'Walang laman ang listahang ito. Pindutin ang Baguhin ang listahan para magdagdag ng aytem.',
+  '{n} switched off': '{n} naka-off',
+  'Picking comes in the next sessions.': 'Ang pagpili ay darating sa susunod na mga session.',
+  'Making groups comes in the next sessions.': 'Ang paggawa ng pangkat ay darating sa susunod na mga session.',
+  'The list could not be saved.': 'Hindi na-save ang listahan.',
+  'Edit saved list': 'Baguhin ang naka-save na listahan',
+  'Class list': 'Listahan ng klase',
+  'The names come from the class and cannot be typed here. Switch a name off to leave it out, or save a copy as your own list.': 'Galing sa klase ang mga pangalan at hindi ito maaaring i-type rito. I-off ang isang pangalan para huwag isama, o mag-save ng kopya bilang sarili mong listahan.',
+  'Name (needed to save)': 'Pangalan (kailangan para ma-save)',
+  'Items, one on each line': 'Mga aytem, isa sa bawat linya',
+  'Up to {a} items of {b} characters. Paste a column from a spreadsheet if you like.': 'Hanggang {a} aytem na may {b} titik bawat isa. Maaari kang mag-paste ng hanay mula sa spreadsheet.',
+  'Only the first 500 items are used.': 'Ang unang 500 aytem lamang ang gagamitin.',
+  'Remove {n} duplicates': 'Alisin ang {n} doble',
+  'Items in use': 'Mga aytem na ginagamit',
+  'Delete list': 'Burahin ang listahan',
+  'Yes, delete this list': 'Oo, burahin ang listahang ito',
+  'Use this list': 'Gamitin ang listahang ito',
+  'Save as a list': 'I-save bilang listahan',
+  'Enter two whole numbers.': 'Maglagay ng dalawang buong numero.',
+  'Up to 500 numbers.': 'Hanggang 500 numero.',
+  'Give the list a name.': 'Bigyan ng pangalan ang listahan.',
+  'Add some items first.': 'Magdagdag muna ng ilang aytem.',
+  'A saved list needs at least one item.': 'Kailangan ng kahit isang aytem ang naka-save na listahan.',
+  'That list is not there any more.': 'Wala na ang listahang iyon.',
+  'Up to 30 saved lists.': 'Hanggang 30 naka-save na listahan.',
+  'The saved lists are full. Delete a list or make one shorter.': 'Puno na ang mga naka-save na listahan. Burahin ang isa o paikliin ang isa.',
   // menu pages
   'Home': 'Simula',
   'Your Partner in Making Teaching Work Easier.': 'Katuwang Mo sa Pagpapagaan ng Gawain sa Pagtuturo.',
@@ -1573,7 +1612,7 @@ Object.assign(FIL, {
   'Days before this date do not count for this learner.': 'Hindi binibilang sa learner na ito ang mga araw bago ang petsang ito.',
   'From this date on, days do not count for this learner.': 'Mula sa petsang ito, hindi na binibilang sa learner na ito ang mga araw.',
   'Choose the first and the last day of classes.': 'Piliin ang una at huling araw ng klase.', 'The school year must end after it begins.': 'Dapat matapos ang school year pagkatapos ng simula nito.',
-  'Term 2 must start after the school year begins and before it ends.': 'Dapat magsimula ang Term 2 pagkatapos ng simula at bago ang katapusan ng school year.', 'Choose the month and the day.': 'Piliin ang buwan at ang araw.',
+  'Term 2 must start after the school year begins and before it ends.': 'Dapat magsimula ang Term 2 pagkatapos ng simula at bago ang katapusan ng school year.', 'Choose the month and the day.': 'Piliin ang buwan at ang araw.', 'Choose a reason or type your own': 'Pumili ng dahilan o magsulat ng sarili',
   'Outside the school year (see the settings).': 'Labas sa school year (tingnan ang mga setting).', 'Transferred or dropped out? Tap to set the status.': 'Lumipat o tumigil? I-tap para itakda ang katayuan.', 'Term 2 starts {d}': 'Magsisimula ang Term 2 sa {d}',
   'January': 'Enero', 'February': 'Pebrero', 'March': 'Marso', 'April': 'Abril', 'May': 'Mayo', 'June': 'Hunyo', 'July': 'Hulyo', 'August': 'Agosto', 'September': 'Setyembre', 'October': 'Oktubre', 'November': 'Nobyembre', 'December': 'Disyembre',
   // builder S1: Test Results > Builder
@@ -2044,3 +2083,338 @@ const FIL_UPDATE_LOAD = {
   'This copy is already up to date.': 'Napapanahon na ang kopyang ito.',
 }
 for (const [k, v] of Object.entries(FIL_UPDATE_LOAD)) if (!Object.hasOwn(FIL, k)) FIL[k] = v
+
+// Random Picker (plan "picker", S7 to S9): import, stage and Dong's lines. Added only when not already there.
+const FIL_PICKER = {
+  'Import a file': 'Mag-import ng file',
+  'A .txt, .csv or .xlsx file. The first column is used.': 'Isang .txt, .csv o .xlsx na file. Ang unang column ang gagamitin.',
+  '{n} items added from the file.': '{n} aytem ang naidagdag mula sa file.',
+  '{n} items added from the file (only the first {max} fit).': '{n} aytem ang naidagdag mula sa file (unang {max} lang ang kasya).',
+  'Choose a .txt, .csv or .xlsx file.': 'Pumili ng .txt, .csv o .xlsx na file.',
+  'That file is too big (5 MB at most).': 'Masyadong malaki ang file na iyon (hanggang 5 MB lang).',
+  'No items found in the first column.': 'Walang aytem na nakita sa unang column.',
+  'This file could not be read.': 'Hindi mabasa ang file na ito.',
+  'Stage': 'Entablado',
+  'Group': 'Pangkat',
+  'No items': 'Walang aytem',
+  'Switch at least 2 items on to make groups.': 'I-on ang hindi bababa sa 2 aytem para makagawa ng pangkat.',
+  'Switch at least 1 item on to pick.': 'I-on ang hindi bababa sa 1 aytem para makapili.',
+  'Dong': 'Dong',
+  'Mute Dong': 'I-mute si Dong',
+  'Wake Dong': 'Gisingin si Dong',
+  'Ready when you are.': 'Handa na ako kapag handa ka na.',
+  'Whenever you like.': 'Kahit kailan mo gusto.',
+  'All set. Press pick.': 'Handa na. Pindutin ang pumili.',
+  'Spin it, spin it!': 'Ikot, ikot, ikot!',
+  'Ooh, who will it be?': 'Ooh, sino kaya ito?',
+  'Here it comes!': 'Heto na!',
+  'Go, go, go!': 'Sige, sige, sige!',
+  'Woohoo!': 'Woohoo!',
+  'There we are!': 'Ayan na!',
+  'What a pick!': 'Ang galing ng napili!',
+  'Teams are filling up!': 'Napupuno na ang mga pangkat!',
+  'Wow, look at them go!': 'Wow, tingnan mo sila!',
+  'Dealing, dealing, dealing!': 'Namimigay, namimigay, namimigay!',
+  'Yay! All done!': 'Yey! Tapos na!',
+  'Look at those teams!': 'Tingnan ang mga pangkat!',
+  'Pull the lever!': 'Hilahin ang pingga!',
+  'The reels are spinning...': 'Umiikot na ang mga reel...',
+  'Come on, lucky pick!': 'Sige na, masuwerteng napili!',
+  'Jackpot!': 'Jackpot!',
+  'Ding, ding, ding!': 'Ding, ding, ding!',
+  'Round and round it goes...': 'Ikot nang ikot...',
+  'Where will the ball land?': 'Saan kaya hihinto ang bola?',
+  'Place your bets!': 'Magpusta na!',
+  'The ball has landed!': 'Huminto na ang bola!',
+  'Right on the pocket!': 'Tama sa bulsa!',
+  'Shuffling the cards...': 'Binabalasa ang mga baraha...',
+  'Which card will it be?': 'Aling baraha kaya ito?',
+  'Pick a card, any card!': 'Pumili ng baraha, kahit alin!',
+  'Flip! The card is revealed!': 'Baligtad! Lumabas na ang baraha!',
+  'Card turned! Look!': 'Nabaligtad na! Tingnan!',
+  'Turn the crank!': 'Paikutin ang hawakan!',
+  'The capsules are tumbling...': 'Gumugulong ang mga kapsula...',
+  'What is inside?': 'Ano kaya ang laman?',
+  'Pop! Open the capsule!': 'Pop! Buksan ang kapsula!',
+  'A capsule for you!': 'May kapsula para sa iyo!',
+  'Steady... steady...': 'Dahan-dahan... dahan-dahan...',
+  'Reach for it, claw!': 'Abutin mo, kawit!',
+  'Don\'t drop it!': 'Huwag mong ibagsak!',
+  'Got it! Prize time!': 'Nakuha na! Oras ng premyo!',
+  'The claw did it!': 'Nagawa ng kawit!',
+  'Scratch, scratch, scratch!': 'Kayod, kayod, kayod!',
+  'Something is hiding under there...': 'May nakatago sa ilalim niyan...',
+  'Almost scratched off!': 'Malapit nang matanggal!',
+  'All scratched off!': 'Natanggal na lahat!',
+  'Look what was hiding!': 'Tingnan ang nakatago!',
+  'The balls are bouncing!': 'Tumatalbog ang mga bola!',
+  'Mix them up!': 'Paghaluin sila!',
+  'Which ball will roll out?': 'Aling bola kaya ang lalabas?',
+  'Out rolls the lucky ball!': 'Gumulong palabas ang masuwerteng bola!',
+  'A ball rolled out!': 'May bolang gumulong palabas!',
+  'The spotlight is searching...': 'Naghahanap ang spotlight...',
+  'Who is in the light?': 'Sino ang nasa liwanag?',
+  'Slowing down...': 'Bumabagal na...',
+  'Right in the spotlight!': 'Nasa spotlight na!',
+  'The light stops here!': 'Dito huminto ang ilaw!',
+  'Follow the chest!': 'Sundan ang kaban!',
+  'Keep your eyes open!': 'Ibukas ang mga mata!',
+  'Which chest has it?': 'Aling kaban ang may laman?',
+  'Open sesame! Treasure!': 'Bumukas ka! Kayamanan!',
+  'The chest is open!': 'Bukas na ang kaban!',
+  'And they are off!': 'Simula na ng takbuhan!',
+  'Look at them run!': 'Tingnan silang tumatakbo!',
+  'Who will cross the line first?': 'Sino ang unang makararating sa dulo?',
+  'We have a winner!': 'May panalo na!',
+  'What a finish!': 'Ang ganda ng tapos!',
+  'Pop, pop, pop!': 'Pop, pop, pop!',
+  'The balloons are bursting!': 'Pumuputok na ang mga lobo!',
+  'Only one is left...': 'Isa na lang ang natitira...',
+  'The last balloon burst!': 'Pumutok na ang huling lobo!',
+  'POP! There it is!': 'POP! Ayan na!',
+  'Dealing the cards!': 'Namimigay ng baraha!',
+  'One card for every team!': 'Isang baraha sa bawat pangkat!',
+  'Shuffle, shuffle, deal!': 'Balasa, balasa, bigay!',
+  'All the cards are dealt!': 'Naibigay na ang lahat ng baraha!',
+  'Every team has its cards!': 'May baraha na ang bawat pangkat!',
+  'Stirring the pool...': 'Hinahalo ang kumpol...',
+  'Pulling names out!': 'Kinukuha ang mga pangalan!',
+  'Splash! Another one out!': 'Splash! May isa pang lumabas!',
+  'The pool is empty!': 'Wala nang laman ang kumpol!',
+  'Everyone is in a team!': 'Lahat ay may pangkat na!',
+  'Lighting the fuses!': 'Sinisindihan ang mitsa!',
+  'Boom! Look at the sky!': 'Boom! Tingnan ang langit!',
+  'Sparkle, sparkle!': 'Kislap, kislap!',
+  'What a show! Teams ready!': 'Ang ganda ng palabas! Handa na ang mga pangkat!',
+  'The grand finale!': 'Ang pinakahuling palabas!',
+  'The list is empty. Add some items first.': 'Walang laman ang listahan. Magdagdag muna ng aytem.',
+  'Nothing to pick from yet. Try Edit list.': 'Wala pang mapipili. Subukan ang Baguhin ang listahan.',
+  'I need at least {n} items switched on.': 'Kailangan ko ng hindi bababa sa {n} aytem na naka-on.',
+  'Switch on at least {n} items, please.': 'Paki-on ang hindi bababa sa {n} aytem.',
+  'Hmm... who will it be?': 'Hmm... sino kaya ito?',
+  'Let me think...': 'Pag-isipan ko muna...',
+  'Round and round we go...': 'Ikot at ikot tayo...',
+  'Almost there...': 'Malapit na...',
+  'Just a moment...': 'Sandali lang...',
+  'And it\'s {item}!': 'At si {item} ang napili!',
+  '{item}! There we are.': '{item}! Heto na.',
+  'The pick is {item}.': 'Ang napili ay {item}.',
+  'That was the last one. Fresh round!': 'Iyon na ang huli. Bagong ikot!',
+  'Everyone has had a turn. Starting over.': 'Nagkaroon na ng pagkakataon ang lahat. Magsisimula ulit.',
+  'Repeats are on, so anyone can come up again.': 'Naka-on ang pag-ulit, kaya maaaring mapili ulit ang sinuman.',
+  'Put back. It can be picked again.': 'Naibalik na. Maaari itong mapili ulit.',
+  'Back in the pile it goes.': 'Ibinalik na sa tambak.',
+  '{n} groups of {size}. Neat!': '{n} pangkat na may tig-{size}. Ayos!',
+  '{n} groups, {size} each. All done!': '{n} pangkat, tig-{size}. Tapos na!',
+  'Round {round} of {rounds}': 'Ikot {round} sa {rounds}',
+  'Swapped!': 'Napalitan!',
+  'Done. They traded places.': 'Tapos na. Nagpalitan sila ng puwesto.',
+  'Some items are the same. Remove duplicates?': 'May magkakaparehong aytem. Alisin ang doble?',
+  'I see the same item more than once.': 'May aytem akong nakitang higit sa isang beses.',
+  'Phone connected.': 'Nakakonekta na ang telepono.',
+  'Your phone is linked.': 'Naka-link na ang iyong telepono.',
+}
+for (const [k, v] of Object.entries(FIL_PICKER)) if (!Object.hasOwn(FIL, k)) FIL[k] = v
+
+// Random Picker (plan "picker", S10): Pick one.
+const FIL_PICKER_PICK = {
+  'Picked:': 'Napili:',
+  'Pick': 'Pumili',
+  'Put last pick back': 'Ibalik ang huling napili',
+  'Start over': 'Magsimula ulit',
+  'Allow repeats': 'Payagan ang pag-ulit',
+  'All {n} items stay in play.': 'Lahat ng {n} aytem ay kasali pa rin.',
+  '{n} left in this round': '{n} ang natitira sa ikot na ito',
+  'Earlier picks': 'Mga naunang napili',
+}
+for (const [k, v] of Object.entries(FIL_PICKER_PICK)) if (!Object.hasOwn(FIL, k)) FIL[k] = v
+
+// Random Picker (plan "picker", S11): full screen.
+const FIL_PICKER_FULL = {
+  'Full screen': 'Buong screen',
+  'Exit full screen': 'Lumabas sa buong screen',
+  'Leave full screen': 'Lumabas sa buong screen',
+  'Mute or wake Dong': 'I-mute o gisingin si Dong',
+}
+for (const [k, v] of Object.entries(FIL_PICKER_FULL)) if (!Object.hasOwn(FIL, k)) FIL[k] = v
+
+// Random Picker (plan "picker", S12): skins.
+const FIL_PICKER_SKINS = {
+  'Style': 'Estilo',
+  'Speed': 'Bilis',
+  'Preview': 'Silip',
+  'Skip': 'Laktawan',
+  'Slow': 'Mabagal',
+  'Normal': 'Katamtaman',
+  'Fast': 'Mabilis',
+  'Instant': 'Agad',
+  'Slot machine': 'Slot machine',
+  'Classic roulette': 'Klasikong roleta',
+  'Card flip': 'Baliktad na kard',
+  'LUCKY PICK': 'MASUWERTENG PILI',
+  'SCRATCH HERE': 'KASKASIN DITO',
+  'SCRATCH & WIN': 'KASKAS AT PANALO',
+  'PRIZE': 'PREMYO',
+  'Picked': 'Napili',
+  'Who will it be?': 'Sino kaya?',
+  'Choosing...': 'Pumipili...',
+  'The groups are ready': 'Handa na ang mga grupo',
+  'Stirring the pool': 'Hinahalo ang pool',
+  'Lighting the fuses': 'Sinisindihan ang mitsa',
+  'Shuffling the deck': 'Binabalasa ang mga kard',
+  '{n} items in {g} groups': '{n} aytem sa {g} grupo',
+  'Dealing the groups...': 'Hinahati sa mga grupo...',
+  'Calm and Effects off show the plain name plate.': 'Payak na plaka ng pangalan ang ipinapakita sa Payapa at kapag patay ang mga epekto.',
+  'Place': 'Lugar', 'Savanna': 'Sabana', 'Farm': 'Bukid', 'Pond': 'Lawa', 'Arctic': 'Artiko',
+  'Racers': 'Mga kalahok', 'Plot twist': 'Hindi inaasahang bira',
+  'River crossing': 'Pagtawid sa ilog', 'Mud pit': 'Putikan', 'Rocky hill': 'Mabatong burol', 'Open plain': 'Bukas na kapatagan', 'Lily pads': 'Mga dahon ng liryo', 'Slippery ice': 'Madulas na yelo', 'Deep snow': 'Makapal na niyebe',
+}
+for (const [k, v] of Object.entries(FIL_PICKER_SKINS)) if (!Object.hasOwn(FIL, k)) FIL[k] = v
+
+// Race humor (plan "skins", RC7): commentators, gate gags, signs, photo finish. Please check my Filipino wording.
+const FIL_RACE_HUMOR = {
+  'And they are off!': 'Tumakbo na sila!',
+  'Number {n} is taking a nap. Unbelievable!': 'Natutulog si Bilang {n}. Hindi kapani-paniwala!',
+  'Number {n} stops for a snack. Lunch first!': 'Huminto si Bilang {n} para magmeryenda. Kain muna!',
+  'Number {n} is taking a selfie with the crowd.': 'Nagse-selfie si Bilang {n} kasama ang mga manonood.',
+  'A banana peel! Number {n} slips!': 'Balat ng saging! Nadulas si Bilang {n}!',
+  'Number {n} is spinning round and round.': 'Nahihilo si Bilang {n}, paikot-ikot!',
+  'Number {n} took a wrong turn!': 'Maling liko si Bilang {n}!',
+  'A turbo carrot for number {n}!': 'May turbong karot si Bilang {n}!',
+  'A tailwind pushes number {n} forward!': 'Itinutulak ng hangin si Bilang {n} pasulong!',
+  'The snail has found a taxi!': 'May nakitang taxi ang suso!',
+  'And number {n} wins!': 'At panalo si Bilang {n}!',
+  "It's a photo finish! Number {n} wins!": 'Dikit na dikit sa dulo! Panalo si Bilang {n}!',
+  'PHOTO FINISH': 'DIKIT SA DULO!', 'WHEEE!': 'WHEEE!',
+  'A duck quacks at the gate!': 'Kumakwak ang pato sa gate!', 'Wait, my shoe!': 'Teka, ang sapatos ko!', 'Someone is stuck in the gate!': 'May naipit sa gate!',
+  'GO GO GO!': 'SIGE SIGE SIGE!', 'I BET LUNCH ON #{n}': 'LUNCH KO KAY #{n}!', 'SNACKS?': 'MERYENDA?', 'NOT AGAIN': 'NAKU, ULIT?', 'THAT ONE IS MY COUSIN': 'PINSAN KO IYAN', 'SLOW AND PROUD': 'MABAGAL PERO PROUD',
+}
+for (const [k, v] of Object.entries(FIL_RACE_HUMOR)) if (!Object.hasOwn(FIL, k)) FIL[k] = v
+
+// Random Picker (plan "picker", S13): three more skins.
+const FIL_PICKER_SKINS2 = {
+  'Gacha capsule': 'Gacha na kapsula',
+  'Claw machine': 'Claw machine',
+  'Scratch card': 'Scratch card',
+}
+for (const [k, v] of Object.entries(FIL_PICKER_SKINS2)) if (!Object.hasOwn(FIL, k)) FIL[k] = v
+
+// Random Picker (plan "picker", S14): three more skins.
+const FIL_PICKER_SKINS3 = {
+  'Lottery balls': 'Mga bolang lotto',
+  'Spotlight': 'Spotlight',
+  'Treasure chest': 'Kaban ng kayamanan',
+}
+for (const [k, v] of Object.entries(FIL_PICKER_SKINS3)) if (!Object.hasOwn(FIL, k)) FIL[k] = v
+
+// Random Picker (plan "picker", S15): Race, Balloon pop and the race animals.
+const FIL_PICKER_SKINS4 = {
+  'Race': 'Karera', 'Balloon pop': 'Pagputok ng lobo', 'Animal': 'Hayop',
+  'Turtle': 'Pagong', 'Rabbit': 'Kuneho', 'Dog': 'Aso', 'Horse': 'Kabayo', 'Cat': 'Pusa',
+  'Duck': 'Itik', 'Frog': 'Palaka', 'Pig': 'Baboy', 'Mouse': 'Daga', 'Snail': 'Susô',
+}
+for (const [k, v] of Object.entries(FIL_PICKER_SKINS4)) if (!Object.hasOwn(FIL, k)) FIL[k] = v
+
+// Random Picker (plan "picker", S16): Make groups. Written without a native check: please read them once.
+const FIL_PICKER_GROUPS = {
+  'By size': 'Ayon sa laki', 'By number': 'Ayon sa bilang', 'How to split': 'Paano hahatiin',
+  'Items per group': 'Bilang sa bawat grupo', 'Number of groups': 'Bilang ng mga grupo', 'Group name': 'Tawag sa grupo',
+  'Team': 'Koponan', 'Table': 'Mesa', 'Groups': 'Mga grupo',
+  'Deal groups': 'Hatiin sa mga grupo', 'Deal again': 'Hatiin muli', 'Clear groups': 'Alisin ang mga grupo',
+  'Tap an item, then another to swap.': 'Pindutin ang isa, tapos ang isa pa para magpalit.',
+  'Press Deal groups to split the list.': 'Pindutin ang Hatiin sa mga grupo para hatiin ang listahan.',
+  'One group of {size}': 'Isang grupo na may {size}', '{n} groups of {size}': '{n} grupo na may {size} bawat isa',
+  '{n} groups of {small} or {size}': '{n} grupo na may {small} o {size}',
+  '{n} groups of {small} or {size}. Neat!': '{n} grupo na may {small} o {size}. Ayos!',
+  'Group size must be at least 1.': 'Dapat hindi bababa sa 1 ang laki ng grupo.', 'Need at least 1 group.': 'Kailangan ng kahit isang grupo.',
+}
+for (const [k, v] of Object.entries(FIL_PICKER_GROUPS)) if (!Object.hasOwn(FIL, k)) FIL[k] = v
+
+// Random Picker (plan "picker", S17): group skins.
+const FIL_PICKER_GSKINS = { 'Card deal': 'Pamamahagi ng kard', 'Pool pull': 'Hila mula sa tumpok', 'Fireworks': 'Paputok' }
+for (const [k, v] of Object.entries(FIL_PICKER_GSKINS)) if (!Object.hasOwn(FIL, k)) FIL[k] = v
+
+// Random Picker (plan "picker", S18): the key list. Written without a native check: please read them once.
+const FIL_PICKER_KEYS = {
+  'Show the keys': 'Ipakita ang mga key', 'Keys': 'Mga key', 'On the page': 'Sa pahina',
+  'No key works while you type in a box or a pop-up is open.': 'Walang key na gumagana habang nagta-type sa kahon o may bukas na pop-up.',
+  'Close the open panel, then leave full screen': 'Isara ang bukas na panel, saka lumabas sa buong screen',
+}
+for (const [k, v] of Object.entries(FIL_PICKER_KEYS)) if (!Object.hasOwn(FIL, k)) FIL[k] = v
+
+// plan "devlock" S1: the license request card and the wrong-computer line (written without a native check: please read once)
+const FIL_DEVLOCK = {
+  'Ask for a license': 'Humingi ng lisensya',
+  'A license works on the computer it was made for. Send this request to your seller; the code you get back will open Premium here.': 'Gumagana ang lisensya sa computer na pinaglaanan nito. Ipadala ang kahilingang ito sa nagbebenta; ang code na ibabalik niya ay magbubukas ng Premium dito.',
+  'Machine ID': 'Machine ID',
+  'Name on the license': 'Pangalan sa lisensya', 'Email': 'Email',
+  'Copy request': 'Kopyahin ang kahilingan',
+  'Send this to your seller.': 'Ipadala ito sa nagbebenta.',
+  'Fill in the name and email to copy.': 'Ilagay ang pangalan at email para makopya.',
+  'That does not look like an email address.': 'Mukhang hindi ito email address.',
+  'Katuwang could not read the ID of this computer. Tell your seller; they can issue a code by hand.': 'Hindi mabasa ng Katuwang ang ID ng computer na ito. Sabihin sa nagbebenta; makakagawa siya ng code nang mano-mano.',
+  'Katuwang could not copy by itself. The text is selected: press Ctrl + C, then send it to your seller.': 'Hindi nakopya ng Katuwang nang mag-isa. Naka-select ang teksto: pindutin ang Ctrl + C, tapos ipadala sa nagbebenta.',
+  'This code was issued for a different computer. You are on the Free plan. Send the Machine ID below to your seller to get a code for this computer.': 'Para sa ibang computer ang code na ito. Nasa Libreng plano ka. Ipadala ang Machine ID sa ibaba sa nagbebenta para makakuha ng code para sa computer na ito.',
+  'This code was issued for a different computer. Send this computer\'s Machine ID to your seller to get a code for it.': 'Para sa ibang computer ang code na ito. Ipadala ang Machine ID ng computer na ito sa nagbebenta para makakuha ng code para dito.',
+  'This code is from an older version of Katuwang and is not tied to a computer. Ask your seller for a new code.': 'Galing sa mas lumang bersyon ng Katuwang ang code na ito at hindi nakatali sa computer. Humingi sa nagbebenta ng bagong code.',
+}
+for (const [k, v] of Object.entries(FIL_DEVLOCK)) if (!Object.hasOwn(FIL, k)) FIL[k] = v
+
+// plan "devlock" S3: wrong-computer messages and "Moving to another computer?" (written without a native check: please read once)
+const FIL_DEVLOCK3 = {
+  'This license is for a different computer, so Katuwang is on the Free plan. Nothing was deleted. Ask your seller for a code for this computer.': 'Para sa ibang computer ang lisensyang ito, kaya nasa Libreng plano ang Katuwang. Walang nabura. Humingi sa nagbebenta ng code para sa computer na ito.',
+  'The saved code is from an older version and is not tied to a computer, so Katuwang is on the Free plan. Nothing was deleted. Ask your seller for a new code.': 'Galing sa mas lumang bersyon ang naka-save na code at hindi nakatali sa computer, kaya nasa Libreng plano ang Katuwang. Walang nabura. Humingi sa nagbebenta ng bagong code.',
+  'Ask for a code': 'Humingi ng code',
+  'Your license is not for this computer. Open the License page.': 'Hindi para sa computer na ito ang lisensya mo. Buksan ang pahina ng Lisensya.',
+  'The saved code is from an older version and is not tied to a computer. You are on the Free plan. Ask your seller for a new code with the request below.': 'Galing sa mas lumang bersyon ang naka-save na code at hindi nakatali sa computer. Nasa Libreng plano ka. Humingi sa nagbebenta ng bagong code gamit ang kahilingan sa ibaba.',
+  'This license was made for a different computer, so it does not open Premium here. Nothing was deleted. Send your Machine ID (the card below) to your seller to get a code for this computer.': 'Para sa ibang computer ang lisensyang ito, kaya hindi nito mabubuksan ang Premium dito. Walang nabura. Ipadala ang Machine ID mo (ang card sa ibaba) sa nagbebenta para makakuha ng code para sa computer na ito.',
+  'This code was made before licenses were tied to a computer, so it does not open Premium. Nothing was deleted. Send your Machine ID (the card below) to your seller to get a new code.': 'Ginawa ang code na ito bago nakatali sa computer ang mga lisensya, kaya hindi nito mabubuksan ang Premium. Walang nabura. Ipadala ang Machine ID mo (ang card sa ibaba) sa nagbebenta para makakuha ng bagong code.',
+  'This license is not for this computer': 'Hindi para sa computer na ito ang lisensya',
+  'This license was made for a different computer, so it does not open Premium here. Nothing was deleted. Send the request below to your seller to get a code for this computer.': 'Para sa ibang computer ang lisensyang ito, kaya hindi nito mabubuksan ang Premium dito. Walang nabura. Ipadala ang kahilingan sa ibaba sa nagbebenta para makakuha ng code para sa computer na ito.',
+  'This code was made before licenses were tied to a computer, so it does not open Premium. Nothing was deleted. Send the request below to your seller to get a new code.': 'Ginawa ang code na ito bago nakatali sa computer ang mga lisensya, kaya hindi nito mabubuksan ang Premium. Walang nabura. Ipadala ang kahilingan sa ibaba sa nagbebenta para makakuha ng bagong code.',
+  'Moving to another computer?': 'Lilipat sa ibang computer?',
+  'Your license works on one computer. You can move it to a new one for free once each term, with help from your seller.': 'Sa isang computer lang gumagana ang lisensya mo. Maaari mo itong ilipat sa bago nang libre minsan bawat term, sa tulong ng nagbebenta.',
+  'Install Katuwang on the new computer': 'I-install ang Katuwang sa bagong computer',
+  'Open the License page there. It shows the Machine ID of that computer.': 'Buksan doon ang pahina ng Lisensya. Ipinapakita nito ang Machine ID ng computer na iyon.',
+  'Send your request': 'Ipadala ang kahilingan',
+  'Type the name that is on your license and your email, press Copy request, and send it to your seller. Say that you want to move your license.': 'I-type ang pangalang nasa lisensya mo at ang email mo, pindutin ang Kopyahin ang kahilingan, at ipadala sa nagbebenta. Sabihing gusto mong ilipat ang lisensya mo.',
+  'Paste the new code': 'I-paste ang bagong code',
+  'Your seller sends a code for the new computer, with the same end date. Paste it on the new computer and press Activate.': 'Magpapadala ang nagbebenta ng code para sa bagong computer, na pareho ang petsa ng pagtatapos. I-paste ito sa bagong computer at pindutin ang Activate.',
+  'Your records stay on the old computer. Use Backup there and Restore on the new one. A second move in the same term is not free, and a license is for one person: someone else needs their own code.': 'Nananatili ang mga rekord mo sa lumang computer. Gamitin ang Backup doon at ang Restore sa bago. Hindi libre ang pangalawang paglipat sa iisang term, at para sa isang tao ang lisensya: kailangan ng sariling code ng ibang tao.',
+}
+for (const [k, v] of Object.entries(FIL_DEVLOCK3)) if (!Object.hasOwn(FIL, k)) FIL[k] = v
+
+// plan "devlock" S5: the release file (written without a native check: please read once)
+const FIL_DEVLOCK5 = {
+  'A release file carries your trial and your Free sheet count to the new computer, so they are not reset. It does not open Premium by itself.': 'Dala ng release file ang trial mo at ang bilang mo ng sheet sa Libre papunta sa bagong computer, kaya hindi sila nare-reset. Hindi nito mabubuksan ang Premium nang mag-isa.',
+  'Save release file (old computer)': 'I-save ang release file (lumang computer)',
+  'Load release file (new computer)': 'I-load ang release file (bagong computer)',
+  'Saved. Send this file to your seller with your request.': 'Na-save na. Ipadala ang file na ito sa nagbebenta kasama ng kahilingan mo.',
+  'Loaded. The trial and the Free sheet count of the old computer are now counted here too.': 'Na-load na. Binibilang na rin dito ang trial at ang bilang ng sheet sa Libre mula sa lumang computer.',
+  'That is not a Katuwang release file.': 'Hindi ito release file ng Katuwang.',
+  'Could not read that file.': 'Hindi mabasa ang file na iyon.',
+}
+for (const [k, v] of Object.entries(FIL_DEVLOCK5)) if (!Object.hasOwn(FIL, k)) FIL[k] = v
+
+// devlock S8: the seller moved this code to another computer (signed revocation list)
+const FIL_DEVLOCK8 = {
+  'This license was moved to another computer, so Katuwang is on the Free plan. Nothing was deleted. If this is a mistake, ask your seller.': 'Inilipat sa ibang computer ang lisensyang ito, kaya nasa Free plan ang Katuwang. Walang nabura. Kung pagkakamali ito, itanong sa iyong nagbenta.',
+  'This license was moved to another computer': 'Inilipat sa ibang computer ang lisensya',
+  'This license was moved to another computer, so it does not open Premium here. Nothing was deleted. If this is a mistake, ask your seller.': 'Inilipat sa ibang computer ang lisensyang ito, kaya hindi nito binubuksan ang Premium dito. Walang nabura. Kung pagkakamali ito, itanong sa iyong nagbenta.',
+  'This license was moved to another computer. You are on the Free plan. If this is a mistake, ask your seller.': 'Inilipat sa ibang computer ang lisensyang ito. Nasa Free plan ka. Kung pagkakamali ito, itanong sa iyong nagbenta.',
+}
+for (const [k, v] of Object.entries(FIL_DEVLOCK8)) if (!Object.hasOwn(FIL, k)) FIL[k] = v
+
+// Random Picker side panel: two links (Pick One, Make Groups)
+const FIL_PICKER_LINKS = {
+  'Pick One': 'Pumili ng Isa', 'Make Groups': 'Gumawa ng Pangkat',
+  'Pick One styles': 'Mga istilo ng Pick One', 'Instant and Scratch card': 'Instant at Scratch card', 'All styles': 'Lahat ng istilo', 'Preview only': 'Preview lang',
+  'Premium style. You can Preview it. Choose Instant or Scratch card to pick.': 'Premium na istilo ito. Puwede mo itong i-Preview. Piliin ang Instant o Scratch card para makapili.',
+  'Free: Instant and Scratch card. The other styles are Premium; you can still Preview them.': 'Libre: Instant at Scratch card. Premium ang iba pang istilo; puwede mo pa rin silang i-Preview.',
+  'Making groups is a Premium feature. You can still look at the page and Preview the styles.': 'Premium na feature ang paggawa ng pangkat. Puwede mo pa ring tingnan ang pahina at i-Preview ang mga istilo.',
+  'Premium style. Open the License page to try Premium free.': 'Premium na istilo. Buksan ang pahina ng Lisensya para subukan ang Premium nang libre.',
+  'Premium feature. Open the License page to try Premium free.': 'Premium na feature. Buksan ang pahina ng Lisensya para subukan ang Premium nang libre.',
+  'Pick one item at random from a list.': 'Pumili ng isang aytem nang random mula sa listahan.',
+  'Split a list into groups at random.': 'Hatiin nang random ang listahan sa mga pangkat.',
+}
+for (const [k, v] of Object.entries(FIL_PICKER_LINKS)) if (!Object.hasOwn(FIL, k)) FIL[k] = v

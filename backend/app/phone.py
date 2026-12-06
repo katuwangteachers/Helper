@@ -4,7 +4,7 @@ How it works
 - The PC window (127.0.0.1) asks for a one-time ticket (QR text) and a 6-digit code. Both last 60 s and work once.
 - The phone opens /phone, swaps the ticket or the code for a token, and may then only upload pictures.
 - Pictures wait in a temp folder next to the database until the PC takes them (then they are deleted).
-- Only ONE phone at a time (s33 decision 6). Nothing goes back to the phone but its language and a "still connected" answer.
+- Only ONE phone at a time (s33 decision 6). Nothing goes back to the phone but its language and a "still connected" answer ... and, since picker S22, the Random Picker remote state (phone_remote.py: counts and style names, never item text unless the teacher turned that on for the list).
 - Routes marked "this PC only" answer only requests that come from 127.0.0.1 / ::1, even when the LAN guard is switched off.
 """
 
@@ -31,8 +31,8 @@ WRONG_LIMIT = 5  # wrong codes from one device ...
 WRONG_PAUSE = 30  # ... then this many seconds of waiting
 LANGS = ("en", "fil")
 LOCAL_ADDRESSES = ("127.0.0.1", "::1", "::ffff:127.0.0.1")
-PHONE_API = ("/api/phone/join", "/api/phone/me", "/api/phone/photo", "/api/phone/leave")  # what other devices may call (while the link is on)
-TOKEN_API = ("/api/phone/me", "/api/phone/photo", "/api/phone/leave")  # these need a valid token anyway, so with the link off they answer 401 (the phone then says "connection lost")
+PHONE_API = ("/api/phone/join", "/api/phone/me", "/api/phone/photo", "/api/phone/leave", "/api/phone/remote/state", "/api/phone/remote/command")  # what other devices may call (while the link is on)
+TOKEN_API = ("/api/phone/me", "/api/phone/photo", "/api/phone/leave", "/api/phone/remote/state", "/api/phone/remote/command")  # these need a valid token anyway, so with the link off they answer 401 (the phone then says "connection lost")
 
 JPEG = b"\xff\xd8\xff"
 PNG = b"\x89PNG\r\n\x1a\n"
@@ -71,6 +71,7 @@ class PhoneLink:
         self.keys = {}  # photo key sent by the phone -> id (a retry never makes a second copy)
         self.received = 0
         self.wrong = {}  # device address -> [count, blocked_until]
+        self.remote = {"state": None, "at": 0.0, "commands": [], "seq": 0}  # picker remote (phone_remote.py); memory only
         self.reset_folder()
 
     def reset_folder(self):
@@ -79,12 +80,16 @@ class PhoneLink:
         self.photos, self.keys = [], {}
 
     # -- helpers (call with the lock held) --
+    def clear_remote(self):
+        self.remote = {"state": None, "at": 0.0, "commands": [], "seq": 0}
+
     def expire(self):
         now = self.clock()
         if self.ticket and now >= self.ticket["expires"]:
             self.ticket = None
         if self.session and now - self.session["last_photo"] >= IDLE_SECONDS:
             self.session = None
+            self.clear_remote()
 
     def make_ticket(self):
         self.ticket = {
@@ -115,7 +120,8 @@ class PhoneLink:
             return None, (400, "bad")
         self.wrong.pop(who, None)
         self.ticket = None  # one use
-        self.session = {"token": secrets.token_urlsafe(24), "last_photo": now}
+        self.session = {"token": secrets.token_urlsafe(24), "last_photo": now}  # "last_photo" is the last activity: a photo or a remote tap
+        self.clear_remote()
         return self.session["token"], None
 
     def has(self, token):
@@ -172,6 +178,8 @@ def init_phone(app):
     folder = app.config.get("PHONE_INBOX") or Path(app.config["DATABASE"]).parent / "phone-inbox"
     app.extensions["phone_link"] = PhoneLink(folder, app.config.get("PHONE_CLOCK") or time.monotonic)
     app.register_blueprint(phone)
+    from .phone_remote import remote  # picker S22: the two-way remote channel on the same link
+    app.register_blueprint(remote)
 
     @app.before_request
     def only_this_pc_may_open_the_app():
@@ -268,6 +276,7 @@ def disconnect():
     with pl.lock:
         pl.session = None
         pl.ticket = None
+        pl.clear_remote()
     return "", 204
 
 
@@ -332,6 +341,7 @@ def leave():
     pl = link()
     with pl.lock:
         pl.session = None
+        pl.clear_remote()
     return "", 204
 
 

@@ -1,23 +1,27 @@
-"""Raise the version, commit and push Katuwang to GitHub.
+"""Raise the version, commit, tag and publish a GitHub Release.
 
 Usage:
-    python commit.py "Describe the change"                 patch bump (0.1.0 -> 0.1.1), commit everything, tag, push
-    python commit.py "Describe the change" --bump minor    0.1.1 -> 0.2.0   (new feature)
-    python commit.py "Describe the change" --bump major    0.2.0 -> 1.0.0   (big release)
+    python commit.py "Describe the change"                 use version.py; tag/release only if it changed
+    python commit.py "Describe the change" --bump patch    explicitly increment patch
+    python commit.py "Describe the change" --bump minor    explicitly increment minor
+    python commit.py "Describe the change" --bump major    explicitly increment major
     python commit.py "Describe the change" --set 1.0.0     use exactly this version
-    python commit.py "Describe the change" --bump none     keep the version (no tag)
+    python commit.py "Describe the change" --bump none     use version.py as-is (the default)
     python commit.py "Describe the change" --staged        commit only what you already staged
-    python commit.py "Describe the change" --no-push       commit and tag here, push later
+    python commit.py "Describe the change" --no-push       commit and tag locally; do not create a GitHub Release
     python commit.py "Describe the change" --dry-run       show what would happen, change nothing
 
-The version lives in backend/app/version.py (the app shows it at /api/health). The commit message becomes "v0.1.1: Describe the change"
-and the commit gets the tag v0.1.1. If no origin remote is configured, the script asks for its GitHub URL, adds it as origin, and pushes.
-Files that hold keys, passwords or the teacher's data are never committed: the script stops and names them.
+The version lives in backend/app/version.py (the app shows it at /api/health). By default, this script reads that version without changing it.
+If it differs from the version in HEAD, the tag is pushed to origin and published as a GitHub Release with the supplied message as its notes.
+Use --bump to explicitly increment the version. Publishing requires the GitHub CLI (`gh`) to be installed and authenticated.
+If no origin remote is configured, the script asks for its GitHub URL and adds it as origin.
+This source-code release is separate from the signed app-update release. Files that hold keys, passwords or the teacher's data are never committed.
 """
 
 import argparse
 import fnmatch
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -73,8 +77,30 @@ def forbidden(paths):
 def git(*args, check=True, capture=True):
     r = subprocess.run(["git", *args], cwd=ROOT, text=True, capture_output=capture)
     if check and r.returncode != 0:
-        raise RuntimeError(f"git {' '.join(args)} failed:\n{(r.stderr or r.stdout).strip()}")
+        details = r.stderr or r.stdout
+        if not details:
+            details = f"exit code {r.returncode} (command output was shown above)"
+        raise RuntimeError(f"git {' '.join(args)} failed:\n{details.strip()}")
     return r
+
+
+def gh(*args):
+    r = subprocess.run(["gh", *args], cwd=ROOT, text=True, capture_output=True)
+    if r.returncode != 0:
+        details = r.stderr or r.stdout or f"exit code {r.returncode}"
+        raise RuntimeError(f"gh {' '.join(args)} failed:\n{details.strip()}")
+    return r
+
+
+def ensure_github_cli():
+    if shutil.which("gh") is None:
+        raise RuntimeError("Publishing a GitHub Release requires the GitHub CLI. Install it, then run `gh auth login`.")
+    gh("auth", "status")
+
+
+def create_github_release(tag, message):
+    result = gh("release", "create", tag, "--title", f"Katuwang {tag[1:]}", "--notes", message, "--verify-tag")
+    print(result.stdout.strip() or f"Created GitHub Release {tag}.")
 
 
 def fmt(v):
@@ -84,8 +110,8 @@ def fmt(v):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("message", help="what changed, in a few words")
-    ap.add_argument("--bump", choices=["patch", "minor", "major", "none"], default="patch")
-    ap.add_argument("--set", dest="exact", metavar="X.Y.Z", help="use exactly this version")
+    ap.add_argument("--bump", choices=["patch", "minor", "major", "none"], default="none", help="explicitly increment the version (default: keep version.py unchanged)")
+    ap.add_argument("--set", dest="exact", metavar="X.Y.Z", help="use exactly this version instead of version.py")
     ap.add_argument("--staged", action="store_true", help="commit only what is already staged (default: stage everything)")
     ap.add_argument("--no-push", action="store_true", help="do not push")
     ap.add_argument("--dry-run", action="store_true", help="show the plan, change nothing")
@@ -100,16 +126,30 @@ def main(argv=None):
             print("This folder is not a git repository yet. Run once:  git init  then  git remote add origin <your GitHub URL>")
             return 2
         text = VERSION_FILE.read_text(encoding="utf-8")
-        old = read_version(text)
-        new = parse_version(args.exact) if args.exact else bump(old, args.bump)
+        current = read_version(text)
+        version_path = VERSION_FILE.relative_to(ROOT).as_posix()
+        committed_text = git("show", f"HEAD:{version_path}", check=False)
+        previous = read_version(committed_text.stdout) if committed_text.returncode == 0 else None
+        if args.exact:
+            new = parse_version(args.exact)
+        elif args.bump != "none":
+            new = bump(current, args.bump)
+        else:
+            new = current
+        if previous is not None and new < previous:
+            print(f"Version {fmt(new)} is lower than the committed version {fmt(previous)}.")
+            return 1
         tag = f"v{fmt(new)}"
-        tagging = new != old
+        tagging = previous is None or new != previous
+        version_changed = new != current
         if tagging and git("tag", "--list", tag).stdout.strip():
-            print(f"The tag {tag} already exists. Pick another version with --set, or use --bump none.")
+            print(f"The tag {tag} already exists. Choose a version that has not been tagged yet.")
             return 1
         branch = git("symbolic-ref", "--short", "HEAD").stdout.strip()   # also works before the very first commit
         remote = git("remote", "get-url", "origin", check=False)
         has_remote = remote.returncode == 0
+        if tagging and not args.no_push and not args.dry_run:
+            ensure_github_cli()
         origin_url = None
         if not has_remote and not args.no_push and not args.dry_run:
             try:
@@ -140,11 +180,14 @@ def main(argv=None):
             push_status = "no push"
         elif has_remote:
             push_status = "push to " + remote.stdout.strip()
+            if tagging:
+                push_status += " and create GitHub Release"
         elif args.dry_run:
-            push_status = "prompt for origin URL, then push"
+            push_status = "prompt for origin URL, then push" + (" and create GitHub Release" if tagging else "")
         else:
-            push_status = "push to " + origin_url
-        print(f"Version {fmt(old)} -> {fmt(new)}   branch {branch}   {push_status}")
+            push_status = "push to " + origin_url + (" and create GitHub Release" if tagging else "")
+        old_label = fmt(previous) if previous is not None else "none"
+        print(f"Version {old_label} -> {fmt(new)}   branch {branch}   {push_status}")
         print(f"Message: {tag}: {message}" if tagging else f"Message: {message}")
         if args.dry_run:
             print(f"{len(changed)} changed file(s). Dry run: nothing was changed.")
@@ -153,17 +196,19 @@ def main(argv=None):
             print("Nothing is staged. Stage files first, or run without --staged." if args.staged else "Nothing to commit.")
             return 0
 
-        if tagging:
+        if version_changed:
             VERSION_FILE.write_text(with_version(text, new), encoding="utf-8")
-            git("add", str(VERSION_FILE.relative_to(ROOT)))
+        if tagging or version_changed:
+            git("add", version_path)
         if not git("diff", "--cached", "--name-only").stdout.strip():
             print("Nothing is staged. Stage files first, or run without --staged.")
             return 0
         r = git("commit", "-m", f"{tag}: {message}" if tagging else message, check=False, capture=False)
         if r.returncode != 0:
-            if tagging:
-                VERSION_FILE.write_text(text, encoding="utf-8")   # the commit did not happen: put the old version back
-                git("reset", "-q", str(VERSION_FILE.relative_to(ROOT)), check=False)
+            if version_changed:
+                VERSION_FILE.write_text(text, encoding="utf-8")
+            if tagging or version_changed:
+                git("reset", "-q", version_path, check=False)
             return r.returncode
         if tagging:
             git("tag", "-a", tag, "-m", f"Katuwang {fmt(new)}")
@@ -172,8 +217,13 @@ def main(argv=None):
             return 0
         if not has_remote:
             git("remote", "add", "origin", origin_url)
-        git("push", "-u", "origin", branch, "--follow-tags", capture=False)
+        push_args = ["push", "-u", "origin", branch]
+        if tagging:
+            push_args.append(tag)
+        git(*push_args, capture=False)
         print(f"Pushed {branch}{' and ' + tag if tagging else ''} to origin.")
+        if tagging:
+            create_github_release(tag, message)
         return 0
     except (RuntimeError, ValueError, OSError) as e:
         print(e)

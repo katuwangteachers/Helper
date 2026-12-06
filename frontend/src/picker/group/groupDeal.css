@@ -1,0 +1,166 @@
+/* Group draw show: Card deal and Pool pull (GroupDealOverlay.jsx). Navy / brass / cream like the other full-screen draws. Everything is sized in em. */
+.gd-ov {
+  --gd-navy: #0F2440; --gd-navy2: #173A5E; --gd-brass: #B08D57; --gd-brass-d: #8C6B3E; --gd-cream: #F3DFB5; --gd-paper: #FFF6DC; --gd-ink: #0F2440; --gd-good: #2EA05A;
+  position: fixed !important; inset: 0; z-index: 9999; overflow: hidden; display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; justify-items: center; align-items: start; gap: 0.7em;
+  padding: clamp(0.8rem, 2.2vw, 1.6rem); font-size: clamp(11px, min(1.55vw, 2.3vh), 22px); color: #fff; cursor: pointer; font-family: var(--serif, Georgia, serif);
+  background: radial-gradient(1000px 640px at 50% 30%, rgba(46, 98, 170, 0.5), transparent 72%), linear-gradient(180deg, rgba(8, 18, 34, 0.97), rgba(15, 36, 64, 0.97));
+  animation: gd-in calc(0.3s * var(--k, 1)) ease both; }
+:fullscreen > .gd-ov { position: fixed !important; inset: 0; }
+@keyframes gd-in { from { opacity: 0; } }
+.gd-ov > * { position: relative; z-index: 2; }
+.gd-ov > .pt-sr { position: absolute !important; }
+.gd-bg { position: absolute !important; inset: 0; z-index: 0 !important; pointer-events: none; }
+.gd-bg i { position: absolute; bottom: -10px; left: var(--x); width: var(--s); height: var(--s); border-radius: 50%; background: var(--gd-cream); opacity: 0; animation: gd-float calc(var(--t) * var(--k, 1)) calc(var(--dl) * var(--k, 1)) linear infinite; }
+@keyframes gd-float { 0% { transform: translateY(0); opacity: 0; } 12% { opacity: 0.6; } 100% { transform: translateY(-105vh) translateX(24px); opacity: 0; } }
+
+/* the layer the flying cards live in: above the groups, never blocks a click */
+.gd-ov > .gd-sky { position: absolute !important; inset: 0; z-index: 6; pointer-events: none; }
+
+.gd-title { margin: 0; padding: 0.34em 1.3em; border-radius: 999px; background: linear-gradient(135deg, rgba(23, 58, 94, 0.9), rgba(15, 36, 64, 0.9)); border: 1px solid rgba(176, 141, 87, 0.8); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  font: 700 1em system-ui, sans-serif; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gd-cream); }
+.gd-title span { color: #fff; margin-right: 0.5em; }
+.gd-ov[data-state='done'] .gd-title { background: linear-gradient(135deg, #1F7A43, #2EA05A); border-color: #BFE8CC; color: #fff; animation: gd-pop calc(0.5s * var(--k, 1)) cubic-bezier(0.3, 1.6, 0.5, 1) both; }
+@keyframes gd-pop { from { transform: scale(0.85); } }
+
+/* ---- the pool (Pool pull): glassy water, names drift about, the chosen ones light up and are plucked out ---- */
+.gd-pool { list-style: none; margin: 0; padding: 0.7em 1em; width: min(100%, 78em); display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5em 0.6em; max-height: 15em; overflow: hidden; position: relative; align-items: center;
+  border-radius: 1.4em; border: 1px solid rgba(176, 141, 87, 0.55);
+  background: radial-gradient(60% 120% at 50% 100%, rgba(70, 130, 210, 0.35), transparent 70%), linear-gradient(180deg, rgba(8, 18, 34, 0.7), rgba(23, 58, 94, 0.55));
+  box-shadow: inset 0 0 2.2em rgba(70, 130, 210, 0.3), inset 0 0.15em 0 rgba(255, 255, 255, 0.12), 0 8px 24px rgba(0, 0, 0, 0.35); }
+.gd-pool::before { content: ''; position: absolute; inset: -60% -10%; pointer-events: none; z-index: 0;
+  background: conic-gradient(from 0deg at 50% 50%, transparent 0 62%, rgba(243, 223, 181, 0.13) 80%, transparent 96%); animation: gd-spin calc(9s * var(--k, 1)) linear infinite; }
+.gd-ov[data-state='intro'] .gd-pool::before { animation-duration: calc(1.3s * var(--k, 1)); background: conic-gradient(from 0deg at 50% 50%, transparent 0 40%, rgba(243, 223, 181, 0.32) 75%, transparent 96%); }
+@keyframes gd-spin { to { transform: rotate(360deg); } }
+.gd-pchip { position: relative; z-index: 1; display: grid; place-items: center; box-sizing: border-box; width: 3.4em; height: 3.4em; flex: none; padding: 0; border-radius: 50%; color: #EAF6FF; text-align: center; font: 800 0.95em var(--sans, system-ui, sans-serif); letter-spacing: 0.03em; white-space: nowrap; text-shadow: 0 1px 2px rgba(0, 40, 90, 0.55);
+  /* a soap bubble: clear in the middle, a rim of light, a bright glint top-left and a faint colour bounce bottom-right */
+  background: radial-gradient(circle at 30% 26%, rgba(255, 255, 255, 0.55) 0 7%, transparent 22%), radial-gradient(circle at 72% 80%, rgba(255, 190, 235, 0.28), transparent 38%), radial-gradient(circle at 50% 50%, rgba(150, 215, 255, 0.07) 52%, rgba(150, 215, 255, 0.34) 78%, rgba(200, 240, 255, 0.62) 100%);
+  border: 1px solid rgba(215, 240, 255, 0.7); box-shadow: inset 0 0 0.7em rgba(170, 225, 255, 0.45), inset -0.25em -0.3em 0.6em rgba(255, 170, 230, 0.18), 0 0 0.6em rgba(150, 210, 255, 0.28);
+  transition: opacity calc(0.4s * var(--k, 1)), background calc(0.25s * var(--k, 1)); animation: gd-drift calc(var(--dur, 4s) * var(--k, 1)) calc(var(--i) * -0.45s) ease-in-out infinite; }
+.gd-pchip::after { content: ''; position: absolute; left: 20%; top: 12%; width: 22%; height: 12%; border-radius: 50%; background: rgba(255, 255, 255, 0.85); transform: rotate(-35deg); filter: blur(0.5px); pointer-events: none; }
+@keyframes gd-drift {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  33% { transform: translate(var(--dx), calc(var(--dy) * -1)) rotate(var(--dr)); }
+  66% { transform: translate(calc(var(--dx) * -0.7), var(--dy)) rotate(calc(var(--dr) * -1)); } }
+.gd-pchip.is-stir { animation: gd-swirl calc(0.9s * var(--k, 1)) calc(var(--i) * -0.1s) ease-in-out infinite; }
+@keyframes gd-swirl {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(1.3em, -0.6em) rotate(9deg); }
+  50% { transform: translate(0.2em, 0.7em) rotate(-4deg); }
+  75% { transform: translate(-1.3em, -0.4em) rotate(-9deg); } }
+.gd-pchip.is-lit { z-index: 3; color: #fff; background: radial-gradient(circle at 30% 26%, rgba(255, 255, 255, 0.8) 0 8%, transparent 24%), radial-gradient(circle at 50% 50%, rgba(243, 223, 181, 0.35) 50%, rgba(176, 141, 87, 0.8) 100%); border-color: #fff; box-shadow: 0 0 1.2em rgba(243, 223, 181, 0.95), 0 0 2.6em rgba(243, 223, 181, 0.55), inset 0 0 0.8em rgba(255, 255, 255, 0.6);
+  animation: gd-lit calc(0.45s * var(--k, 1)) ease-in-out infinite alternate; }
+@keyframes gd-lit { from { transform: scale(1.12); } to { transform: scale(1.3); } }
+.gd-pchip.is-out:not(.is-lit) { animation: none; opacity: 0.1; transform: scale(0.8); transition: opacity calc(0.4s * var(--k, 1)), transform calc(0.4s * var(--k, 1)); }
+.gd-pchip.is-gone { animation: none; opacity: 0; transform: scale(1.35); box-shadow: none; transition: opacity calc(0.3s * var(--k, 1)), transform calc(0.3s * var(--k, 1)); }  /* the bubble pops */
+.gd-pchip.is-gone::after { opacity: 0; }
+.gd-ripple { position: absolute; width: 3em; height: 3em; border-radius: 50%; border: 2px solid var(--gd-cream); box-shadow: 0 0 1em rgba(243, 223, 181, 0.7); }
+
+/* ---- the night sky (Fireworks): the strip the rockets burst in; the rockets, flashes and sparks are made by the component ---- */
+.gd-night { position: relative; width: min(100%, 78em); height: 6.4em; margin: 0.3em 0 0.6em; overflow: hidden; border-radius: 1.4em; border: 1px solid rgba(176, 141, 87, 0.55);
+  background: radial-gradient(70% 140% at 50% 120%, rgba(60, 90, 190, 0.45), transparent 70%), linear-gradient(180deg, #050B1C, #0E2447);
+  box-shadow: inset 0 0 2em rgba(0, 0, 0, 0.5), 0 8px 24px rgba(0, 0, 0, 0.35); }
+.gd-night i { position: absolute; left: var(--x); top: var(--y); width: var(--z); height: var(--z); border-radius: 50%; background: #fff; opacity: 0.25; animation: gd-twinkle calc(2.2s * var(--k, 1)) calc(var(--d) * var(--k, 1)) ease-in-out infinite alternate; }
+@keyframes gd-twinkle { to { opacity: 0.95; transform: scale(1.5); } }
+.gd-ov[data-state='intro'] .gd-night i { animation-duration: calc(0.5s * var(--k, 1)); }
+.gd-ov[data-state='done'] .gd-night { background: linear-gradient(180deg, rgba(5, 11, 28, 0.6), rgba(14, 36, 71, 0.6)); }
+.gd-ov[data-state='done'] .gd-night i { opacity: 0.15; animation: none; }
+.gd-rocket { position: absolute; width: 0.28em; height: 2.6em; border-radius: 999px; background: linear-gradient(to top, transparent, #F3DFB5 70%, #fff); box-shadow: 0 0 0.6em rgba(243, 223, 181, 0.9); opacity: 0; }
+.gd-flash { position: absolute; width: 3.6em; height: 3.6em; border-radius: 50%; background: radial-gradient(closest-side, #fff, rgba(243, 223, 181, 0.55) 45%, transparent); opacity: 0; }
+.gd-spark { position: absolute; width: 0.42em; height: 0.42em; border-radius: 50%; box-shadow: 0 0 0.7em currentColor; opacity: 0; }
+.gd-fly.is-fw > .gd-id { box-shadow: 0 0 1em rgba(243, 223, 181, 0.85), 0 0.5em 1.2em rgba(0, 0, 0, 0.4), inset 0 0 0 1px rgba(140, 107, 62, 0.55); }
+
+/* ---- the deck (Card deal): a real stack of card backs ---- */
+.gd-deck { position: relative; width: 8.6em; height: 5.4em; margin: 0.3em 0 1.1em; }
+.gd-stack { position: absolute; inset: 0; }
+/* the same card back as the individual Card draw (navy lattice, the Katuwang emblem in the centre), redrawn for the deck's wide shape: group/cardBackWide.svg inlined, so the deck, the flying card and the shuffle all share it */
+.gd-cardback { border-radius: 0.55em; box-sizing: border-box; overflow: hidden; background: url("data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2086%2054%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22b%22%20x1=%220%22%20y1=%220%22%20x2=%221%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%231D4376%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%230F2440%22/%3E%3C/linearGradient%3E%3Cpattern%20id=%22l%22%20width=%2212%22%20height=%2212%22%20patternUnits=%22userSpaceOnUse%22%20patternTransform=%22rotate(45)%22%3E%3Cpath%20d=%22M0%200h12v12H0z%22%20fill=%22none%22%20stroke=%22%23B08D57%22%20stroke-width=%22.8%22%20opacity=%22.55%22/%3E%3Ccircle%20cx=%226%22%20cy=%226%22%20r=%221.6%22%20fill=%22%23F3DFB5%22%20opacity=%22.7%22/%3E%3C/pattern%3E%3C/defs%3E%3Crect%20width=%2286%22%20height=%2254%22%20rx=%225.5%22%20fill=%22url(%23b)%22/%3E%3Crect%20x=%225%22%20y=%225%22%20width=%2276%22%20height=%2244%22%20rx=%223.5%22%20fill=%22url(%23l)%22%20stroke=%22%23F3DFB5%22%20stroke-width=%221%22%20opacity=%22.95%22/%3E%3Crect%20x=%225%22%20y=%225%22%20width=%2276%22%20height=%2244%22%20rx=%223.5%22%20fill=%22none%22%20stroke=%22%230F2440%22%20stroke-width=%223%22%20opacity=%22.35%22/%3E%3Ccircle%20cx=%2243%22%20cy=%2227%22%20r=%2220%22%20fill=%22%230F2440%22%20stroke=%22%23F3DFB5%22%20stroke-width=%221.2%22/%3E%3Cg%20transform=%22translate(43%2027)%20scale(.29)%20translate(-60%20-60)%22%3E%3Cdefs%3E%3ClinearGradient%20id=%22kwG%22%20x1=%220%22%20y1=%220%22%20x2=%221%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23F1D77A%22/%3E%3Cstop%20offset=%22.55%22%20stop-color=%22%23D4AF37%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23B8932B%22/%3E%3C/linearGradient%3E%3ClinearGradient%20id=%22kwV%22%20x1=%220%22%20y1=%220%22%20x2=%221%22%20y2=%221%22%3E%3Cstop%20offset=%220%22%20stop-color=%22%23FFFFFF%22/%3E%3Cstop%20offset=%22.55%22%20stop-color=%22%23E2E8F0%22/%3E%3Cstop%20offset=%221%22%20stop-color=%22%23A8B2BD%22/%3E%3C/linearGradient%3E%3CclipPath%20id=%22kwC%22%3E%3Ccircle%20cx=%2260%22%20cy=%2260%22%20r=%2245%22/%3E%3C/clipPath%3E%3C/defs%3E%3Ccircle%20cx=%2260%22%20cy=%2260%22%20r=%2255%22%20fill=%22none%22%20stroke=%22url(%23kwG)%22%20stroke-width=%226%22/%3E%3Ccircle%20cx=%2260%22%20cy=%2260%22%20r=%2250.5%22%20fill=%22none%22%20stroke=%22%235E4A10%22%20stroke-width=%223.4%22/%3E%3Cpath%20d=%22M60.00%2011.40L60.00%207.60M84.70%2017.22L85.80%2015.31M102.78%2035.30L104.69%2034.20M108.60%2060.00L112.40%2060.00M102.78%2084.70L104.69%2085.80M84.70%20102.78L85.80%20104.69M60.00%20108.60L60.00%20112.40M35.30%20102.78L34.20%20104.69M17.22%2084.70L15.31%2085.80M11.40%2060.00L7.60%2060.00M17.22%2035.30L15.31%2034.20M35.30%2017.22L34.20%2015.31%22%20stroke=%22%23F1D77A%22%20stroke-width=%221.3%22%20stroke-linecap=%22round%22%20fill=%22none%22/%3E%3Ccircle%20cx=%2260%22%20cy=%2260%22%20r=%2247.5%22%20fill=%22none%22%20stroke=%22url(%23kwV)%22%20stroke-width=%222.5%22/%3E%3Cg%20clip-path=%22url(%23kwC)%22%3E%3Crect%20x=%2215%22%20y=%2215%22%20width=%2290%22%20height=%2290%22%20fill=%22url(%23kwV)%22/%3E%3Cpath%20d=%22M60%2015a45%2045%200%200%200%200%2090z%22%20fill=%22url(%23kwG)%22/%3E%3C/g%3E%3Cline%20x1=%2260%22%20y1=%2215%22%20x2=%2260%22%20y2=%22105%22%20stroke=%22%231E262C%22%20stroke-opacity=%22.35%22%20stroke-width=%221.6%22/%3E%3Cpath%20d=%22M30%2038V82M30%2060L51%2040M30%2060L53%2082%22%20fill=%22none%22%20stroke=%22%231E262C%22%20stroke-width=%225.5%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22/%3E%3Cpath%20d=%22M64%2047L70%2041H82L88%2047V54L64%2081H90%22%20fill=%22none%22%20stroke=%22%231E262C%22%20stroke-width=%225.5%22%20stroke-linecap=%22round%22%20stroke-linejoin=%22round%22/%3E%3Ccircle%20cx=%2230%22%20cy=%2260%22%20r=%225%22%20fill=%22%23D4AF37%22%20stroke=%22%231E262C%22%20stroke-width=%222.6%22/%3E%3Ccircle%20cx=%2260%22%20cy=%225%22%20r=%222.7%22%20fill=%22%23FFF3C9%22/%3E%3C/g%3E%3Crect%20x=%22.5%22%20y=%22.5%22%20width=%2285%22%20height=%2253%22%20rx=%225%22%20fill=%22none%22%20stroke=%22%23F3DFB5%22%20stroke-width=%221%22/%3E%3C/svg%3E") center / 100% 100% no-repeat; box-shadow: 0 0.3em 0.7em rgba(0, 0, 0, 0.4); }
+.gd-deck .gd-cardback { position: absolute; inset: 0; transform: translate(calc(var(--o) * 0.07em), calc(var(--o) * 0.12em)) rotate(calc(var(--o) * var(--sg) * 0.5deg)); transition: opacity calc(0.3s * var(--k, 1)), transform calc(0.3s * var(--k, 1)); }
+.gd-deck .gd-cardback.is-gone { opacity: 0; }
+.gd-deck.is-empty .gd-stack, .gd-deck.is-empty .gd-deck-n { opacity: 0; transition: opacity calc(0.4s * var(--k, 1)); }
+.gd-deck-n { position: absolute; left: 50%; bottom: -1.15em; transform: translateX(-50%); padding: 0.05em 0.7em; border-radius: 999px; background: rgba(8, 18, 34, 0.85); border: 1px solid rgba(176, 141, 87, 0.8);
+  font: 800 0.85em system-ui, sans-serif; color: var(--gd-cream); }
+/* riffle shuffle: the stack splits left / right and the halves are fanned back together, twice */
+.gd-ov[data-state='intro'] .gd-deck .gd-cardback { animation: gd-riffle calc(0.55s * var(--k, 1)) calc(var(--o) * 40ms * var(--k, 1)) ease-in-out 2 both; }
+@keyframes gd-riffle {
+  35% { transform: translate(calc(var(--sg) * 3.4em), calc(var(--o) * -0.06em)) rotate(calc(var(--sg) * 10deg)); }
+  65% { transform: translate(calc(var(--sg) * 1.1em), calc(var(--o) * 0.1em)) rotate(calc(var(--sg) * -3deg)); } }
+
+/* ---- the group cards: a banner in the group's own colour (the same colours as the groups board), then one name card per learner ---- */
+.gd-groups { width: 100%; min-height: 0; align-self: stretch; display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; align-content: center; gap: 0.9em; font-size: calc(1em * var(--gfit, 1)); }
+.gd-group { --gc: #1B4F9C; box-sizing: border-box; flex: 0 0 calc((100% - (var(--cols, 3) - 1) * 0.9em) / var(--cols, 3)); min-width: 0; display: flex; flex-direction: column; overflow: hidden; border-radius: 0.95em;
+  background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(176, 141, 87, 0.5); box-shadow: 0 0.5em 1.2em rgba(0, 0, 0, 0.32); transition: box-shadow calc(0.4s * var(--k, 1)), border-color calc(0.4s * var(--k, 1)); animation: gd-group-in calc(0.5s * var(--k, 1)) calc(var(--gi, 0) * 60ms * var(--k, 1)) cubic-bezier(0.2, 0.9, 0.3, 1) backwards; }
+@keyframes gd-group-in { from { opacity: 0; transform: translateY(1.2em) scale(0.96); } }
+.gd-group h3 { margin: 0; padding: 0.42em 0.8em; display: flex; justify-content: space-between; align-items: center; gap: 0.6em; font: 700 1.2em var(--serif, Georgia, serif); color: #fff; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--gc) 88%, #fff), color-mix(in srgb, var(--gc) 78%, #000)); }
+.gd-group h3 small { min-width: 2.4em; padding: 0.08em 0.6em; border-radius: 999px; text-align: center; background: rgba(255, 255, 255, 0.94); color: var(--gc); font: 800 0.72em var(--sans, system-ui, sans-serif); text-shadow: none; font-variant-numeric: tabular-nums; }
+.gd-group.is-full h3 small { animation: gd-count calc(0.5s * var(--k, 1)) cubic-bezier(0.3, 1.6, 0.5, 1) both; }
+@keyframes gd-count { from { transform: scale(0.7); } 60% { transform: scale(1.18); } }
+.gd-group ol { list-style: none; margin: 0; padding: 0.5em 0.55em 0.6em; flex: 1; align-content: start; display: grid; grid-template-columns: repeat(var(--mc, 1), minmax(0, 1fr)); gap: 0.45em; }
+.gd-slot { height: 3.3em; border-radius: 0.6em; border: 1px dashed rgba(243, 223, 181, 0.32); background: rgba(8, 18, 34, 0.2); }
+.gd-slot:has(> .is-landed) { border-color: transparent; background: none; }
+.gd-ov[data-state='done'] .gd-slot { border-color: transparent; background: none; }
+.gd-chip { position: relative; display: block; width: 100%; height: 100%; visibility: hidden; }
+.gd-chip.is-landed, .gd-ov[data-state='done'] .gd-chip { visibility: visible; }
+/* landing: a small thump, a ring and a glint across the card */
+.gd-chip.is-landed .gd-id { animation: gd-land calc(0.5s * var(--k, 1)) cubic-bezier(0.3, 1.5, 0.5, 1) both; }
+@keyframes gd-land { 0% { transform: scale(1.1); box-shadow: 0 0 1.4em rgba(243, 223, 181, 0.95); } 100% { transform: none; } }
+.gd-chip.is-landed::before { content: ''; position: absolute; inset: -0.15em; border-radius: 0.75em; border: 2px solid var(--gd-cream); pointer-events: none; animation: gd-ring calc(0.6s * var(--k, 1)) ease-out both; }
+@keyframes gd-ring { from { opacity: 0.95; transform: scale(1); } to { opacity: 0; transform: scale(1.1, 1.5); } }
+.gd-chip.is-landed .gd-id::after { animation: gd-glint calc(0.7s * var(--k, 1)) calc(0.1s * var(--k, 1)) ease-out both; }
+@keyframes gd-glint { to { transform: translateX(130%); } }
+/* everybody is in: the groups lift in turn, then a read-out sweep runs over the names (group by group, top to bottom) so the room gets a second slow look */
+.gd-ov[data-state='done'] .gd-group { border-color: #BFE8CC; box-shadow: 0 0 0 2px rgba(46, 160, 90, 0.55), 0 0.5em 1.2em rgba(0, 0, 0, 0.32); animation: gd-ready calc(0.6s * var(--k, 1)) calc(calc(var(--gi, 0) * 70ms) * var(--k, 1)) ease-out both; }
+@keyframes gd-ready { 40% { transform: translateY(-0.35em); } }
+.gd-ov[data-state='done'] .gd-chip .gd-id::after { animation: gd-glint calc(0.9s * var(--k, 1)) calc(calc(0.5s + var(--gi, 0) * 0.12s + var(--mi, 0) * 0.07s) * var(--k, 1)) ease-out both; }
+
+/* ---- the flying cards (made by the component) ---- */
+.gd-fly, .gd-ghost { position: absolute; transform-style: preserve-3d; will-change: transform; }
+.gd-fly > .gd-id, .gd-fly > .gd-fb { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.gd-fly > .gd-fb { transform: rotateY(180deg); }
+.gd-fly.is-pull > .gd-id { box-shadow: 0 0 1.2em rgba(243, 223, 181, 0.95), 0 0.5em 1.2em rgba(0, 0, 0, 0.4), inset 0 0 0 1px rgba(140, 107, 62, 0.55); }
+.gd-ghost { background: radial-gradient(closest-side, rgba(243, 223, 181, 0.9), rgba(243, 223, 181, 0.2) 70%, transparent); border-radius: 0.8em; filter: blur(3px); opacity: 0; }
+.gd-ghost.is-pull { background: radial-gradient(closest-side, rgba(255, 255, 255, 0.95), rgba(176, 141, 87, 0.35) 70%, transparent); }
+
+/* ---- the learner name card (lands in the slot, and is what flies) ---- */
+.gd-id { position: absolute; inset: 0; display: flex; align-items: center; gap: 0.65em; overflow: hidden; box-sizing: border-box; padding: 0 0.8em 0 0.75em; border-radius: 0.6em; text-align: left; color: var(--gd-ink); font-family: var(--serif, Georgia, serif);
+  background: linear-gradient(160deg, #FFFCF0, #F6E8C4); border-left: 0.5em solid var(--gc, var(--gd-brass)); box-shadow: 0 0.35em 0.9em rgba(0, 0, 0, 0.35), inset 0 0 0 1px rgba(140, 107, 62, 0.5); }
+.gd-id::after { content: ''; position: absolute; inset: 0; z-index: 3; pointer-events: none; background: linear-gradient(100deg, transparent 35%, rgba(255, 255, 255, 0.85) 50%, transparent 65%); transform: translateX(-130%); }
+.gd-id-photo { flex: none; position: relative; height: 76%; aspect-ratio: 1; border-radius: 0.38em; overflow: hidden; background: linear-gradient(165deg, hsl(var(--hue, 210) 55% 64%), hsl(var(--hue, 210) 50% 34%)); box-shadow: inset 0 0 0 1px rgba(15, 36, 64, 0.4); }
+.gd-id-photo em { position: absolute; inset: 0; display: grid; place-items: center; font: 800 1.05em var(--sans, system-ui, sans-serif); font-style: normal; color: #fff; text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45); letter-spacing: 0.02em; }
+.gd-id-txt { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: center; font-size: calc(1em * var(--nf, 1)); }
+.gd-id-first { display: block; font: 800 1.14em var(--serif, Georgia, serif); line-height: 1.08; white-space: nowrap; color: #0B1B33; }
+.gd-id-last { display: block; margin-top: 0.14em; font: 800 0.7em var(--sans, system-ui, sans-serif); letter-spacing: 0.1em; text-transform: uppercase; line-height: 1.1; white-space: nowrap; color: color-mix(in srgb, var(--gc, #5A4524) 70%, #1a1206); }
+.gd-id-txt.is-wrap .gd-id-first, .gd-id-txt.is-wrap .gd-id-last { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* the line that takes the deck's / the pool's place once everybody is in */
+.gd-sum { position: absolute; left: 50%; top: 50%; margin: 0; width: max-content; white-space: nowrap; text-align: center; font: 600 1.15em var(--serif, Georgia, serif); color: var(--gd-cream); opacity: 0; transform: translate(-50%, calc(-50% + 0.5em)); pointer-events: none; }
+.gd-sum b { font: 800 1.35em var(--sans, system-ui, sans-serif); color: #fff; margin: 0 0.1em; }
+li.gd-sum { list-style: none; }
+.gd-ov[data-state='done'] .gd-sum { opacity: 1; transform: translate(-50%, -50%); transition: opacity calc(0.6s * var(--k, 1)) calc(0.35s * var(--k, 1)), transform calc(0.6s * var(--k, 1)) calc(0.35s * var(--k, 1)) cubic-bezier(0.2, 0.9, 0.3, 1); }
+.gd-ov[data-state='done'] .gd-pool { background: rgba(8, 18, 34, 0.45); }
+.gd-ov[data-state='done'] .gd-pchip { opacity: 0; }
+
+.gd-btn { align-self: end; margin-top: 0.15em; padding: 0.5em 1.4em; border-radius: 999px; border: 1px solid rgba(176, 141, 87, 0.8); background: rgba(255, 255, 255, 0.1); color: #fff; font: 700 0.95em system-ui, sans-serif; cursor: pointer; }
+.gd-btn kbd { font: inherit; font-size: 0.75em; border: 1px solid currentColor; border-radius: 4px; padding: 0 0.35em; margin-left: 0.4em; opacity: 0.8; }
+@media (prefers-reduced-motion: reduce) {
+  .gd-night i, .gd-pchip, .gd-pchip.is-stir, .gd-pchip.is-lit, .gd-pool::before, .gd-ov[data-state='intro'] .gd-deck .gd-cardback, .gd-bg i, .gd-chip.is-landed .gd-id, .gd-chip.is-landed::before, .gd-chip.is-landed .gd-id::after, .gd-ov[data-state='done'] .gd-group, .gd-group, .gd-group.is-full h3 small, .gd-ov[data-state='done'] .gd-chip .gd-id::after { animation: none; }
+  .gd-ov[data-state='done'] .gd-sum { transition: none; }
+}
+
+
+/* Card deal: the name side of the flying card has the deck card's shape (photo above, name under it), so the card never changes shape in the air */
+.gd-id.is-fly { flex-direction: column; justify-content: center; align-items: center; gap: 0.3em; padding: 0.4em 0.5em 0.35em; border-left: 0; border-top: 0.45em solid var(--gc, var(--gd-brass)); text-align: center; border-radius: 0.55em; }
+.gd-id.is-fly .gd-id-photo { height: 42%; }
+.gd-id.is-fly .gd-id-txt { flex: none; width: 100%; align-items: center; font-size: 1em; }
+.gd-id.is-fly .gd-id-first { font-size: 1em; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.gd-id.is-fly .gd-id-last { font-size: 0.62em; white-space: normal; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* Katuwang additions */
+.gd-ov { --serif: Georgia, 'Times New Roman', serif; }
+.gd-ov .dong-said { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.gd-sum { margin: 0; }
+@media (prefers-reduced-motion: reduce) { .gd-ov, .gd-ov * { animation: none !important; transition: none !important; } }
+@media print { .gd-ov { display: none !important; animation: none; } }
+
+/* S6: every group skin has its own place, so the generic floating dots go */
+.gd-ov.has-place .gd-bg i { display: none; }

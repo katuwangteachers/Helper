@@ -69,9 +69,9 @@ test('wiring: the stage asks through the hook; the hook respects the setting and
   assert.match(hook, /readNet\(\)/); assert.match(hook, /navigator\.onLine === false/); assert.match(hook, /readCached/)
 })
 
-test('settings: the switch is in the Effects card, writes the setting, and has Filipino lines', () => {
-  const card = rd('../components/EffectsCard.jsx'), lang = rd('../lib/lang.js')
-  assert.match(card, /readNet\(\)/); assert.match(card, /writeNet\(on\)/); assert.match(card, /role="radiogroup"[\s\S]*role="radiogroup"/)
-  for (const k of ["Check today's moon on the internet", 'On. The moon is checked against the almanac when there is internet.', 'Off. The moon is calculated on this computer.']) assert.ok(lang.includes(k), k)
-  assert.match(rd('../pages/settingsPage.css'), /\.fx-sep/)
+test('settings: the moon switch is hidden (always on), the hook still defaults to ON', () => {
+  const card = rd('../components/EffectsCard.jsx')
+  assert.doesNotMatch(card, /writeNet|pickNet/); assert.doesNotMatch(card, /Check today's moon/)
+  assert.match(card, /role="radiogroup"/)
+  assert.equal(cleanNet(null), true)
 })

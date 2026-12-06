@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Random Picker - compact preview</title>
+<style>
+:root{--bg:#f3efe6;--surface:#fff;--surface-2:#f6f1e4;--line:#ded5c1;--ink:#1c2430;--soft:#5e6b7b;--accent:#d4af37;--accent-ink:#1b1505;--gold-hi:#f4dc86;--gold-lo:#a9841c;--shadow:0 6px 18px rgba(30,25,10,.10);--ray:15%;--light:26%;--r:10px;--h:36px;--ease:cubic-bezier(.2,.8,.3,1);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e141c;--surface:#151f2b;--surface-2:#1a2635;--line:#2a3b50;--ink:#eef1f5;--soft:#9fb0c3;--shadow:0 8px 22px rgba(0,0,0,.4);--ray:8%;--light:17%;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0e141c;--surface:#151f2b;--surface-2:#1a2635;--line:#2a3b50;--ink:#eef1f5;--soft:#9fb0c3;--shadow:0 8px 22px rgba(0,0,0,.4);--ray:8%;--light:17%;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.4 "Segoe UI",system-ui,sans-serif;transition:background .3s}
+.page{max-width:1040px;margin:0 auto;padding:14px 16px 24px;display:grid;gap:10px}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.top h1{margin:0;font-size:20px}.top p{margin:0;color:var(--soft);font-size:12.5px}
+.top .sp{margin-left:auto}
+/* one control family: 36px high, 10px radius */
+.btn,.chip,.seg button,select,input[type=number]{height:var(--h);border-radius:var(--r);font:inherit;font-weight:600;font-size:13.5px}
+.btn{padding:0 16px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;transition:transform .15s var(--ease),box-shadow .2s,border-color .15s,filter .15s}
+.btn:hover:not(:disabled){transform:translateY(-1px);border-color:var(--soft);box-shadow:var(--shadow)}
+.btn:active:not(:disabled){transform:scale(.97);box-shadow:none}
+.btn.gold{background:linear-gradient(180deg,var(--gold-hi),var(--accent) 55%,var(--gold-lo));border-color:var(--gold-lo);color:var(--accent-ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 2px 0 var(--gold-lo)}
+.btn.gold:hover:not(:disabled){box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 2px 0 var(--gold-lo),0 8px 20px color-mix(in srgb,var(--accent) 40%,transparent)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,.chip:focus-visible,.seg button:focus-visible,select:focus-visible,.gi:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 60%,transparent);outline-offset:1px}
+.btn kbd{font:inherit;font-size:10.5px;border:1px solid var(--line);border-radius:5px;padding:0 5px;margin-left:5px;color:var(--soft)}
+.seg{display:inline-flex;height:var(--h);border:1px solid var(--line);border-radius:var(--r);background:var(--surface);overflow:hidden;position:relative}
+.seg button{border:0;border-radius:0;background:none;padding:0 14px;color:var(--soft);cursor:pointer;transition:background .25s,color .25s}
+.seg button.on{background:linear-gradient(180deg,var(--gold-hi),var(--accent));color:var(--accent-ink)}
+select,input[type=number]{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:0 10px}
+input[type=number]{width:64px}
+.field{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--soft)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.cap{display:flex;align-items:baseline;gap:10px}.cap h3{margin:0;font-size:16px}.cap span{color:var(--soft);font-size:12.5px}
+/* stage */
+.stage{position:relative;height:clamp(290px,44vh,360px);border:1px solid var(--line);border-bottom:4px solid var(--accent);border-radius:14px;overflow:hidden;isolation:isolate;background:linear-gradient(180deg,var(--surface),var(--surface-2));box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.07)}
+.stage::after{content:"";position:absolute;inset:0;z-index:4;pointer-events:none;background:radial-gradient(ellipse 90% 80% at 50% 45%,transparent 55%,rgba(0,0,0,.16))}
+.glow{position:absolute;inset:0;background:radial-gradient(ellipse 55% 60% at 50% 42%,color-mix(in srgb,var(--accent) var(--light),transparent),transparent 72%);animation:glow 4s ease-in-out infinite}
+.rays{position:absolute;left:50%;top:42%;width:190vmax;height:190vmax;margin:-95vmax 0 0 -95vmax;background:repeating-conic-gradient(color-mix(in srgb,var(--accent) var(--ray),transparent) 0 6deg,transparent 6deg 24deg);-webkit-mask-image:radial-gradient(circle,#000 0,transparent 36%);mask-image:radial-gradient(circle,#000 0,transparent 36%);animation:spin 80s linear infinite}
+.stage.drawing .rays{animation-duration:5s}
+.spark{position:absolute;bottom:-12px;border-radius:50%;background:radial-gradient(circle,var(--gold-hi),var(--accent));box-shadow:0 0 8px var(--accent);opacity:0;animation:float linear infinite}
+.pane{position:absolute;inset:0;bottom:62px;z-index:2;display:grid;place-items:center;padding:12px 16px;animation:paneIn .45s var(--ease) both}
+/* medallion with depth */
+.wait{display:grid;justify-items:center;gap:12px}
+.medal{position:relative;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;font:800 56px/1 Georgia,serif;color:var(--accent-ink);background:radial-gradient(circle at 34% 28%,#fff6c9,var(--gold-hi) 28%,var(--accent) 62%,var(--gold-lo));box-shadow:inset 0 -6px 10px rgba(120,80,0,.35),inset 0 4px 8px rgba(255,255,255,.55),0 0 0 5px color-mix(in srgb,var(--accent) 35%,transparent),0 0 0 6px var(--gold-lo),0 14px 26px rgba(0,0,0,.28),0 0 44px color-mix(in srgb,var(--accent) 45%,transparent);animation:bob 2.8s ease-in-out infinite;text-shadow:0 1px 0 rgba(255,255,255,.5)}
+.medal i{position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--accent);animation:ripple 2.8s ease-out infinite}
+.medal i:nth-child(2){animation-delay:.9s}.medal i:nth-child(3){animation-delay:1.8s}
+.shadow{width:84px;height:12px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.35),transparent);margin-top:-2px;animation:shadow 2.8s ease-in-out infinite}
+.ask{font:700 clamp(22px,4vw,34px)/1.15 Georgia,serif;text-shadow:0 2px 10px color-mix(in srgb,var(--accent) 35%,transparent)}
+.who{position:relative;display:grid;justify-items:center;gap:10px;text-align:center}
+.name{font:800 clamp(30px,6vw,60px)/1.08 Georgia,serif;overflow-wrap:anywhere;text-shadow:0 2px 0 rgba(0,0,0,.14),0 10px 28px color-mix(in srgb,var(--accent) 45%,transparent)}
+.name.tick{animation:tick .12s ease-out both}.name.up{animation:up .6s var(--ease) both}
+.rule{height:3px;width:min(280px,60%);border-radius:3px;background:linear-gradient(90deg,transparent,var(--accent),transparent);transform-origin:center;animation:rule .6s var(--ease) .1s both}
+.tag{padding:3px 16px;border-radius:999px;background:linear-gradient(180deg,var(--gold-hi),var(--accent));color:var(--accent-ink);font-size:12.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;box-shadow:0 2px 0 var(--gold-lo),0 8px 16px rgba(0,0,0,.2);animation:slam .5s var(--ease) .15s both}
+.burst{position:absolute;left:50%;top:40%}.burst i{position:absolute;width:8px;height:13px;border-radius:2px;background:var(--c);opacity:0;animation:burst 1.4s cubic-bezier(.15,.7,.3,1) var(--d) both}
+/* dong strip: bottom of the stage, never over the cards */
+.dong{position:absolute;left:12px;right:12px;bottom:8px;z-index:3;height:46px;display:flex;align-items:center;gap:10px}
+.coin{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:800 13px Georgia,serif;color:var(--accent-ink);background:radial-gradient(circle at 34% 28%,#fff6c9,var(--accent) 60%,var(--gold-lo));box-shadow:inset 0 -3px 5px rgba(120,80,0,.35),0 4px 10px rgba(0,0,0,.3);animation:bob 3.2s ease-in-out infinite}
+.bubble{position:relative;max-width:min(420px,70%);padding:6px 12px;border:1px solid var(--accent);border-radius:10px;background:var(--surface);box-shadow:var(--shadow);font-size:12.5px;animation:pop .35s var(--ease) both}
+.bubble::before{content:"";position:absolute;left:-6px;top:50%;width:10px;height:10px;margin-top:-5px;background:var(--surface);border-left:1px solid var(--accent);border-bottom:1px solid var(--accent);transform:rotate(45deg)}
+.bubble b{display:block;font-size:11px;letter-spacing:.04em}
+.fsb{position:absolute;top:10px;right:10px;z-index:5;height:30px;padding:0 12px;font-size:12.5px}
+/* groups board: depth, no overlap, no scroll for 6x4 */
+.board{position:absolute;inset:0 0 62px;z-index:2;display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:10px;padding:14px;align-content:center;overflow:auto}
+.gb{position:relative;border:1px solid var(--line);border-radius:12px;background:var(--surface);overflow:hidden;box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 2px 0 color-mix(in srgb,var(--gc) 55%,transparent),0 10px 18px rgba(0,0,0,.14);animation:deal .5s var(--ease) both;animation-delay:calc(var(--i)*70ms);transition:transform .25s var(--ease),box-shadow .25s}
+.gb:hover{transform:translateY(-2px)}
+.gb h4{margin:0;padding:5px 10px;font:700 13px Georgia,serif;color:#fff;background:linear-gradient(180deg,color-mix(in srgb,var(--gc) 82%,#fff),var(--gc));box-shadow:inset 0 -1px 0 rgba(0,0,0,.25)}
+.gb ul{list-style:none;margin:0;padding:6px;display:grid;gap:4px}
+.gi{width:100%;text-align:left;border:1px solid var(--line);border-left:4px solid var(--gc);border-radius:7px;background:linear-gradient(180deg,var(--surface),var(--surface-2));color:var(--ink);padding:3px 8px;font:700 12px/1.25 Georgia,serif;min-height:30px;cursor:pointer;overflow-wrap:anywhere;box-shadow:0 1px 0 rgba(0,0,0,.08);transition:transform .2s var(--ease),box-shadow .2s,border-color .2s;animation:chip .4s var(--ease) both;animation-delay:calc(var(--i)*70ms + var(--j)*45ms + 120ms)}
+.gi:hover{transform:translateX(2px);box-shadow:0 4px 10px rgba(0,0,0,.16)}
+.gi.on{border-color:var(--accent);transform:translateY(-2px) scale(1.03);box-shadow:0 0 0 2px var(--accent),0 8px 16px rgba(0,0,0,.25)}
+.gi.swap{animation:swap .45s var(--ease)}
+/* dock: one tidy strip under the stage */
+.dock{display:grid;gap:8px;padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:var(--shadow)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.row .sp{margin-left:auto}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 6px;scrollbar-width:thin;-webkit-mask-image:linear-gradient(90deg,#000 94%,transparent);mask-image:linear-gradient(90deg,#000 94%,transparent)}
+.chip{flex:none;display:inline-flex;align-items:center;gap:7px;padding:0 12px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);cursor:pointer;height:32px;transition:transform .15s var(--ease),border-color .15s,background .2s,box-shadow .2s}
+.chip::before{content:"";width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--gold-hi),var(--gold-lo))}
+.chip:hover{transform:translateY(-1px);border-color:var(--accent)}
+.chip.on{border-color:var(--gold-lo);background:linear-gradient(180deg,var(--gold-hi),var(--accent));color:var(--accent-ink);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 35%,transparent)}
+.left{margin:0;color:var(--soft);font-size:12.5px}
+.chk{display:inline-flex;gap:6px;align-items:center;font-size:13px;color:var(--soft)}
+.sw{position:fixed;right:12px;bottom:12px;z-index:9;display:flex;gap:6px}
+.sw .btn{height:30px;font-size:12px;box-shadow:var(--shadow)}
+@keyframes glow{50%{opacity:.55}}@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes float{0%{transform:translate(0,0);opacity:0}12%{opacity:.8}100%{transform:translate(var(--dx),-380px);opacity:0}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)}}
+@keyframes shadow{50%{transform:scale(.8);opacity:.6}}
+@keyframes ripple{from{transform:scale(.95);opacity:.7}to{transform:scale(2);opacity:0}}
+@keyframes paneIn{from{opacity:0;transform:translateY(10px) scale(.985)}}
+@keyframes tick{from{transform:translateY(-.1em);opacity:.5}}@keyframes up{from{transform:translateY(14px) scale(.96);opacity:0}}
+@keyframes rule{from{transform:scaleX(0)}}@keyframes slam{0%{transform:scale(1.6);opacity:0}70%{transform:scale(.97)}100%{opacity:1}}
+@keyframes burst{0%{transform:translate(0,0) rotate(0) scale(0);opacity:1}100%{transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(1);opacity:0}}
+@keyframes pop{from{transform:scale(.85) translateX(-8px);opacity:0}}
+@keyframes deal{from{transform:translateY(-22px) scale(.9) rotate(-2deg);opacity:0}}
+@keyframes chip{from{transform:translateY(-8px) scale(.92);opacity:0}}
+@keyframes swap{40%{transform:scale(1.08) rotate(-1.5deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.spark,.burst,.medal i{display:none}}
+@media (max-width:560px){.top .sp{margin-left:0}.btn{padding:0 12px}}
+</style></head><body>
+<main class="page">
+  <div class="top"><h1>Random Picker</h1><p>Pick one item at random, or split a list into groups.</p></div>
+  <div class="bar">
+    <label class="field">List <select id="list"><option>Grade 7 - Apitong - 24 items</option></select></label>
+    <button class="btn">Edit list</button><button class="btn">New list</button>
+    <div class="seg" role="group" aria-label="What to do"><button id="mPick" class="on" aria-pressed="true">Pick one</button><button id="mGroups" aria-pressed="false">Make groups</button></div>
+    <span class="sp" style="margin-left:auto"></span>
+    <button class="btn">Keys <kbd>?</kbd></button><button class="btn" id="mute">Mute Dong</button>
+  </div>
+  <div class="cap"><h3>Grade 7 - Apitong</h3><span id="count">24 items</span></div>
+  <div class="stage" id="stage"><i class="glow"></i><i class="rays"></i><div id="sparks"></div>
+    <div id="pane"></div>
+    <div class="dong"><div class="coin">K2</div><div class="bubble" id="say"><b>Dong</b><span id="sayt">Ready when you are.</span></div></div>
+    <button class="btn fsb">Full screen <kbd>F</kbd></button></div>
+  <div class="dock" id="dock"></div>
+</main>
+<div class="sw"><button class="btn" id="theme">Light / Dark</button></div>
+<script>
+const N=["ASHLY JANE MARTINEZ","JIMUEL DELA CRUZ","JARRED DELA CRUZ","ANGELICA CORNELIO","ARJANET DE JESUS","KYLE IVAN NOBIO","CHRIST JAY BERJA","SHANELLE PADIS","ROGER ADAM PLANCA","AARON AGUAY","KEN YURICK AVELLANEDA","DAILINE DELA ROSA","ARLENE ELIZALDE","REIGH CHALEF BONGABONG","JAENA JANE GACMEN","ALVIN FUENTES","JAY MARK AGUAY","VINCE DELA CRUZ","ALDREN DELA CRUZ","JAIRUS MICH CAYOBIT","JAYDE JAN GARCIA","JIMUEL SANTOS","LEAN AMBROCIO","KATE JAZLINE LONTAYAO"];
+const SK=["Instant","Slot machine","Classic roulette","Card flip","Gacha capsule","Claw machine","Scratch card","Lottery balls","Spotlight","Treasure chest","Race","Balloon pop"],GS=["Instant","Card deal","Pool pull","Fireworks"];
+const COL=["#c0344b","#2f6fcf","#1f9a67","#c98a14","#7a4fc0","#168a9a"];
+const $=s=>document.querySelector(s);let mode='pick',skin=1,gskin=1,speed='Normal',groups=null,sel=null,left=N.slice(),busy=false;
+$('#sparks').innerHTML=Array.from({length:14},(_,n)=>`<i class="spark" style="left:${(n*37+8)%100}%;width:${4+n%4*3}px;height:${4+n%4*3}px;animation-duration:${9+n%5*2}s;animation-delay:${-n*1.4}s;--dx:${(n%2?1:-1)*(14+n%3*12)}px"></i>`).join('');
+const say=t=>{const b=$('#say');b.style.animation='none';b.offsetWidth;b.style.animation='';$('#sayt').textContent=t};
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function wait(){$('#pane').innerHTML=`<div class="pane"><div class="wait"><div class="medal">?<i></i><i></i><i></i></div><div class="shadow"></div><div class="ask">Who will it be?</div></div></div>`}
+function who(n,cls,done){const c=['#D4AF37','#F1D77A','#A8B2BD','#4C8DD9'];$('#pane').innerHTML=`<div class="pane" style="animation:none"><div class="who">${done?`<span class="burst">${Array.from({length:22},(_,k)=>{const a=k/22*6.28,d=110+k%4*40;return `<i style="--x:${Math.cos(a)*d|0}px;--y:${Math.sin(a)*d*.75|0}px;--r:${k*67%360}deg;--c:${c[k%4]};--d:${k%5*40}ms"></i>`}).join('')}</span>`:''}<div class="name ${cls}" key="${n}">${n}</div>${done?'<div class="rule"></div><span class="tag">Picked</span>':''}</div></div>`}
+async function pick(){if(busy||!left.length)return;busy=true;$('#stage').classList.add('drawing');say('Hmm... who will it be?');render();
+ for(let i=0;i<14;i++){who(N[Math.random()*N.length|0],'tick');await new Promise(r=>setTimeout(r,60+i*14))}
+ const w=left.splice(Math.random()*left.length|0,1)[0];who(w,'up',true);$('#stage').classList.remove('drawing');say(w+'! There we are.');busy=false;render()}
+function deal(){const g=shuf(N),n=6,o=Array.from({length:n},()=>[]);g.forEach((x,i)=>o[i%n].push(x));groups=o;sel=null;say('6 groups of 4. Neat!');board();render()}
+function board(){$('#pane').innerHTML=groups?`<div class="board">${groups.map((g,gi)=>`<div class="gb" style="--gc:${COL[gi]};--i:${gi}"><h4>Team ${gi+1}</h4><ul>${g.map((x,i)=>`<li><button class="gi" style="--i:${gi};--j:${i}" data-g="${gi}" data-i="${i}" aria-pressed="false">${x}</button></li>`).join('')}</ul></div>`).join('')}</div>`:`<div class="pane"><div class="wait"><div class="ask" style="font-size:22px">Press Deal groups to split the list.</div></div></div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('.gi');if(!b||!groups)return;const p={g:+b.dataset.g,i:+b.dataset.i};
+ if(!sel){sel=p;b.classList.add('on');return}
+ if(sel.g===p.g&&sel.i===p.i){sel=null;b.classList.remove('on');return}
+ const t=groups[sel.g][sel.i];groups[sel.g][sel.i]=groups[p.g][p.i];groups[p.g][p.i]=t;sel=null;say('Swapped!');
+ const keep=document.querySelector('.board').scrollTop;board();document.querySelectorAll('.gi').forEach(x=>{x.style.animation='none'});[p].forEach(()=>{});document.querySelectorAll('.gi').forEach(x=>{x.classList.remove('swap')});
+ [[...document.querySelectorAll('.gi')].find(x=>x.dataset.g==p.g&&x.dataset.i==p.i)].forEach(x=>{x&&x.classList.add('swap')});
+ const q=[...document.querySelectorAll('.gi')];q.forEach(x=>{x.style.animation=x.classList.contains('swap')?'':'none'})});
+function render(){const d=$('#dock');
+ if(mode==='pick'){d.innerHTML=`<div class="row"><button class="btn gold" id="bp" ${busy||!left.length?'disabled':''}>Pick</button><button class="btn" ${N.length===left.length?'disabled':''} id="bb">Put last pick back</button><button class="btn" id="bs">Start over</button><label class="chk"><input type="checkbox"> Allow repeats</label><span class="sp"></span><div class="seg">${['Slow','Normal','Fast'].map(s=>`<button class="${s===speed?'on':''}" data-sp="${s}">${s}</button>`).join('')}</div><button class="btn">Preview</button></div>
+ <div class="chips" role="radiogroup" aria-label="Style">${SK.map((s,i)=>`<button class="chip ${i===skin?'on':''}" role="radio" aria-checked="${i===skin}" data-sk="${i}">${s}</button>`).join('')}</div>
+ <p class="left">${left.length} left in this round${left.length<N.length?' - Earlier picks: '+N.filter(x=>!left.includes(x)).slice(0,5).join(', ').toLowerCase():''}</p>`;
+ $('#bp').onclick=pick;$('#bb').onclick=()=>{const l=N.find(x=>!left.includes(x));if(l){left.push(l);say('Put back.');render()}};$('#bs').onclick=()=>{left=N.slice();wait();say('Fresh round!');render()}}
+ else{d.innerHTML=`<div class="row"><button class="btn gold" id="bd">${groups?'Deal again':'Deal groups'}</button><button class="btn" id="bc" ${groups?'':'disabled'}>Clear groups</button><button class="btn">Preview</button><span class="sp"></span><div class="seg"><button class="on">By size</button><button>By number</button></div><label class="field">Items per group <input type="number" value="4"></label><label class="field">Name <select><option>Team</option><option>Group</option><option>Table</option></select></label></div>
+ <div class="chips" role="radiogroup" aria-label="Style">${GS.map((s,i)=>`<button class="chip ${i===gskin?'on':''}" role="radio" aria-checked="${i===gskin}" data-gs="${i}">${s}</button>`).join('')}<div class="seg" style="flex:none;margin-left:8px;height:32px">${['Slow','Normal','Fast'].map(s=>`<button style="height:30px" class="${s===speed?'on':''}" data-sp="${s}">${s}</button>`).join('')}</div></div>
+ <p class="left">6 groups of 4${groups?' - Tap an item, then another to swap.':''}</p>`;
+ $('#bd').onclick=deal;$('#bc').onclick=()=>{groups=null;sel=null;board();say('Cleared.');render()}}}
+$('#dock').addEventListener('click',e=>{const s=e.target.closest('[data-sk]'),g=e.target.closest('[data-gs]'),p=e.target.closest('[data-sp]');if(s)skin=+s.dataset.sk;if(g)gskin=+g.dataset.gs;if(p)speed=p.dataset.sp;if(s||g||p)render()});
+function setMode(m){mode=m;$('#mPick').classList.toggle('on',m==='pick');$('#mGroups').classList.toggle('on',m==='groups');$('#mPick').setAttribute('aria-pressed',m==='pick');$('#mGroups').setAttribute('aria-pressed',m==='groups');m==='pick'?wait():board();say(m==='pick'?'Ready when you are.':'Ready to deal.');render()}
+$('#mPick').onclick=()=>setMode('pick');$('#mGroups').onclick=()=>setMode('groups');
+$('#mute').onclick=function(){const h=$('.dong').style.visibility==='hidden';$('.dong').style.visibility=h?'':'hidden';this.textContent=h?'Mute Dong':'Wake Dong'};
+$('#theme').onclick=()=>{const r=document.documentElement,d=getComputedStyle(r).colorScheme.includes('dark')&&r.dataset.theme!=='light'||r.dataset.theme==='dark';r.dataset.theme=d?'light':'dark'};
+document.addEventListener('keydown',e=>{if(/INPUT|SELECT/.test(e.target.tagName))return;if(e.key===' '&&mode==='pick'){e.preventDefault();pick()}if((e.key==='d'||e.key===' ')&&mode==='groups'){e.preventDefault();deal()}});
+wait();render();
+</script></body></html>

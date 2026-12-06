@@ -9,6 +9,8 @@ export const PATHS = {
   results: 'M4 20V4M4 20h16',
   checker: 'M9 4h6v3H9zM7 5.5H6a1 1 0 0 0-1 1V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V6.5a1 1 0 0 0-1-1h-1',
   consolidator: 'M4 5h6l4 7M4 19h6l4-7M14 12h6M17 9l3 3-3 3',
+  picker: 'M6 4h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z', // a die; its pips are the accent
+  group: 'M12 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM7.5 20v-1a3.5 3.5 0 0 1 3.5-3.5h2a3.5 3.5 0 0 1 3.5 3.5v1',
   report: 'M6 3h9l4 4v14H6zM14 3v5h5',
   items: 'M8 6h12M8 12h12M8 18h12',
   target: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z',
@@ -61,6 +63,8 @@ export const ACCENT = {
   school: 'M9 19v-6M15 19v-6',
   test: 'M9 13h7M9 17h5',
   consolidator: 'M4 12h5',
+  picker: 'M8.5 8.5h.01M15.5 8.5h.01M12 12h.01M8.5 15.5h.01M15.5 15.5h.01',
+  group: 'M7.2 6.3A2.6 2.6 0 0 0 5 8.8a2.6 2.6 0 0 0 2.2 2.5M3 18.5V18a3.2 3.2 0 0 1 2.4-3.1M16.8 6.3A2.6 2.6 0 0 1 19 8.8a2.6 2.6 0 0 1-2.2 2.5M21 18.5V18a3.2 3.2 0 0 0-2.4-3.1',
   report: 'M9 12h7M9 16h7',
   check: 'M8.5 12.5l2.5 2.5 4.5-5',
   checker: 'M9 14l2 2 4-4',

@@ -41,3 +41,21 @@ My clients -> click a client -> **Promo OK: yes / no**, **Testimonial OK: yes / 
 - To change the seller name, contact line or footer, edit `KatuwangKeys_data/private/receipt.json` (made on first use) and press Copy receipt again. Default footer: "not a BIR-registered official receipt". Ask an accountant if you need an official receipt.
 - "Erase this client" also deletes that client's receipt copy.
 - Prices come from the app: 1 term 130, 2 terms 230, full year 299, promo 200. The trial is 7 days.
+
+
+## Moving a client to a new computer (plan "devlock" S5)
+- A code works on ONE computer. When a client changes computer they send you their request (name, email, the NEW Machine ID) and say they want to move.
+- **My clients -> click the client -> Move to a new computer.** Paste the NEW Machine ID. The window shows how many free moves are left this term.
+- The new code has the same name, plan, features and **end date**. It is not a sale: no price, no receipt, no promo slot used. Press **Make the code**, then copy the message (it tells them to use Backup on the old computer and Restore on the new one).
+- **One free move for each term.** The school year (June to May) is three even terms: Term 1 June-September, Term 2 October-January, Term 3 February-May. A second move in the same term is refused with the date of the first; whether to charge for it is your decision. Renewing does not reset the count, and moves made on an older line of the same name are counted too.
+- Optional: ask the client to press **Save release file** on the OLD computer (License page, "Moving to another computer?") and load it in the window. The window then checks that it is the same license and the same old computer. It proves and carries their usage only; it grants nothing.
+- The old line in My clients turns **Moved**; its code still works on the old computer (a signed code cannot be taken back; the revocation list, later, is for that). `clients.csv` gets one more column at the end, `moved_to`; `transfers` is the running total and `transfer_log` has one line per move, starting with the date.
+- The client then presses **Load release file** on the NEW computer (same card) so the 7-day trial and the Free sheet count of the old one are not given back.
+
+## Revocation list (plan "devlock" S7)
+After a move the OLD computer still holds a code that checks out. The revocation list is how it learns that it was moved (the app reads it in S8).
+- My clients -> pick any client -> **Make revoked.json**. It writes `KatuwangKeys_data/revocation/revoked.json` (the path is copied), signed with your private key.
+- The list holds every moved code with the old Machine ID: `{"id": "k001", "dev": "KTM-..."}`. The new code and the new computer are never in it.
+- Entries that were published stay in the file, even if you later erase the client line. Making it again never repeats an entry.
+- Upload the file to the GitHub repo (same place and pattern as `features.json`). Make it again after every move, then upload again.
+- The app ignores a list with a wrong signature, so a wrong or edited file does no harm.

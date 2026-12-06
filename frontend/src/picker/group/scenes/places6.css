@@ -1,0 +1,41 @@
+/* Places behind the group skins (plan "skins", S6: pool, night city). Only transform and opacity move; shapes are drawn. */
+
+/* ---- Pool (Pool pull) ---- */
+.pl-water { position: absolute; inset: 0; background: linear-gradient(180deg, #0f4d78, #13729a 55%, #0c4468); }
+.pl-tiles { inset: 0; opacity: 0.18; background: repeating-linear-gradient(0deg, transparent 0 11vmin, rgba(255, 255, 255, 0.5) 11vmin calc(11vmin + 1px)), repeating-linear-gradient(90deg, transparent 0 11vmin, rgba(255, 255, 255, 0.5) 11vmin calc(11vmin + 1px)); }
+.pl-caustics { position: absolute; inset: 0; }
+.pl-caustics b { position: absolute; width: var(--s); height: var(--s); margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2); border-radius: 46% 54% 52% 48%; background: radial-gradient(circle, rgba(200, 245, 255, 0.34), transparent 68%); transform: rotate(var(--r)) scale(0.8); animation: pl-caus calc(var(--t) * var(--k, 1)) calc(var(--d) * var(--k, 1)) ease-in-out infinite alternate; }
+.pl-ripples { position: absolute; inset: 0; }
+.pl-ripples b { position: absolute; width: 22vmin; height: 22vmin; margin: -11vmin 0 0 -11vmin; border-radius: 50%; border: 0.25vmin solid rgba(220, 250, 255, 0.5); opacity: 0; animation: pl-rip calc(var(--t) * var(--k, 1)) calc(var(--d) * var(--k, 1)) ease-out infinite; }
+.pl-bubbles { position: absolute; inset: 0; }
+.pl-bubbles b { position: absolute; bottom: -4vmin; width: var(--s); height: var(--s); border-radius: 50%; background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.8), rgba(190, 235, 255, 0.18) 60%); opacity: 0; animation: pl-bub calc(var(--t) * var(--k, 1)) calc(var(--d) * var(--k, 1)) ease-in infinite; }
+.pl-big { left: 50%; top: 48%; width: 40vmin; height: 40vmin; margin: -20vmin 0 0 -20vmin; border-radius: 50%; border: 0.6vmin solid rgba(230, 252, 255, 0.7); opacity: 0; }
+.rk-scene[data-phase='reveal'] .pl-big { animation: pl-big calc(2.4s * var(--k, 1)) ease-out 1 both; }
+.rk-scene[data-phase='reveal'] .pl-caustics b { animation-duration: calc(var(--t) * 2 * var(--k, 1)); }
+@keyframes pl-caus { from { transform: rotate(var(--r)) scale(0.8) translate(0, 0); opacity: 0.6; } to { transform: rotate(calc(var(--r) + 40deg)) scale(1.15) translate(2vmin, -1.5vmin); opacity: 1; } }
+@keyframes pl-rip { 0% { opacity: 0.8; transform: scale(0.1); } 100% { opacity: 0; transform: scale(1.3); } }
+@keyframes pl-bub { 0% { opacity: 0; transform: translateY(0); } 15% { opacity: 0.85; } 100% { opacity: 0; transform: translateY(-110vh) translateX(3vmin); } }
+@keyframes pl-big { 0% { opacity: 0.9; transform: scale(0.1); } 100% { opacity: 0; transform: scale(4.2); } }
+
+/* ---- Night city (Fireworks) ---- */
+.nt-sky { position: absolute; inset: 0; background: linear-gradient(180deg, #050a1e, #0e1a44 60%, #24285e); }
+.nt-stars { position: absolute; inset: 0; }
+.nt-stars b { position: absolute; width: var(--s); height: var(--s); border-radius: 50%; background: #fff; opacity: 0.2; animation: nt-tw calc(var(--t) * var(--k, 1)) calc(var(--d) * var(--k, 1)) ease-in-out infinite alternate; }
+.nt-moon { position: absolute; left: 8%; top: 8%; width: 9vmin; height: 9vmin; filter: drop-shadow(0 0 2vmin rgba(255, 240, 190, 0.35)); }
+.nt-rockets { position: absolute; inset: 0; }
+.nt-rockets i { position: absolute; bottom: 14%; width: 0.5vmin; height: 3vmin; border-radius: 1vmin; background: linear-gradient(var(--c), transparent); opacity: 0; animation: nt-rise calc(var(--t) * var(--k, 1)) calc(var(--d) * var(--k, 1)) ease-out infinite; }
+.nt-city { position: absolute; left: 0; right: 0; bottom: 0; height: 36%; }
+.nt-tower { position: absolute; bottom: 0; border-radius: 0.3vmin 0.3vmin 0 0; }
+.nt-win { position: absolute; width: 0.7vmin; height: 0.9vmin; background: #ffe08a; opacity: 0.25; animation: nt-tw calc(var(--t) * var(--k, 1)) calc(var(--d) * var(--k, 1)) ease-in-out infinite alternate; }
+.nt-volley { position: absolute; inset: 0; }
+.nt-volley span { position: absolute; width: 0; height: 0; }
+.nt-volley b { position: absolute; left: -0.45vmin; top: -0.45vmin; width: 0.9vmin; height: 0.9vmin; border-radius: 50%; background: var(--c); box-shadow: 0 0 1.4vmin var(--c); opacity: 0; transform: rotate(var(--a)) translateY(0); }
+.rk-scene[data-phase='reveal'] .nt-volley b { animation: nt-burst calc(1.6s * var(--k, 1)) calc(var(--d) * var(--k, 1)) ease-out both; }
+@keyframes nt-tw { from { opacity: 0.15; } to { opacity: 0.9; } }
+@keyframes nt-rise { 0% { opacity: 0; transform: translateY(0); } 8% { opacity: 1; } 70% { opacity: 1; transform: translateY(calc(var(--h) * -1)); } 100% { opacity: 0; transform: translateY(calc(var(--h) * -1)); } }
+@keyframes nt-burst { 0% { opacity: 1; transform: rotate(var(--a)) translateY(0) scale(1); } 100% { opacity: 0; transform: rotate(var(--a)) translateY(-16vmin) scale(0.4); } }
+@media (prefers-reduced-motion: reduce) {
+  .pl-caustics b, .pl-ripples b, .pl-bubbles b, .nt-stars b, .nt-rockets i, .nt-win { animation: none; }
+  .pl-ripples b, .pl-bubbles b, .nt-rockets i { opacity: 0; }
+  .rk-scene[data-phase='reveal'] .pl-big, .rk-scene[data-phase='reveal'] .nt-volley b { animation: none; opacity: 0; }
+}

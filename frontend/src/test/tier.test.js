@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { isPremium, hasFeature, limitsOf, classesLine, sheetsLine, COMPARE } from '../lib/tier.js'
+import { isPremium, hasFeature, limitsOf, classesLine, sheetsLine, COMPARE, FREE_PICK_SKINS, pickSkinOpen, canDealGroups } from '../lib/tier.js'
 import { needsCode, noticeText, planName, termText, opensList } from '../lib/license.js'
 
 const free = { enforced: true, tier: 'free', limits: { classes: 2, sheets: 100 }, usage: { sheets: 37, terms: { 1: 37, 2: 5, 3: 0 } } }
@@ -38,10 +38,10 @@ test('sheets line: counted per term of the chosen test', () => {
   assert.equal(sheetsLine(free, '1').text, '{used} of {limit} sheets checked this term')
 })
 
-test('the comparison names the two locked features and keeps the open ones open', () => {
+test('the comparison names the locked feature and keeps the open ones open', () => {
   const row = (w) => COMPARE.find((r) => r.what === w)
   assert.equal(row('Consolidator').free, 'Locked')
-  assert.equal(row('Fill the raw scores at random').free, 'Locked')
+  assert.equal(row('Fill the raw scores at random'), undefined) // not listed in the table (still a Premium feature in the Builder)
   assert.equal(row('Records, attendance, printing, backup').free, 'Open')
 })
 
@@ -80,4 +80,17 @@ test('opensList: nothing when the code opens everything or has no list, the name
   assert.deepEqual(opensList({}), [])
   assert.deepEqual(opensList({ feat: ['unlimited_classes', 'unlimited_sheets', 'consolidator', 'random_fill'] }), [])
   assert.deepEqual(opensList({ feat: ['consolidator'] }), ['Consolidator'])
+  assert.deepEqual(opensList({ feat: ['consolidator', 'random_fill'] }), ['Consolidator']) // the random fill is not named on the page
+})
+
+test('Random Picker: Free uses Instant and Scratch card, previews the rest, and cannot deal groups', () => {
+  const free = { enforced: true, tier: 'free' }; const prem = { enforced: true, tier: 'premium' }
+  assert.deepEqual(FREE_PICK_SKINS, ['instant', 'scratch'])
+  assert.equal(pickSkinOpen(free, 'instant'), true); assert.equal(pickSkinOpen(free, 'scratch'), true)
+  for (const id of ['slot', 'roulette', 'card', 'gacha', 'claw', 'balls', 'spotlight', 'chest', 'race', 'balloon']) assert.equal(pickSkinOpen(free, id), false, id)
+  assert.equal(pickSkinOpen(prem, 'race'), true)
+  assert.equal(canDealGroups(free), false); assert.equal(canDealGroups(prem), true)
+  assert.equal(pickSkinOpen(null, 'race'), true); assert.equal(canDealGroups({ enforced: false, tier: 'free' }), true) // unknown status or no license check: everything open
+  const row = (w) => COMPARE.find((r) => r.what === w)
+  assert.equal(row('Pick One styles').free, 'Instant and Scratch card'); assert.equal(row('Make Groups').free, 'Preview only')
 })

@@ -174,5 +174,90 @@ class Features(unittest.TestCase):
         self.assertNotIn("unlimited classes", m)
 
 
+A = "KTM-0A1B2-C3D4E-F5061-72839"
+B = "KTM-AAAAA-BBBBB-CCCCC-DDDDD"
+
+
+class Devices(unittest.TestCase):
+    """devlock S2: the Machine ID is signed into the code as "dev" and noted in the new clients.csv columns."""
+
+    def setUp(self):
+        self.s = core.Store(tempfile.mkdtemp())
+        self.s.make_key()
+        self.start = date(2026, 12, 5)
+
+    def issue(self, devices, name="Maria Santos"):
+        return self.s.issue(name, "yearly", self.start, core.Store.end_for("yearly", self.start), paid=True, devices=devices)
+
+    def test_one_id_is_signed_and_the_app_reads_it(self):
+        code, _ = self.issue([A])
+        self.assertEqual(core.lc.read(code, bytes.fromhex(self.s.public_hex()))["dev"], [A])
+
+    def test_a_second_computer_is_refused(self):
+        with self.assertRaises(ValueError):
+            self.issue([A, B], "Two PCs")
+
+    def test_typed_ids_are_tidied(self):
+        code, _ = self.issue([" ktm-0a1b2 c3d4e-f5061-72839 \n"])
+        self.assertEqual(self.s.check(code)[0]["dev"], [A])
+
+    def test_no_ids_makes_an_unbound_code_like_before(self):
+        for none in (None, [], ["", "  "]):
+            code, _ = self.issue(none)
+            self.assertNotIn("dev", self.s.check(code)[0])
+
+    def test_bad_ids_are_refused_with_words_and_no_code_is_made(self):
+        for bad in (["KTM-12"], ["hello"], [A, A], [A, B], [A, B, "KTM-11111-22222-33333-44444"], ["KTM-ZZZZZ-ZZZZZ-ZZZZZ-ZZZZZ"]):
+            with self.assertRaises(ValueError, msg=bad):
+                self.issue(bad)
+        self.assertEqual(self.s.clients(), [])
+        self.assertFalse(self.s.licenses.exists() and any(self.s.licenses.iterdir()))
+
+    def test_clients_csv_gets_the_new_columns_at_the_end(self):
+        self.issue([A])
+        row = self.s.clients()[0]
+        self.assertEqual((row["device_ids"], row["transfers"], row["transfer_log"]), (A, "0", ""))
+        self.assertEqual(core.COLUMNS[-4:], ["device_ids", "transfers", "transfer_log", "moved_to"])
+        self.assertEqual(core.COLUMNS[:22][-2:], ["pay_ref", "receipt"], "the old columns did not move")
+        self.assertEqual(core.devices_of(row["device_ids"]), [A])
+        self.assertEqual(core.devices_of(""), [])
+
+    def test_an_old_clients_csv_without_the_columns_still_opens_and_keeps_working(self):
+        self.issue(None, "Old Sale")
+        old = core.COLUMNS[:22]
+        rows = self.s.clients()
+        with self.s.csv_file.open("w", newline="", encoding="utf-8") as f:
+            import csv
+            w = csv.DictWriter(f, fieldnames=old, extrasaction="ignore")
+            w.writeheader(); w.writerows(rows)
+        self.assertEqual(self.s.clients()[0].get("device_ids"), None)
+        self.assertEqual(core.devices_of(self.s.clients()[0].get("device_ids")), [])
+        self.issue([A], "New Sale")
+        names = {r["name"]: r for r in self.s.clients()}
+        self.assertEqual(names["New Sale"]["device_ids"], A)
+        self.assertEqual(names["Old Sale"].get("device_ids", ""), "")
+
+    def test_erasing_a_client_clears_the_machine_id_but_keeps_the_sale(self):
+        self.issue([A])
+        key_id = self.s.clients()[0]["key_id"]
+        row = self.s.erase_client(key_id)
+        self.assertEqual((row["device_ids"], row["plan"], row["key_id"]), ("", "yearly", key_id))
+
+    def test_the_app_side_judges_the_code_by_machine(self):
+        """Round trip with the app's own rules: a code made here works only on the named PC."""
+        sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+        from backend.app import create_app
+        from backend.tests.helpers import make_config, signed_client
+        code, _ = self.issue([A])
+        pub = self.s.public_hex()
+        for machine, tier in ((A, "premium"), (B, "free")):
+            path = Path(tempfile.mkdtemp()) / "t.sqlite3"
+            app = create_app(make_config(path, LICENSE_ENFORCE=True, LICENSE_PUBLIC_KEY=pub, LICENSE_TODAY=lambda: self.start, MACHINE_ID=A))
+            c = signed_client(app)
+            self.assertEqual(c.post("/api/license/activate", json={"code": code}).status_code, 200)
+            app2 = create_app(make_config(path, LICENSE_ENFORCE=True, LICENSE_PUBLIC_KEY=pub, LICENSE_TODAY=lambda: self.start, MACHINE_ID=machine))
+            self.assertEqual(signed_client(app2).get("/api/license").json["tier"], tier)
+
+
 if __name__ == "__main__":
     unittest.main()

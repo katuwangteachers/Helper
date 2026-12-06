@@ -86,9 +86,10 @@ py build_release.py --no-launch
 ```
 
 The script builds the Vite frontend and packages Flask and the frontend into
-`dist\Katuwang\Katuwang.exe`. It also creates `dist\Katuwang.zip`, containing
-the complete `Katuwang` folder and a `README.txt` with Windows installation,
-launch, and data-backup instructions. Extract the ZIP before running the EXE;
+`dist\Katuwang\Katuwang.exe`. It also creates a versioned archive such as
+`dist\Katuwang-0.1.5.zip`, containing the complete `Katuwang` folder and a
+`README.txt` with Windows installation, launch, and data-backup instructions.
+Extract the ZIP before running the EXE;
 keep the executable and its `data` folder together. The executable opens in a
 dedicated Chrome, Edge, or Brave app window (no tabs or address bar) and has no
 console window. Close the app window to stop the server.
@@ -106,10 +107,12 @@ commit after every requested build step succeeds, add `--commit`, for example:
 py build_release.py --no-launch --commit
 ```
 
-This calls `commit.py` with `--no-push`; it does not push to a remote. The helper
-bumps the patch version and stages all non-ignored changes, so review your
-working tree before using this option. Set the commit message with
-`--commit-message "Your message"`.
+This calls `commit.py` with `--no-push`; it does not push to a remote or create a
+GitHub Release. The helper reads the version from `backend\app\version.py` and
+tags only if it differs from the last commit. Set the version there before
+building if you want the archive and local tag to use a new version. The helper
+stages all non-ignored changes, so review your working tree before using this
+option. Set the commit message with `--commit-message "Your message"`.
 
 The development launcher also opens the Flask run app in an app window. Its
 terminal remains visible for logs and Ctrl+C; closing the app window stops both

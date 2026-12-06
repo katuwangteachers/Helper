@@ -6,8 +6,9 @@ SCRYPT_FAST = 16  # real hashing costs ~100 ms; tests use a tiny cost
 
 
 def make_config(path, **extra):
-    # the release build enforces licenses (S8c); the tests behave like a dev build unless one asks for LICENSE_ENFORCE=True
-    return {"TESTING": True, "DATABASE": str(path), "AUTH_SCRYPT_N": SCRYPT_FAST, "LICENSE_ENFORCE": False, **extra}
+    # the release build enforces licenses (S8c); the tests behave like a dev build unless one asks for LICENSE_ENFORCE=True. Old tests use codes without a Machine ID, so
+    # they allow unbound codes; the release default refuses them (devlock D4) and test_license_device.py checks that.
+    return {"TESTING": True, "DATABASE": str(path), "AUTH_SCRYPT_N": SCRYPT_FAST, "LICENSE_ENFORCE": False, "LICENSE_ALLOW_UNBOUND": True, **extra}
 
 
 def sign_in(client):

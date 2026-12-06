@@ -1,0 +1,30 @@
+/* Skin backgrounds (plan "skins", S1). Only transform and opacity move. Colours are painted under a navy veil, low in saturation. */
+.rk-scene { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; --sa: rgba(70, 130, 220, 0.34); --sb: rgba(176, 141, 87, 0.3); transition: opacity calc(0.9s * var(--k, 1)) ease; }
+.rk-scene[data-phase='reveal'] { opacity: 0.55; }
+.rk-scene i { position: absolute; display: block; }
+.rk-scene .sc-far { inset: -20%; background: radial-gradient(40% 40% at 28% 30%, var(--sa), transparent 70%), radial-gradient(44% 44% at 74% 72%, var(--sb), transparent 70%); animation: sc-drift calc(26s * var(--k, 1)) ease-in-out infinite alternate; }
+.rk-scene .sc-mid { inset: -30%; opacity: 0.5; background: repeating-linear-gradient(100deg, transparent 0 9%, rgba(255, 233, 168, 0.1) 9% 11%, transparent 11% 20%); transform-origin: 50% 0; animation: sc-sway calc(18s * var(--k, 1)) ease-in-out infinite alternate; }
+.rk-scene .sc-near { left: 0; right: 0; top: 0; height: 200%; opacity: 0.7; background:
+  radial-gradient(circle at 12% 20%, rgba(255, 233, 168, 0.5) 0 0.35%, transparent 0.5%), radial-gradient(circle at 31% 64%, rgba(143, 184, 240, 0.5) 0 0.45%, transparent 0.6%),
+  radial-gradient(circle at 52% 35%, rgba(255, 233, 168, 0.4) 0 0.3%, transparent 0.45%), radial-gradient(circle at 70% 82%, rgba(255, 233, 168, 0.5) 0 0.4%, transparent 0.55%),
+  radial-gradient(circle at 88% 48%, rgba(143, 184, 240, 0.4) 0 0.35%, transparent 0.5%);
+  animation: sc-rise calc(30s * var(--k, 1)) linear infinite; }
+.rk-scene::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, rgba(10, 26, 48, 0.1), rgba(10, 26, 48, 0.62) 80%); }
+.rk-scene.paused i { animation-play-state: paused; }
+@keyframes sc-drift { from { transform: translate(-3%, -2%) scale(1); } to { transform: translate(3%, 2%) scale(1.08); } }
+@keyframes sc-sway { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+@keyframes sc-rise { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+/* tints per skin: placeholders until each skin gets its own place */
+.rk-scene[data-scene='slot'] { --sa: rgba(205, 70, 110, 0.32); --sb: rgba(230, 180, 40, 0.3); }
+.rk-scene[data-scene='roulette'], .rk-scene[data-scene='card'], .rk-scene[data-scene='deal'] { --sa: rgba(36, 120, 80, 0.36); --sb: rgba(176, 141, 87, 0.28); }
+.rk-scene[data-scene='gacha'] { --sa: rgba(230, 140, 190, 0.3); --sb: rgba(120, 190, 230, 0.3); }
+.rk-scene[data-scene='claw'] { --sa: rgba(150, 90, 230, 0.32); --sb: rgba(60, 200, 220, 0.28); }
+.rk-scene[data-scene='scratch'] { --sa: rgba(180, 200, 230, 0.3); --sb: rgba(230, 200, 100, 0.28); }
+.rk-scene[data-scene='balls'], .rk-scene[data-scene='spotlight'] { --sa: rgba(120, 90, 220, 0.3); --sb: rgba(255, 200, 100, 0.26); }
+.rk-scene[data-scene='chest'] { --sa: rgba(200, 120, 50, 0.3); --sb: rgba(255, 200, 90, 0.26); }
+.rk-scene[data-scene='race'] { --sa: rgba(60, 170, 90, 0.3); --sb: rgba(120, 190, 240, 0.3); }
+.rk-scene[data-scene='balloon'] { --sa: rgba(240, 130, 150, 0.28); --sb: rgba(130, 200, 240, 0.3); }
+.rk-scene[data-scene='pool'] { --sa: rgba(50, 160, 220, 0.34); --sb: rgba(120, 220, 230, 0.26); }
+.rk-scene[data-scene='fireworks'] { --sa: rgba(110, 90, 220, 0.3); --sb: rgba(240, 190, 100, 0.22); }
+@media (prefers-reduced-motion: reduce) { .rk-scene i { animation: none; } .rk-scene { transition: none; } }
+@media print { .rk-scene { display: none; } }

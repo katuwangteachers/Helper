@@ -26,6 +26,7 @@
 .rep-sign div { width: 70mm; text-align: center; display: flex; flex-direction: column; }
 .rep-sign i { border-bottom: 0.3mm solid #000; height: 8mm; }
 .rep-sign span { font-size: 9pt; }
+.rep-lic { margin: 4mm 0 0; font-size: 8pt; color: #777; text-align: center; break-inside: avoid; }
 
 .rep-slips { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(3, 1fr); break-after: page; page-break-after: always; overflow: hidden; }
 .rep-slips:last-child { break-after: auto; page-break-after: auto; }

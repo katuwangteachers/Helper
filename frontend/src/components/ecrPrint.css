@@ -60,13 +60,59 @@
 .ecr-signs .line { width: 68mm; margin: 0 auto; border-top: 1px solid #000; }
 .ecr-signs .cap { font-style: italic; margin-top: 2px; }
 
-/* ecrprev S4: the attendance record (SF2) uses the same sheet; only the day grid is new. */
-.ecr-att { table-layout: fixed; }
-.ecr-att th, .ecr-att td { padding: 0.7mm 0.2mm; overflow: hidden; }
-.ecr-att td.nm { overflow: hidden; text-overflow: ellipsis; padding-left: 1.2mm; }
-.ecr-att td.mk { font-weight: 700; height: 4.6mm; }
-.ecr-att td.mk.mA { color: #000; background: #F4CCCC; }
-.ecr-att td.mk.mL { color: #000; background: #FFF2CC; }
-.ecr-att th.off, .ecr-att td.off { background: repeating-linear-gradient(135deg, #e6e6e6, #e6e6e6 1.2px, #fff 1.2px, #fff 2.6px); }
-.ecr-att tr.ecr-tot td { background: #F3F3F3; font-weight: 700; }
-.ecr-att tr.ecr-tot td.off { background: repeating-linear-gradient(135deg, #e6e6e6, #e6e6e6 1.2px, #fff 1.2px, #fff 2.6px); }
+/* SF2 (official School Form 2 layout): header fields, day grid, then Guidelines | Codes and Reasons | Summary and signatures. Paper: white, black ink. */
+.sf2-title { font-size: 19px; font-weight: 800; line-height: 1.15; margin: 0 0 3px; }
+.sf2-fields { display: grid; grid-template-columns: max-content minmax(0, 1fr) max-content minmax(0, 1fr) max-content minmax(0, 1fr); gap: 4px 8px; align-items: center; text-align: left; }
+.sf2-fields b { font-size: 9px; text-align: right; white-space: nowrap; }
+.sf2-fields .ecr-box.name { grid-column: 2 / 5; }
+.sf2-gs { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.sf2-gs .ecr-box.g { flex: 0 0 11mm; }
+.sf2-gs .ecr-box.s { flex: 1 1 0; min-width: 0; }
+
+.sf2-grid { margin-top: 3mm; table-layout: fixed; }
+.sf2-grid th, .sf2-grid td { padding: 0; overflow: hidden; }
+.sf2-grid th { background: #fff; font-size: 7pt; line-height: 1.2; padding: 0.6mm 0.4mm; }
+.sf2-grid th.gray { background: #f4f4f4; }
+.sf2-grid th.dn, .sf2-grid th.dw { background: #f6f6f6; font-size: 7pt; padding: 0.4mm 0; }
+.sf2-grid th.dn { color: #0F2440; }
+.sf2-grid th.rem { font-size: 6pt; font-weight: 400; text-align: left; padding: 0.6mm 1mm; }
+.sf2-grid th.off, .sf2-grid td.off { background: #f0f0f0; }
+.sf2-grid td.lock { background: #e4e4e4; }
+.sf2-grid td { height: 4.3mm; font-size: 7.5pt; }
+.sf2-grid td.nm { text-align: left; font-weight: 400; text-transform: uppercase; white-space: nowrap; text-overflow: ellipsis; padding: 0 1.2mm; }
+.sf2-grid td.mk { font-weight: 700; }
+.sf2-grid td.mk.mL { background: linear-gradient(135deg, #bbb 50%, transparent 50%); }
+.sf2-grid td.tx { text-align: left; padding: 0 1mm; white-space: nowrap; text-overflow: ellipsis; font-size: 6.5pt; }
+.sf2-grid tr.sf2-tot td { background: #f0f0f0; font-weight: 700; }
+.sf2-grid tr.sf2-tot td.nm { text-align: center; text-transform: none; }
+.sf2-grid tr.sf2-tot.all td { background: #d9d9d9; }
+.sf2-grid tr.sf2-tot td.off { background: #e2e2e2; }
+
+.sf2-foot { display: grid; grid-template-columns: 1.7fr 1fr 1.3fr; gap: 6mm; margin-top: 2mm; align-items: start; font-size: 6.6pt; line-height: 1.35; }
+.sf2-h { font-weight: 700; font-size: 7.4pt; border-bottom: 1px solid #000; padding-bottom: 1mm; margin-bottom: 1.2mm; }
+.sf2-h.two { margin-top: 2mm; }
+.sf2-guide { padding: 1.5mm 1mm; }
+.sf2-guide ol { margin: 0; padding-left: 4.5mm; }
+.sf2-guide li { margin-bottom: 1.3mm; }
+.sf2-guide li.star { list-style: none; margin-left: -4.5mm; }
+.sf2-formulas { margin: 1.2mm 0 0 3mm; display: flex; flex-direction: column; gap: 1.5mm; }
+.sf2-formula { display: flex; justify-content: space-between; align-items: center; gap: 3mm; }
+.sf2-formula .lab { min-width: 22mm; }
+.sf2-formula .frac { position: relative; display: flex; flex-direction: column; align-items: center; min-width: 52mm; text-align: center; padding-right: 9mm; }
+.sf2-formula .frac .top { border-bottom: 1px solid #000; padding: 0 1mm; margin-bottom: 0.6mm; }
+.sf2-formula .frac em { position: absolute; right: 0; top: 40%; font-style: normal; }
+.sf2-codes { border: 1.5px solid #000; padding: 2mm; }
+.sf2-codes .codes { line-height: 1.5; font-size: 6.4pt; }
+.sf2-codes .reasons > div { margin-bottom: 1mm; }
+.sf2-codes .reasons .it { margin-left: 3mm; }
+.sf2-sum { width: 100%; table-layout: fixed; border: 1.5px solid #000; font-size: 6.6pt; }
+.sf2-sum th, .sf2-sum td { border: 1px solid #000; padding: 0.7mm 1mm; text-align: center; vertical-align: middle; }
+.sf2-sum th { background: #e8e8e8; font-weight: 700; }
+.sf2-sum th.l { text-align: left; }
+.sf2-sum td.lab { font-style: italic; }
+.sf2-signs { margin-top: 3.5mm; padding: 0 2mm; font-size: 7.4pt; text-align: center; }
+.sf2-signs .cert, .sf2-signs .att { text-align: left; font-style: italic; margin: 0 0 6mm; }
+.sf2-signs .att { margin: 6mm 0 5mm; }
+.sf2-signs .who { min-height: 4mm; }
+.sf2-signs .line { width: 62mm; margin: 0 auto; border-top: 1px solid #000; }
+.sf2-signs .cap { font-style: italic; margin-top: 0.5mm; }

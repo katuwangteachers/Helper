@@ -1,0 +1,12 @@
+/* The fold-out (plan "skins", S1): the overlay shrinks into the stage box on the page, the name flies to the stage plate. */
+.rk-ov[data-leave], .gd-ov[data-leave] { pointer-events: none; animation: rk-fold calc(var(--lm, 450ms)) cubic-bezier(0.6, 0, 0.25, 1) both; }
+.rk-ov[data-leave] > *:not(.rk-plate):not(.rk-scene), .gd-ov[data-leave] > *:not(.gd-bg):not(.rk-scene) { animation: rk-leave-out 0.2s ease-out both !important; }
+.rk-ov[data-leave] .rk-plate { animation: rk-plate-fly var(--lm, 450ms) cubic-bezier(0.6, 0, 0.25, 1) both !important; }
+@keyframes rk-fold { 0% { opacity: 1; clip-path: inset(0 0 0 0 round 0); } 65% { opacity: 1; } 100% { opacity: 0; clip-path: inset(var(--lt, 0px) var(--lr, 0px) var(--lb, 0px) var(--ll, 0px) round 14px); } }
+@keyframes rk-leave-out { to { opacity: 0; } }
+@keyframes rk-plate-fly { to { transform: translate(var(--pdx, 0px), var(--pdy, 0px)) scale(var(--ps, 1)); opacity: 0.9; } }
+@media (prefers-reduced-motion: reduce) {
+  .rk-ov[data-leave], .gd-ov[data-leave] { animation: rk-leave-out 0.12s ease-out both; }
+  .rk-ov[data-leave] .rk-plate { animation: none !important; }
+}
+@media print { .rk-ov, .gd-ov { display: none; } }

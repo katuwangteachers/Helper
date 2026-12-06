@@ -1,0 +1,85 @@
+/* Places behind the skins (plan "skins", S3): toy shop (gacha), arcade hall (claw), lucky-draw booth (scratch). Only transform and opacity move.
+   All scene colours live in the variables below, low in saturation, painted under the navy veil. Speeds follow the skin speed (--k). */
+.rk-scene { --p0: #e3a3bf; --p1: #9cc9e0; --p2: #efd88a; --p3: #b7a5e0; --p4: #9bd3b9; --neon-a: #7fe3f0; --neon-b: #ff8fb0; --wood: #7a5a3a; --silver: #dfe8f3; }
+.rk-scene .c0 { --cc: var(--p0); fill: var(--p0); } .rk-scene .c1 { --cc: var(--p1); fill: var(--p1); } .rk-scene .c2 { --cc: var(--p2); fill: var(--p2); }
+.rk-scene .c3 { --cc: var(--p3); fill: var(--p3); } .rk-scene .c4 { --cc: var(--p4); fill: var(--p4); }
+
+/* ---- Toy shop (gacha capsule) ---- */
+.to-far { position: absolute; left: -3%; bottom: 0; width: 106%; height: 80%; opacity: 0.5; animation: to-pan calc(46s * var(--k, 1)) ease-in-out infinite alternate; }
+.to-plank { fill: var(--wood); opacity: 0.75; } .to-plank-s { fill: #000; opacity: 0.25; }
+.to-toy { opacity: 0.9; } .to-seam { stroke: #fff; stroke-width: 2; fill: none; opacity: 0.6; } .to-toy .to-beak { fill: #f0a95e; }
+.to-mach rect { fill: #2a4a78; stroke: #B08D57; stroke-width: 1.5; } .to-mach .to-dome { fill: rgba(255, 255, 255, 0.14); stroke: #cfe3f7; stroke-width: 2; } .to-mach rect.to-slot { fill: #0A1A30; stroke: none; }
+.to-lights { position: absolute; left: 0; top: 0; width: 100%; height: 13%; transform-origin: 50% 0; animation: to-sway calc(7s * var(--k, 1)) ease-in-out infinite alternate; }
+.to-wire { fill: none; stroke: #2a1f14; stroke-width: 1.4; opacity: 0.7; }
+.to-bulb { stroke: var(--cc); stroke-width: 7; stroke-opacity: 0.25; opacity: 0.95; animation: to-twinkle calc(var(--t) * var(--k, 1)) calc(var(--d) * var(--k, 1)) ease-in-out infinite alternate; }
+.to-ledge { position: absolute; left: 0; right: 0; bottom: 7%; height: 1.6vmin; background: linear-gradient(#cdb7a0, #7a5a3a); opacity: 0.7; }
+.to-roll { left: 0; bottom: 90%; width: var(--s); height: var(--s); border-radius: 50%; background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.55), transparent 36%), linear-gradient(var(--cc) 50%, #fff6dc 50%); box-shadow: inset -0.4vmin -0.4vmin 0.8vmin rgba(15, 36, 64, 0.25); animation: to-roll calc(var(--t) * var(--k, 1)) calc(var(--d) * var(--k, 1)) linear infinite; }
+.to-sparks i { width: var(--s); height: var(--s); background: #fff; clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%); opacity: 0; animation: to-spark calc(var(--t) * var(--k, 1)) calc(var(--d) * var(--k, 1)) ease-in-out infinite; }
+.to-rings { position: absolute; left: 50%; top: 46%; width: 0; height: 0; }
+.to-rings i { left: -20vmin; top: -20vmin; width: 40vmin; height: 40vmin; border-radius: 50%; border: 0.9vmin solid var(--cc); opacity: 0; }
+.rk-scene[data-phase='reveal'] .to-rings i { animation: to-ring calc(1.5s * var(--k, 1)) calc(calc(var(--i) * 0.12s) * var(--k, 1)) ease-out both; }
+.to-pops { position: absolute; inset: 0; }
+.to-pop { bottom: -8vmin; width: var(--s); height: var(--s); border-radius: 50%; background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.6), transparent 36%), linear-gradient(var(--cc) 50%, #fff6dc 50%); opacity: 0; }
+.rk-scene[data-phase='reveal'] .to-pop { animation: to-pop calc(2.4s * var(--k, 1)) calc(var(--d) * var(--k, 1)) ease-out both; }
+@keyframes to-pan { from { transform: translateX(-2%); } to { transform: translateX(2%); } }
+@keyframes to-sway { from { transform: rotate(-0.8deg); } to { transform: rotate(0.8deg); } }
+@keyframes to-twinkle { from { opacity: 0.45; } to { opacity: 1; } }
+@keyframes to-roll { from { transform: translateX(-10vmin) rotate(0); } to { transform: translateX(calc(100vw + 10vmin)) rotate(1080deg); } }
+@keyframes to-spark { 0%, 100% { opacity: 0; transform: scale(0.3) rotate(0); } 50% { opacity: 0.9; transform: scale(1) rotate(45deg); } }
+@keyframes to-ring { 0% { opacity: 0.9; transform: scale(0.2); } 100% { opacity: 0; transform: scale(2.6); } }
+@keyframes to-pop { 0% { opacity: 0; transform: translateY(0) scale(0.6); } 15% { opacity: 1; } 70% { opacity: 1; transform: translateY(-55vh) rotate(200deg) scale(1); } 82% { opacity: 0.8; transform: translateY(-58vh) rotate(220deg) scale(1.5); } 100% { opacity: 0; transform: translateY(-60vh) rotate(230deg) scale(2.3); } }
+
+/* ---- Arcade hall (claw machine) ---- */
+.ar-far { position: absolute; left: -3%; bottom: 0; width: 106%; height: 78%; opacity: 0.62; }
+.ar-body { fill: #1a2f55; stroke: #4a6a9c; stroke-width: 1.5; } .ar-back { opacity: 0.7; } .ar-back .ar-body { fill: #122443; }
+.ar-marq { opacity: 0.6; } .ar-screen-bg { fill: #050d18; } .ar-screen { opacity: 0.5; } .ar-deck { fill: #0c1c36; } .ar-btn { fill: #f3dfb5; opacity: 0.6; } .ar-kick { fill: #0A1A30; }
+.ar-blink { animation: ar-blink calc(2.4s * var(--k, 1)) ease-in-out infinite; } .ar-blink.b1 { animation-duration: calc(3.3s * var(--k, 1)); animation-delay: calc(-1s * var(--k, 1)); } .ar-blink.b2 { animation-duration: calc(1.7s * var(--k, 1)); animation-delay: calc(-0.6s * var(--k, 1)); }
+.ar-floor { fill: rgba(40, 70, 120, 0.55); } .ar-floor-line { stroke: #8FB8F0; stroke-width: 1.5; opacity: 0.4; } .ar-refl { opacity: 0.16; }
+.ar-sign { position: absolute; left: 3%; top: 12%; width: 20vmin; height: auto; transform-origin: 50% 0; animation: ar-sway calc(5s * var(--k, 1)) ease-in-out infinite alternate; }
+.ar-neon { animation: ar-flicker calc(4.4s * var(--k, 1)) linear infinite; }
+.ar-sign-ring { fill: rgba(10, 26, 48, 0.55); stroke: var(--neon-b); stroke-width: 3; }
+.ar-sign text { font: 900 54px system-ui, sans-serif; letter-spacing: 3px; } .ar-sign-glow { fill: none; stroke: #ff4f8a; stroke-width: 9; stroke-opacity: 0.3; stroke-linejoin: round; } .ar-sign-core { fill: #ffe1ec; stroke: var(--neon-b); stroke-width: 1.5; } .ar-sign-star { fill: var(--neon-a); }
+.rk-scene[data-phase='reveal'] .ar-neon { animation: ar-flash calc(0.5s * var(--k, 1)) linear infinite; }
+.ar-stars i { width: var(--s); height: var(--s); background: #cfe3f7; opacity: 0.2; animation: ar-twk calc(var(--t) * var(--k, 1)) calc(var(--d) * var(--k, 1)) steps(2, jump-none) infinite; }
+.ar-tickets { position: absolute; inset: 0; }
+.ar-tickets i { top: -6vmin; width: calc(var(--s) * 2.4); height: var(--s); border-radius: 0.3vmin; background: linear-gradient(90deg, #f3dfb5 0 82%, #d9788f 82%); opacity: 0; }
+.rk-scene[data-phase='reveal'] .ar-tickets i { animation: ar-tk calc(var(--t) * var(--k, 1)) calc(var(--d) * var(--k, 1)) ease-in both; }
+@keyframes ar-blink { 0%, 100% { opacity: 0.25; } 50% { opacity: 0.95; } }
+@keyframes ar-sway { from { transform: rotate(-1.4deg); } to { transform: rotate(1.4deg); } }
+@keyframes ar-flicker { 0%, 38%, 46%, 100% { opacity: 0.9; } 40% { opacity: 0.35; } 42% { opacity: 1; } 44% { opacity: 0.5; } 70% { opacity: 0.7; } }
+@keyframes ar-flash { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+@keyframes ar-twk { 0% { opacity: 0.15; } 100% { opacity: 1; } }
+@keyframes ar-tk { 0% { opacity: 1; transform: translate(0, 0) rotate(var(--r)); } 25% { transform: translate(3vmin, 28vh) rotate(calc(var(--r) * -1)); } 50% { transform: translate(-3vmin, 56vh) rotate(var(--r)); } 75% { transform: translate(3vmin, 84vh) rotate(calc(var(--r) * -1)); } 100% { opacity: 1; transform: translate(0, 112vh) rotate(var(--r)); } }
+
+/* ---- Lucky-draw booth (scratch card) ---- */
+.bo-glow { left: 50%; top: 46%; width: 90vmin; height: 90vmin; margin: -45vmin 0 0 -45vmin; border-radius: 50%; background: radial-gradient(circle, rgba(255, 226, 140, 0.5), transparent 65%); opacity: 0; transform: scale(0.4); }
+.rk-scene[data-phase='reveal'] .bo-glow { animation: bo-glow calc(1.4s * var(--k, 1)) ease-out both; }
+.bo-far { position: absolute; left: -3%; bottom: 0; width: 106%; height: 46%; opacity: 0.5; }
+.bo-box.k0 rect { fill: var(--p1); } .bo-box.k1 rect { fill: var(--p0); } .bo-box.k2 rect { fill: var(--p4); }
+.bo-box rect.bo-rib, .bo-box path.bo-rib { fill: #fff6dc; } .bo-counter { fill: #6b4a2a; opacity: 0.9; }
+.bo-awning { position: absolute; left: 0; top: 0; width: 100%; height: 17%; }
+.bo-sway { transform-box: view-box; transform-origin: 50% 0; animation: bo-sway calc(6s * var(--k, 1)) ease-in-out infinite alternate; }
+.bo-s0 { fill: #8a3b4b; } .bo-s1 { fill: #e8dcc0; } .bo-trim { fill: #B08D57; } .bo-string { fill: none; stroke: #2a1f14; stroke-width: 1.4; opacity: 0.7; }
+.bo-pen { opacity: 0.9; } .bo-pen.c0 { fill: var(--p0); } .bo-pen.c1 { fill: var(--p1); } .bo-pen.c2 { fill: var(--p2); } .bo-pen.c3 { fill: var(--p3); }
+.bo-shimmer { top: -20%; bottom: -20%; left: -30%; width: 26%; background: linear-gradient(90deg, transparent, rgba(220, 232, 250, 0.22), transparent); transform: skewX(-20deg); animation: bo-shim calc(6.5s * var(--k, 1)) ease-in-out infinite; }
+.bo-fall { position: absolute; inset: 0; }
+.bo-bit { position: absolute; top: -6vmin; width: var(--s); height: var(--s); opacity: 0; animation: bo-fall calc(var(--t) * var(--k, 1)) calc(var(--d) * var(--k, 1)) linear infinite; }
+.bo-bit svg { width: 100%; height: 100%; display: block; }
+.bo-bit.coin { border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff3c4, #d9b25a 60%, #8c6b3e); box-shadow: inset 0 0 0 0.2vmin rgba(111, 84, 48, 0.8); }
+.bo-clv { fill: #5aa57a; } .bo-stem { fill: none; stroke: #5aa57a; stroke-width: 1.6; stroke-linecap: round; } .bo-star { fill: #F3DFB5; }
+.bo-strips i { bottom: -30vmin; width: 2.6vmin; height: 16vmin; background: repeating-linear-gradient(#f3dfb5 0 1.4vmin, #d9c99d 1.4vmin 1.7vmin); opacity: 0.45; animation: bo-strip calc(var(--t) * var(--k, 1)) calc(var(--d) * var(--k, 1)) linear infinite; }
+.bo-flakes { position: absolute; left: 50%; top: 46%; width: 0; height: 0; }
+.bo-flakes i { width: 1.4vmin; height: 0.9vmin; margin: -0.45vmin; background: linear-gradient(135deg, #fff, #a9bbd1 60%, #7f97b4); opacity: 0; }
+.rk-scene[data-phase='reveal'] .bo-flakes i { animation: bo-flake calc(1.7s * var(--k, 1)) calc(var(--d) * var(--k, 1)) ease-out both; }
+@keyframes bo-sway { from { transform: skewX(-0.8deg); } to { transform: skewX(0.8deg); } }
+@keyframes bo-shim { 0%, 50% { transform: skewX(-20deg) translateX(0); opacity: 0; } 58% { opacity: 1; } 100% { transform: skewX(-20deg) translateX(560%); opacity: 0; } }
+@keyframes bo-fall { 0% { opacity: 0; transform: translate(0, 0) rotate(0); } 8% { opacity: 0.85; } 25% { transform: translate(var(--sw), 28vh) rotate(90deg); } 50% { transform: translate(calc(var(--sw) * -1), 56vh) rotate(180deg); } 75% { transform: translate(var(--sw), 84vh) rotate(270deg); } 92% { opacity: 0.85; } 100% { opacity: 0; transform: translate(0, 112vh) rotate(360deg); } }
+@keyframes bo-strip { from { transform: translateY(0) rotate(var(--r)); } to { transform: translateY(-140vh) rotate(calc(var(--r) * -1)); } }
+@keyframes bo-glow { from { opacity: 0; transform: scale(0.4); } to { opacity: 0.9; transform: scale(1); } }
+@keyframes bo-flake { 0% { opacity: 1; transform: translate(0, 0) rotate(var(--r)) scale(var(--s)); } 55% { opacity: 1; transform: translate(var(--dx), var(--dy)) rotate(calc(var(--r) + 200deg)) scale(var(--s)); } 100% { opacity: 0; transform: translate(var(--dx), calc(var(--dy) + 30vmin)) rotate(calc(var(--r) + 420deg)) scale(var(--s)); } }
+
+.rk-scene[data-scene='gacha'][data-place]::after, .rk-scene[data-scene='scratch'][data-place]::after { background: radial-gradient(ellipse at 50% 46%, rgba(10, 26, 48, 0.12), rgba(10, 26, 48, 0.6) 82%); }
+@media (prefers-reduced-motion: reduce) {
+  .to-far, .to-lights, .to-bulb, .to-roll, .to-sparks i, .ar-blink, .ar-sign, .ar-neon, .ar-stars i, .bo-sway, .bo-shimmer, .bo-bit, .bo-strips i { animation: none; }
+  .to-roll, .to-sparks, .to-rings, .to-pops, .bo-shimmer, .bo-bit, .bo-flakes, .bo-glow, .ar-tickets { display: none; } .ar-screen { opacity: 0.6; }
+}

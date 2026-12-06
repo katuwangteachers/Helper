@@ -1,0 +1,38 @@
+/* Place behind the Balloon pop skin (plan "skins", S5: carnival fair at dusk). Only transform and opacity move; shapes are drawn. */
+.fr-sky { position: absolute; inset: 0; background: linear-gradient(180deg, #1a2150 0%, #4a3a7a 42%, #c0587a 78%, #e8a070 100%); }
+.fr-moon { left: 78%; top: 9%; width: 6vmin; height: 6vmin; border-radius: 50%; background: radial-gradient(circle at 38% 36%, #fff8dc, #f0d890 70%); box-shadow: 0 0 5vmin 1vmin rgba(255, 235, 170, 0.35); }
+.fr-clouds { position: absolute; inset: 0; }
+.fr-clouds b { position: absolute; left: -30%; width: 26vmin; height: 7vmin; border-radius: 7vmin; background: rgba(255, 220, 230, 0.28); box-shadow: 6vmin -2.6vmin 0 0.4vmin rgba(255, 220, 230, 0.24), -5vmin -1.4vmin 0 -0.4vmin rgba(255, 220, 230, 0.2); transform: translateX(0) scale(var(--s)); animation: fr-cloud calc(var(--t) * var(--k, 1)) calc(var(--d) * var(--k, 1)) linear infinite; }
+.fr-wheel { position: absolute; left: 4%; bottom: 8%; width: 30vmin; height: 37.5vmin; }
+.fr-wheel svg { width: 100%; height: 100%; overflow: visible; }
+.fr-turn { transform-box: view-box; transform-origin: 60px 70px; animation: fr-spin calc(70s * var(--k, 1)) linear infinite; }
+.fr-cab { transform-box: fill-box; transform-origin: 50% 0; animation: fr-spin-back calc(70s * var(--k, 1)) linear infinite; }
+.fr-wheel-glow { left: 10%; top: 4%; width: 80%; height: 64%; border-radius: 50%; background: radial-gradient(circle, rgba(255, 220, 140, 0.2), transparent 70%); animation: fr-glow calc(3.2s * var(--k, 1)) ease-in-out infinite alternate; }
+.fr-tent { position: absolute; bottom: 7%; height: 20%; opacity: 0.9; }
+.fr-far { position: absolute; inset: 0; }
+.fr-far b { position: absolute; bottom: -8%; width: var(--s); height: calc(var(--s) * 1.25); border-radius: 50% 50% 48% 48%; background: radial-gradient(circle at 36% 30%, rgba(255, 255, 255, 0.7), var(--c) 38%); opacity: 0.55; animation: fr-rise calc(var(--t) * var(--k, 1)) calc(var(--d) * var(--k, 1)) linear infinite; }
+.fr-bunting { position: absolute; left: 0; right: 0; top: 0; height: 14%; transform-origin: 50% 0; animation: fr-sway calc(6s * var(--k, 1)) ease-in-out infinite alternate; }
+.fr-bunting svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.fr-flag { position: absolute; width: 2.6vmin; height: 3.4vmin; transform-origin: 50% 0; background: var(--c); clip-path: polygon(0 0, 100% 0, 50% 100%); animation: fr-flap calc(2.4s * var(--k, 1)) calc(var(--d) * var(--k, 1)) ease-in-out infinite alternate; }
+.fr-bulb { position: absolute; width: 1.3vmin; height: 1.3vmin; border-radius: 50%; background: var(--c); box-shadow: 0 0 1.6vmin 0.5vmin var(--c); animation: fr-blink calc(1.6s * var(--k, 1)) calc(var(--d) * var(--k, 1)) ease-in-out infinite alternate; }
+.fr-ground { left: -5%; right: -5%; bottom: 0; height: 9%; background: linear-gradient(rgba(30, 24, 56, 0.2), #0d1228 70%); }
+.fr-conf { position: absolute; inset: 0; }
+.fr-conf b { position: absolute; bottom: 0; width: 1vmin; height: 1.8vmin; background: var(--c); opacity: 0; }
+.rk-scene[data-phase='reveal'] .fr-conf b { animation: fr-shoot calc(var(--t) * var(--k, 1)) calc(var(--d) * var(--k, 1)) ease-out both; }
+.rk-scene[data-phase='reveal'] .fr-bunting { animation: fr-shake calc(0.22s * var(--k, 1)) ease-in-out 8 alternate; }
+.rk-scene[data-phase='reveal'] .fr-bulb { animation-duration: calc(0.35s * var(--k, 1)); }
+@keyframes fr-cloud { from { transform: translateX(0) scale(var(--s)); } to { transform: translateX(190vmax) scale(var(--s)); } }
+@keyframes fr-spin { to { transform: rotate(360deg); } }
+@keyframes fr-spin-back { to { transform: rotate(-360deg); } }
+@keyframes fr-glow { from { opacity: 0.5; } to { opacity: 1; } }
+@keyframes fr-rise { from { transform: translateY(0); } to { transform: translateY(-115vh) translateX(4vmin); } }
+@keyframes fr-sway { from { transform: rotate(-0.5deg); } to { transform: rotate(0.5deg); } }
+@keyframes fr-flap { from { transform: rotate(-7deg); } to { transform: rotate(7deg); } }
+@keyframes fr-blink { from { opacity: 0.45; } to { opacity: 1; } }
+@keyframes fr-shake { from { transform: rotate(-1.4deg); } to { transform: rotate(1.4deg); } }
+@keyframes fr-shoot { 0% { opacity: 1; transform: translate(0, 0) rotate(0); } 55% { opacity: 1; transform: translate(calc(var(--a) * 1.1), -62vh) rotate(260deg); } 100% { opacity: 0; transform: translate(calc(var(--a) * 2), -10vh) rotate(560deg); } }
+@media (prefers-reduced-motion: reduce) {
+  .fr-clouds b, .fr-far b, .fr-turn, .fr-cab, .fr-bunting, .fr-flag, .fr-bulb, .fr-wheel-glow { animation: none; }
+  .fr-far b { transform: translateY(-40vh); }
+  .rk-scene[data-phase='reveal'] .fr-conf b, .rk-scene[data-phase='reveal'] .fr-bunting { animation: none; }
+}

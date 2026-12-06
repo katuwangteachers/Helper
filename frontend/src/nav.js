@@ -34,6 +34,10 @@ export const PAGES = {
   attendance: { label: 'Attendance', title: 'Attendance record', subtitle: 'Daily attendance of a class, month by month (SF2).', icon: 'calendar',
                 hint: 'The attendance record: absent and late marks, and no-class days, go here.' },
 
+  // Random Picker: one tool, two pages in the side panel (plan "picker"): Pick One and Make Groups. Both open the same PickerPage; the page id says which one.
+  picker: { label: 'Pick One', title: 'Pick one', subtitle: 'Pick one item at random from a list.', icon: 'user' },
+  'picker-groups': { label: 'Make Groups', title: 'Make groups', subtitle: 'Split a list into groups at random.', icon: 'group' },
+
   // Database: the data the app keeps on this device.
   account: { label: 'Account', title: 'Account', subtitle: 'Your sign-in: username, password and recovery code.', icon: 'user' },
   license: { label: 'License', title: 'License', subtitle: 'Who your Katuwang license is for, and when it ends.', icon: 'key' },
@@ -64,6 +68,14 @@ export const TOOLS = [
     icon: 'consolidator',
     steps: ['consolidate-results'],
     noStepBar: true, // each link is its own consolidator, not a step after the other
+  },
+  {
+    id: 'picker',
+    name: 'Random Picker',
+    description: 'Pick one item at random from any list, or split a list into groups.',
+    icon: 'picker',
+    steps: ['picker', 'picker-groups'],
+    noStepBar: true, // two separate links, not steps one after the other
   },
 ]
 

@@ -42,6 +42,12 @@ class VersionTests(unittest.TestCase):
         bad = commit.forbidden(["tools/keygen/private/signing.key", "x/y.pem", ".env", "data/app.db", "backend/app/ok.py", "src/App.jsx", "a\\private\\k.txt"])
         self.assertEqual(bad, ["tools/keygen/private/signing.key", "x/y.pem", ".env", "data/app.db", "a\\private\\k.txt"])
 
+    def test_git_failure_without_captured_output_is_reported_cleanly(self):
+        failed = subprocess.CompletedProcess(["git", "push"], 128)
+        with mock.patch.object(commit.subprocess, "run", return_value=failed):
+            with self.assertRaisesRegex(RuntimeError, "exit code 128"):
+                commit.git("push", capture=False)
+
     def test_commit_configures_origin_and_pushes_when_missing(self):
         with tempfile.TemporaryDirectory() as d:
             root = Path(d) / "work"
@@ -56,13 +62,23 @@ class VersionTests(unittest.TestCase):
             subprocess.run(["git", "config", "user.email", "test@example.com"], cwd=root, check=True)
             subprocess.run(["git", "add", "-A"], cwd=root, check=True)
             subprocess.run(["git", "commit", "-m", "initial"], cwd=root, check=True, capture_output=True)
+            subprocess.run(["git", "tag", "-a", "v0.0.9", "-m", "old tag"], cwd=root, check=True)
             subprocess.run(["git", "init", "--bare", str(remote)], check=True, capture_output=True)
             (root / "change.txt").write_text("updated", encoding="utf-8")
+            version_file.write_text('__version__ = "0.1.1"\n', encoding="utf-8")
 
             with mock.patch.object(commit, "ROOT", root), \
                     mock.patch.object(commit, "VERSION_FILE", version_file), \
-                    mock.patch("builtins.input", return_value=str(remote)):
+                    mock.patch("builtins.input", return_value=str(remote)), \
+                    mock.patch.object(commit, "ensure_github_cli") as ensure_github_cli, \
+                    mock.patch.object(commit, "create_github_release") as create_github_release:
                 self.assertEqual(commit.main(["Update test file"]), 0)
+                ensure_github_cli.assert_called_once_with()
+                create_github_release.assert_called_once_with("v0.1.1", "Update test file")
+                (root / "change.txt").write_text("updated again", encoding="utf-8")
+                self.assertEqual(commit.main(["Another change"]), 0)
+                ensure_github_cli.assert_called_once_with()
+                create_github_release.assert_called_once_with("v0.1.1", "Update test file")
 
             configured = subprocess.run(
                 ["git", "remote", "get-url", "origin"],
@@ -80,3 +96,5 @@ class VersionTests(unittest.TestCase):
             ).stdout
             self.assertIn("refs/heads/", refs)
             self.assertIn("refs/tags/v0.1.1", refs)
+            self.assertNotIn("refs/tags/v0.0.9", refs)
+            self.assertEqual(commit.read_version(version_file.read_text(encoding="utf-8")), (0, 1, 1))

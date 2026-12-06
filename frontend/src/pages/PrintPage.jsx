@@ -13,6 +13,7 @@ import { testName, totalItems, keyStatus, setCountOf, setLettersOf } from '../li
 import { sheetPdf, sheetDocx, prepareImages, saveBytes, MIME } from '../lib/exportSheet.js'
 import { getCurrentTest, setCurrentTest } from '../lib/currentTest.js'
 import { useFlow } from '../lib/flow.js'
+import { useTier } from '../components/TierContext.jsx'
 import { testStem, testLabel, fileOf } from '../lib/fileNames.js'
 import {
   PAPERS, ARRANGEMENTS, BUBBLE_SIZES, bubbleDiameter, DEFAULT_PRINT, DEFAULT_INSTRUCTIONS, MAX_COPIES, cleanPrint, pageGeometry, buildSheet, buildBatch, chunkPages, clampCopies, printError,
@@ -24,6 +25,7 @@ import Modal from '../components/Modal.jsx'
 // Print: pick a test and a paper size (A4 is the default), see the sheet, print the learner sheets or the key sheet.
 export default function PrintPage({ school, schoolDone, onGo }) {
   const tr = useT()
+  const licensee = useTier().st?.licensee?.name || ''
   const fmt = (k, o) => Object.entries(o).reduce((a, [x, v]) => a.split('{' + x + '}').join(String(v)), tr(k))
   const pl = (n, one, many) => tr(n === 1 ? one : many)
   const year = school.schoolYear
@@ -97,16 +99,16 @@ export default function PrintPage({ school, schoolDone, onGo }) {
 
   // The preview shows the first learner who gets a sheet (name and QR printed), or the blank sheet.
   const previewWho = showMode === 'learner' && people && people[0] ? { id: people[0].id, name: learnerName(people[0]) } : null
-  const layout = useMemo(() => (err ? null : buildSheet({ school, test, cls, opts, mode: showMode, learner: previewWho, set: shownSet })), [err, school, test, cls, opts, showMode, previewWho?.id, shownSet])
+  const layout = useMemo(() => (err ? null : buildSheet({ school, test, cls, opts, mode: showMode, learner: previewWho, set: shownSet, licensee })), [err, school, test, cls, opts, showMode, previewWho?.id, shownSet, licensee])
   // With 2 or 4 sheets to a page, the preview page shows the first learners who get a sheet (a different learner on each), as they will print.
   const upIds = showMode === 'learner' && people ? people.slice(0, geo.perPage).map((l) => l.id).join(',') : ''
   const previewBatch = useMemo(() => {
     if (err || geo.perPage <= 1) return null
     const who = showMode === 'learner' && people ? people.slice(0, geo.perPage) : null
-    return buildBatch({ school, test, cls, opts, mode: showMode, copies: geo.perPage, people: who, extra: who ? Math.max(0, geo.perPage - who.length) : 0, letters: [shownSet] })
-  }, [err, school, test, cls, opts, showMode, upIds, shownSet, geo.perPage]) // eslint-disable-line react-hooks/exhaustive-deps
+    return buildBatch({ school, test, cls, opts, mode: showMode, copies: geo.perPage, people: who, extra: who ? Math.max(0, geo.perPage - who.length) : 0, letters: [shownSet], licensee })
+  }, [err, school, test, cls, opts, showMode, upIds, shownSet, geo.perPage, licensee]) // eslint-disable-line react-hooks/exhaustive-deps
   const pagePreview = previewBatch ? chunkPages(previewBatch.seq, geo.perPage)[0] : null
-  const printBatch = useMemo(() => (job && !err ? buildBatch({ school, test, cls, opts, mode: job.mode, copies: job.copies, people: job.people, extra: job.extra, letters: job.letters }) : null), [job, err, school, test, cls, opts])
+  const printBatch = useMemo(() => (job && !err ? buildBatch({ school, test, cls, opts, mode: job.mode, copies: job.copies, people: job.people, extra: job.extra, letters: job.letters, licensee }) : null), [job, err, school, test, cls, opts, licensee])
 
   // Show the print pages, open the print dialog, then remove them.
   useEffect(() => {
@@ -124,7 +126,7 @@ export default function PrintPage({ school, schoolDone, onGo }) {
       await new Promise((r) => setTimeout(r, 30)) // let the "Making the file" note show first
       const mode = what === 'key' && hasKey ? 'key' : 'learner'
       // Blank: one page (the sheet once, or filled with 2 or 4 sheets for cutting). Learner sheets: one sheet for each learner.
-      const batch = buildBatch({ school, test, cls, opts, mode, copies: Math.max(geo.perPage, letters.length), people: mode === 'learner' ? people : null, extra: mode === 'learner' && prefill ? extra : 0, letters })
+      const batch = buildBatch({ school, test, cls, opts, mode, copies: Math.max(geo.perPage, letters.length), people: mode === 'learner' ? people : null, extra: mode === 'learner' && prefill ? extra : 0, letters, licensee })
       const lay = batch.layout
       const groups = chunkPages(batch.seq, geo.perPage)
       const images = await prepareImages(lay)

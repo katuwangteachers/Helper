@@ -1,16 +1,21 @@
 """The license of this installation, and what an expired one may do (plan "license" S3 + S4).
 
+devlock S4: the trial and the Free sheet counter are also kept in a marker file outside the data folder, keyed to the Machine ID (device_marker.py);
+sync_marker() rebuilds what app.db lost from it, so deleting, replacing or restoring app.db does not give a second free week or a fresh sheet count.
+
 Stored in app.db, table `setting`, under two keys that are NOT in appdata.SETTING_KEYS: "license" (the code the teacher pasted) and
 "licenseClock" (the latest day this PC has shown). Because they are not in that list, the settings routes refuse them and a backup
 restore neither reads nor rewrites them, so restoring an old backup cannot bring back an older license or an earlier "last seen" day.
 
   GET  /api/license            where the license stands (never returns the code itself)
   POST /api/license/activate   {"code": "KTW1-..."}  checked offline by license_check; a later expiry replaces the stored one
+  GET/POST /api/license/release   devlock S5: save the release file on the old computer; take its usage counters in on the new one (grants nothing)
   POST /api/license/trial      start the one-time 7-day Premium trial (stored under the key "trial", also outside settings and backups)
   GET  /api/license/price      total payment for the school-year periods the buyer will use
 
 States: none (no code), active, grace (ended, still fully usable for GRACE_DAYS), expired, invalid (the stored code no longer passes,
-for example it was made for another build). T1 (decision F1): none / expired / invalid now mean the FREE tier (see tiers.py), never read-only; nothing is deleted.
+for example it was made for another build, or, plan "devlock", it names other computers: problem "wrong_device").
+  GET/PUT /api/license/request   the license request card: Machine ID of this PC, saved Name and Email (key "licenseRequest", outside backups) T1 (decision F1): none / expired / invalid now mean the FREE tier (see tiers.py), never read-only; nothing is deleted.
 
 Clock guard: the latest day ever seen is kept and never moves back. The license is judged on max(today, that day), so setting the PC
 clock back gains nothing. A PC date more than CLOCK_TOLERANCE_DAYS behind it is reported as `clockBack`.
@@ -18,13 +23,17 @@ clock back gains nothing. A PC date more than CLOCK_TOLERANCE_DAYS behind it is 
 ENFORCE is True in the source since S8b/S8c (the real public key is in license_check). Tests choose their own with app.config["LICENSE_ENFORCE"].
 """
 import json
+import os
 import re
 from datetime import date
 from functools import lru_cache
 
 from flask import Blueprint, current_app, jsonify, request
 
+from . import device_marker
 from . import license_check as lc
+from . import machine_id
+from . import revocation, revocation_net
 from . import tiers
 from .appdb import get_app_db
 from .auth import error, get_setting, iso, json_body, now
@@ -33,7 +42,12 @@ from .years import YearError, open_year
 license_api = Blueprint("license_api", __name__, url_prefix="/api/license")
 
 ENFORCE = True
+ALLOW_UNBOUND = False  # devlock D4 (decided): a code without "dev" (made before devlock) is refused; nothing was sold yet. Tests: app.config["LICENSE_ALLOW_UNBOUND"]
+REQUEST_KEY = "licenseRequest"  # devlock S1: the name and email typed on the request card; outside SETTING_KEYS and the backup lists, like the clock
+EMAIL_PATTERN = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
+MAX_NAME, MAX_EMAIL = 120, 200
 LICENSE_KEY, CLOCK_KEY, TRIAL_KEY, SHEETS_KEY = "license", "licenseClock", "trial", "sheetCount"
+REVOKED_KEY = "licenseRevoked"  # devlock S8: the last signed revoked.json text and the day it was fetched; outside SETTING_KEYS and the backup lists, like the clock
 CLOCK_TOLERANCE_DAYS = 1
 MAX_CODE_CHARS = 3000
 
@@ -45,6 +59,77 @@ def enforced():
 
 def _key_hex():
     return current_app.config.get("LICENSE_PUBLIC_KEY") or ""  # empty = the key built into license_check
+
+
+def this_machine():
+    """This PC's Machine ID, or None when it cannot be read. Worked out from the PC, never from the database."""
+    return machine_id.current(current_app.config)
+
+
+def device_problem(info):
+    """None when the code may run on this PC, else a fixed word: "wrong_device" (the code names other computers, or this one cannot be identified)
+    or "unbound_code" (no "dev" and ALLOW_UNBOUND is off)."""
+    dev = info.get("dev")
+    if not dev:
+        return None if current_app.config.get("LICENSE_ALLOW_UNBOUND", ALLOW_UNBOUND) else "unbound_code"
+    mine = this_machine()
+    return None if mine and mine in dev else "wrong_device"
+
+
+DEVICE_TEXT = {
+    "wrong_device": "This code was issued for a different computer. Send this computer's Machine ID to your seller to get a code for it.",
+    "unbound_code": "This code is from an older version of Katuwang and is not tied to a computer. Ask your seller for a new code.",
+    "moved": "This license was moved to another computer.",
+}
+
+
+@lru_cache(maxsize=4)
+def _read_revoked(text, key_hex):
+    try:
+        return revocation.read(text, bytes.fromhex(key_hex) if key_hex else None)
+    except revocation.RevocationError:
+        return None
+
+
+def _revoked_list(db):
+    """The stored revoked.json, checked again with the public key every time (an edited or damaged copy is simply not used), or None."""
+    record = get_setting(db, REVOKED_KEY, None)
+    if not isinstance(record, dict) or not isinstance(record.get("text"), str):
+        return None
+    return _read_revoked(record["text"], _key_hex())
+
+
+def check_revocation(db, today=None):
+    """Fetch revoked.json at most once a day and keep it when it is genuine and not older than the one we hold. Returns "skipped", "offline", "refused",
+    "same" or "updated". Never raises: an offline or unreachable repo changes nothing. Tests set app.config["LICENSE_REVOKED_FETCH"]."""
+    today = today or real_today()
+    record = get_setting(db, REVOKED_KEY, None)
+    record = record if isinstance(record, dict) else {}
+    if record.get("checkedOn") == today.isoformat():
+        return "skipped"
+    fetch = current_app.config.get("LICENSE_REVOKED_FETCH")
+    if fetch is None:
+        if os.environ.get("KATUWANG_UPDATE", "").strip().lower() == "off" or not revocation_net.configured():  # the offline switch of a school that must stay offline
+            return "skipped"
+        fetch = revocation_net.fetch_text
+    try:
+        text = fetch()
+    except revocation_net.NotPublished:
+        text = None
+    except Exception:  # noqa: BLE001 - any trouble is silence
+        return "offline"
+    if text is None:  # nothing published yet: nothing revoked; remember the day only
+        _put(db, REVOKED_KEY, {**record, "checkedOn": today.isoformat()})
+        return "same"
+    new = _read_revoked(text, _key_hex())
+    if new is None:
+        return "refused"
+    old = _revoked_list(db)
+    if old is not None and new["updated"] < old["updated"]:
+        return "refused"  # an older list would give back what a newer one took away
+    changed = old is None or new != old
+    _put(db, REVOKED_KEY, {"text": text, "checkedOn": today.isoformat()})
+    return "updated" if changed else "same"
 
 
 def real_today():
@@ -91,10 +176,38 @@ def _stored_info(db):
     return (dict(info) if info else None), bad
 
 
+def sync_marker(db):
+    """devlock S4 (D6): make app.db and this PC's device marker (device_marker.py) agree, in both directions. What app.db lost (deleted, replaced, an old
+    backup copy put back) is rebuilt from the marker; what the marker lacks is written to it. The trial can only be used up (the earlier start wins) and a
+    counted sheet stays counted (union). Fails soft: with no marker folder or no readable Machine ID nothing happens."""
+    mine = this_machine()
+    path = device_marker.path_for(current_app.config, mine)
+    if path is None:
+        return
+    marker = device_marker.read(path, mine)
+    held_trial, held_sheets = (marker["trial"], marker["sheets"]) if marker else (None, {})
+    record = get_setting(db, SHEETS_KEY, None)
+    trial_db = device_marker.clean_trial(get_setting(db, TRIAL_KEY, None))
+    sheets_db = device_marker.clean_sheets(record)
+    trial = device_marker.earlier_trial(trial_db, held_trial)
+    sheets = device_marker.merge_sheets(sheets_db, held_sheets)
+    if trial != trial_db:
+        _put(db, TRIAL_KEY, trial)
+    if sheets != sheets_db:
+        _put(db, SHEETS_KEY, {**(record if isinstance(record, dict) else {}), **sheets})
+    if (trial, sheets) != (held_trial, held_sheets) and (marker or trial or any(sheets.values())):
+        device_marker.write(path, mine, trial, sheets)
+
+
 def status(db):
     today = real_today()
     effective = tick(db, today)
+    sync_marker(db)  # devlock S4: before the trial is judged
     info, bad = _stored_info(db)
+    if info is not None and (why := device_problem(info)):
+        info, bad = None, (why, DEVICE_TEXT[why])  # devlock: a genuine code on the wrong PC is "invalid" = Free; nothing is deleted
+    if info is not None and revocation.is_revoked(_revoked_list(db), info.get("id"), this_machine()):
+        info, bad = None, ("moved", DEVICE_TEXT["moved"])  # devlock S8: the seller moved this code to another computer; Free, nothing is deleted
     if info is not None:
         state, left = lc.state(info, effective)
     else:
@@ -113,6 +226,7 @@ def status(db):
         "daysLeft": left,
         "licensee": info,
         "problem": bad[0] if bad else "",
+        "machineId": this_machine() or "",  # devlock: shown on the License page; not secret, never the raw GUID
         "readOnly": False,  # T1: no code / expired means Free now, never read-only (the field stays so the older screens keep working)
         "graceDays": lc.GRACE_DAYS,
         "today": effective.isoformat(),
@@ -136,6 +250,16 @@ def get_license():
     return jsonify(st)
 
 
+@license_api.post("/revocation")
+def post_revocation():
+    """The screens call this in the background when Katuwang opens. At most one fetch a day; the answer says whether the standing changed."""
+    db = get_app_db()
+    before = status(db)["problem"]
+    result = check_revocation(db)
+    db.commit()
+    return jsonify({"result": result, "changed": status(db)["problem"] != before})
+
+
 @license_api.post("/activate")
 def activate():
     db = get_app_db()
@@ -146,6 +270,8 @@ def activate():
     info, bad = _read_cached(code, _key_hex())
     if bad:
         return error(bad[0], bad[1], 400)
+    if (why := device_problem(info)):
+        return error(why, DEVICE_TEXT[why], 400)
     effective = tick(db, real_today())
     if lc.state(info, effective)[0] == "expired":
         if (effective - real_today()).days > CLOCK_TOLERANCE_DAYS:
@@ -154,10 +280,100 @@ def activate():
                          f"If the clock was set forward by mistake, Katuwang cannot go back. Ask for a code that ends after {effective.isoformat()}.", 409)
         return error("already_ended", f"This license ended on {info['expires']}. Ask for a new one.", 409)
     current, _ = _stored_info(db)
+    if current and device_problem(current):
+        current = None  # devlock S5: a code stored for another computer (or an unbound one) is not this PC's license; a transfer code has the same end date and must replace it
     if current and current["id"] != info["id"] and info["expires"] <= current["expires"]:
         return error("not_newer", f"This code ends on {info['expires']}, but your current license already runs until {current['expires']}.", 409)
     _put(db, LICENSE_KEY, {"code": code, "activatedAt": iso(now())})
     return jsonify(status(db))
+
+
+# ---------------------------------------------------------------- the license request card (devlock S1)
+def _app_version():
+    try:
+        from . import update_state
+        return update_state.running(update_state.stage_folder()) or ""
+    except Exception:  # the version is a convenience line in the request; never let it break the card
+        return ""
+
+
+def _saved_request(db):
+    record = get_setting(db, REQUEST_KEY, None)
+    record = record if isinstance(record, dict) else {}
+    return {k: v for k in ("name", "email") if isinstance(v := record.get(k), str)}
+
+
+@license_api.get("/request")
+def get_request():
+    """What the request card needs: this PC's Machine ID (found by the app), the saved Name and Email (the Name starts as the School profile name),
+    and the app version. The card builds the text to copy from these."""
+    db = get_app_db()
+    saved = _saved_request(db)
+    name = saved.get("name")
+    if name is None:
+        row = db.execute("SELECT school_name FROM school WHERE id = 1").fetchone()
+        name = (row[0] or "").strip() if row else ""
+    mine = this_machine()
+    return jsonify(machineId=mine or "", machineIdFound=bool(mine), name=name, email=saved.get("email", ""), appVersion=_app_version())
+
+
+@license_api.put("/request")
+def put_request():
+    """Remember the Name and Email for next time (kept on this PC only). Either may be empty while the person is still typing."""
+    body = json_body()
+    name, email = body.get("name", ""), body.get("email", "")
+    if not isinstance(name, str) or not isinstance(email, str):
+        return error("invalid", "Name and email must be text.", 400)
+    name, email = " ".join(name.split()), email.strip()
+    if len(name) > MAX_NAME:
+        return error("invalid", f"The name can have up to {MAX_NAME} letters.", 400)
+    if len(email) > MAX_EMAIL or (email and not EMAIL_PATTERN.match(email)):
+        return error("invalid", "That does not look like an email address.", 400)
+    _put(get_app_db(), REQUEST_KEY, {"name": name, "email": email})
+    return jsonify(name=name, email=email)
+
+
+# ---------------------------------------------------------------- the release file (devlock S5, 4.4)
+RELEASE_KIND = "katuwang-release"
+MAX_RELEASE_BYTES = 2_000_000
+
+
+@license_api.get("/release")
+def get_release():
+    """The release file of the OLD computer: which license it holds, this Machine ID, and the usage counters (trial day, counted Free sheets).
+    Proof and convenience only: it grants nothing, and the seller (KatuwangKeys) decides about the move. Works also when the saved code is for another
+    computer or has ended; without any saved code it still carries the counters."""
+    db = get_app_db()
+    st = status(db)
+    record = get_setting(db, LICENSE_KEY, None)
+    info, _ = _stored_info(db)
+    return jsonify({
+        "kind": RELEASE_KIND, "v": 1, "exportedOn": real_today().isoformat(), "appVersion": _app_version(),
+        "machineId": this_machine() or "",
+        "license": {"id": info["id"], "name": info["name"], "expires": info["expires"], "dev": info.get("dev") or []} if info and isinstance(record, dict) else None,
+        "usage": {"trial": device_marker.clean_trial(get_setting(db, TRIAL_KEY, None)), "sheets": device_marker.clean_sheets(get_setting(db, SHEETS_KEY, None))},
+        "state": st["state"],
+    })
+
+
+@license_api.post("/release")
+def load_release():
+    """The NEW computer takes in the usage counters of a release file, so the move does not give back a trial or a fresh Free sheet count.
+    It can only add to what was used (earlier trial day wins, counted sheets are united), so a wrong or forged file can never open anything."""
+    db = get_app_db()
+    data = json_body()
+    if data.get("kind") != RELEASE_KIND or not isinstance(data.get("usage"), dict) or len(json.dumps(data)) > MAX_RELEASE_BYTES:
+        return error("bad_release", "This is not a Katuwang release file. Choose the file you saved on the old computer.", 400)
+    usage = data["usage"]
+    trial = device_marker.earlier_trial(device_marker.clean_trial(get_setting(db, TRIAL_KEY, None)), device_marker.clean_trial(usage.get("trial")))
+    record = get_setting(db, SHEETS_KEY, None)
+    sheets = device_marker.merge_sheets(device_marker.clean_sheets(record), device_marker.clean_sheets(usage.get("sheets")))
+    if trial:
+        _put(db, TRIAL_KEY, trial)
+    if sheets:
+        _put(db, SHEETS_KEY, {**(record if isinstance(record, dict) else {}), **sheets})
+    sync_marker(db)  # also remembered outside app.db (S4)
+    return jsonify(loaded=True, trial=bool(trial), sheets=sum(len(v) for v in sheets.values()), status=status(db))
 
 
 # ---------------------------------------------------------------- Free / Premium (T1)
@@ -171,7 +387,7 @@ def start_trial():
     if st["state"] in ("active", "grace"):
         return error("already_premium", "This copy already has a Premium license.", 409)
     _put(db, TRIAL_KEY, {"startedOn": tick(db, real_today()).isoformat()})
-    return jsonify(status(db)), 201
+    return jsonify(status(db)), 201  # status() also writes the device marker (S4)
 
 
 @license_api.get("/price")
@@ -252,6 +468,7 @@ def record_sheet(db, label, term, key):
     if key not in keys:
         record[_bucket(label, term)] = keys + [key]
         _put(db, SHEETS_KEY, record)
+        sync_marker(db)  # devlock S4: the counted sheet is also kept outside app.db
 
 
 def usage(db):

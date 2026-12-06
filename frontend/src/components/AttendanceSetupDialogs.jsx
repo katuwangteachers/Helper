@@ -1,8 +1,9 @@
 import { useState } from 'react'
 import Modal from './Modal.jsx'
+import Combobox from './Combobox.jsx'
 import { useT } from './LangContext.jsx'
 import { MONTH_NAMES, schoolYearMonths } from '../lib/attendance.js'
-import { KINDS, KIND_NAMES, dateOf, dayCount, setupError, splitDate } from '../lib/attendanceSetup.js'
+import { KINDS, KIND_NAMES, REASON_OPTIONS, dateOf, dayCount, setupError, splitDate } from '../lib/attendanceSetup.js'
 import './attendanceSetupDialogs.css'
 
 // A month and a day, no year: the year follows from the school year (June to March). value / onChange use 'YYYY-MM-DD' ('' = not set).
@@ -71,9 +72,16 @@ export function LearnerStatusDialog({ name, year, initial, onSave, onClose }) {
       {kind && (
         <>
           <MonthDay label={tr('Date')} value={date} months={months} onChange={setDate} />
-          <label className="field"><span className="field-label">{tr('Reason')}</span>
-            <input type="text" maxLength={200} value={reason} onChange={(e) => setReason(e.target.value)} />
-          </label>
+          {kind === 'drop' ? (
+            <div className="field asd-reason"><label className="field-label" htmlFor="asd-reason">{tr('Reason')}</label>
+              <Combobox id="asd-reason" value={reason} options={REASON_OPTIONS} allowFree limit={60} placeholder={tr('Choose a reason or type your own')}
+                onPick={(o) => setReason(o.label)} onText={setReason} onClear={() => setReason('')} />
+            </div>
+          ) : (
+            <label className="field"><span className="field-label">{tr('Reason')}</span>
+              <input type="text" maxLength={200} value={reason} onChange={(e) => setReason(e.target.value)} />
+            </label>
+          )}
           <p className="muted">{tr(kind === 'in' ? 'Days before this date do not count for this learner.' : 'From this date on, days do not count for this learner.')}</p>
         </>
       )}

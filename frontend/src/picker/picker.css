@@ -1,0 +1,69 @@
+/* Random Picker page (plan "picker", S6). App tokens only. */
+.picker-bar { display: flex; flex-wrap: wrap; gap: 8px 10px; align-items: flex-end; margin-bottom: 8px; }
+.picker-list { display: flex; flex-direction: column; gap: 4px; min-width: 260px; }
+.picker-list-label { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); }
+.picker-list select { border: 1px solid var(--line); border-radius: var(--ctl-r, 10px); background: var(--surface); color: var(--ink); padding: 9px 12px; font: inherit; font-weight: 600; line-height: 1.5; }
+.picker-list select:focus { border-color: var(--accent); outline: 3px solid color-mix(in srgb, var(--pencil) 70%, transparent); outline-offset: 0; }
+.picker-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; margin: 0 0 6px; }
+.picker-head h3 { margin: 0; }
+.picker-switch { margin-left: auto; font-size: 13px; display: inline-flex; gap: 6px; align-items: center; }
+.picker-chips { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.picker-chips li { border: 1px solid var(--line); border-radius: 8px; background: var(--surface); padding: 4px 10px; font-size: 13px; }
+.picker-chips li.off { opacity: .45; text-decoration: line-through; }
+.picker-chips li.more { border-style: dashed; color: var(--ink-soft); }
+.picker-soon { margin-top: 18px; }
+.picker-warn { color: var(--red); font-weight: 600; margin: 6px 0; }
+.picker-text { width: 100%; box-sizing: border-box; border: 1px solid var(--line); border-radius: var(--ctl-r, 10px); background: var(--surface); color: var(--ink); padding: 9px 12px; font: inherit; resize: vertical; }
+.picker-text[readonly] { background: var(--surface-2, var(--surface)); }
+.picker-hint { font-size: 12px; }
+.picker-numbers { display: flex; gap: 14px; }
+.picker-numbers .field { min-width: 110px; }
+.picker-count { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 4px 0 8px; }
+.picker-dups { padding: 4px 12px; font-size: 13px; }
+.picker-checks { list-style: none; margin: 0 0 12px; padding: 8px 10px; max-height: 200px; overflow: auto; border: 1px solid var(--line); border-radius: 10px; columns: 2 200px; }
+.picker-checks li { break-inside: avoid; padding: 2px 0; }
+.picker-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.picker-import { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 8px 0; }
+.picker-file { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.picker-mute { padding: 4px 12px; font-size: 13px; }
+.pk-controls { margin-top: 10px; padding: 10px 12px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; min-width: 0; }
+.pk-present { min-width: 0; }
+.pk-buttons { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.pk-primary { padding: 5px 22px; }
+.pk-buttons .picker-switch { margin-left: 0; align-self: center; }
+.pk-sp { margin-left: auto; }
+.pk-left { margin: 0; font-size: 13px; }
+/* one control family on this page: segmented switch and fields are as tall as the app's .btn */
+.picker-page .seg button { padding: 5px 12px; font-size: 13px; line-height: 1.5; }
+.picker-page .pk-gsetup input[type=number] { padding: 5px 10px; font: inherit; font-size: 13px; font-weight: 600; line-height: 1.5; width: 72px; }
+.pk-buttons .picker-list, .picker-bar .picker-list { flex-direction: row; align-items: center; gap: 8px; min-width: 0; }
+.picker-page .picker-list select { padding: 5px 10px; font-size: 13px; }
+.picker-bar { align-items: center; }
+.picker-inline .picker-list-label { display: none; }
+
+/* The "?" key list (S18): inside the app's own Modal. */
+.pk-keyhelp-part { margin: 0 0 12px; }
+.pk-keyhelp-part h4 { margin: 0 0 6px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-soft); }
+.pk-keyhelp-part dl { margin: 0; display: grid; gap: 4px; }
+.pk-keyhelp-part dl > div { display: grid; grid-template-columns: 110px 1fr; gap: 10px; align-items: baseline; }
+.pk-keyhelp-part dt { margin: 0; } .pk-keyhelp-part dd { margin: 0; }
+
+/* Style row under the stage (S12, moved here in S20). */
+.pk-controls .pk-style { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; margin: 0; }
+.pk-style-note { flex-basis: 100%; margin: 0; font-size: 12px; }
+.pk-present.full .pk-style { display: none; }
+.pk-style .pt-rc-skins { flex-basis: 100%; margin: 0; }
+/* Style chips (S22b): the app's own secondary key, one row that scrolls; the chosen one is the app's gold-edged "on" key. App tokens only. */
+.pk-controls .pk-style .pt-rc-skins { flex: 1 1 0; min-width: 0; display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; }
+.pk-style .pt-rc-skin { flex: none; padding: 5px 12px; border-radius: var(--ctl-r-sm, 8px); background: var(--surface); color: var(--ink); border: 1px solid var(--line); font-size: 13px; font-weight: 600; box-shadow: none; transition: transform var(--dur-fast) var(--ease), border-color var(--dur-fast), box-shadow var(--dur) var(--ease), background var(--dur-fast); }
+.pk-style .pt-rc-skin:hover { transform: translateY(-1px); border-color: var(--ink-soft); box-shadow: var(--shadow); }
+.pk-style .pt-rc-skin:active { transform: scale(.97); box-shadow: none; }
+.pk-style .pt-rc-skin.is-on { background: color-mix(in srgb, var(--accent) 22%, var(--surface)); color: var(--ink); border-color: var(--edge-gold); font-weight: 700; box-shadow: 0 0 0 1px var(--edge-gold) inset, var(--e1); }
+.pk-style .pt-rc-skin:focus-visible { outline: 3px solid color-mix(in srgb, var(--pencil) 70%, transparent); outline-offset: 1px; }
+.pk-style .seg { flex: none; }
+
+/* Free plan: styles that can be previewed but not used, and the one-line note about it */
+.pk-style .pt-rc-skin.is-locked { opacity: .88; }
+.pk-skin-lock { display: inline-flex; flex: none; margin-left: 2px; color: var(--accent-text); }
+.pk-premium-note { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }

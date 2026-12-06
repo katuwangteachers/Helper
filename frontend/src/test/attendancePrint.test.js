@@ -26,3 +26,15 @@ test('the table gives AttendancePrint everything it draws', () => {
   const m = attendanceMeta({ classText: 'Grade 8 - Rizal', month: '2026-12', teacher: 'T', year: '2026-2027' })
   assert.equal(m.month, 'December 2026')
 })
+
+test('the SF2 sheet follows the official form: 25 day columns, totals per day, guidelines, codes, reasons and the summary', () => {
+  const src = rd('components/AttendancePrint.jsx')
+  for (const t of ['School Form 2 (SF2) Daily Attendance Report of Learners', 'Report for the Month of', "LEARNER'S NAME", 'Total for the Month', 'MALE | TOTAL PER DAY', 'FEMALE | TOTAL PER DAY', 'COMBINED TOTAL PER DAY', 'GUIDELINES:', '1. CODES FOR CHECKING ATTENDANCE', '2. REASONS/CAUSES OF DROP-OUTS', 'Summary for the Month', 'I certify that this is a true and correct report', 'Attested by:']) assert.ok(src.includes(t), t)
+  assert.match(src, /const COLS = 25/)
+  assert.match(src, /data-keep="prev"/) // the footer is one block that is never alone on a sheet
+})
+
+test('attendanceMeta carries the grade, the section and the month key for the SF2 header', () => {
+  const m = attendanceMeta({ classText: 'Grade 8 - Rizal', month: '2026-12', teacher: 'T', year: '2026-2027', grade: 'Grade 8', section: 'Rizal' })
+  assert.equal(m.grade, 'Grade 8'); assert.equal(m.section, 'Rizal'); assert.equal(m.monthKey, '2026-12')
+})

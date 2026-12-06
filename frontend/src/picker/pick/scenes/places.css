@@ -1,0 +1,43 @@
+/* Places behind the skins (plan "skins", S2: casino floor, card table). Only transform and opacity move; shapes are drawn, not blurred. */
+.rk-scene[data-place]::after { background: radial-gradient(ellipse at 50% 46%, rgba(10, 26, 48, 0.05), rgba(10, 26, 48, 0.5) 82%); }
+.rk-scene.paused *, .rk-scene.paused *::before { animation-play-state: paused !important; }
+
+/* ---- Casino floor (slot machine) ---- */
+.ca-far { position: absolute; left: -5%; bottom: 0; width: 110%; height: 62%; opacity: 0.55; animation: ca-pan calc(40s * var(--k, 1)) ease-in-out infinite alternate; }
+.ca-blink { animation: ca-blink calc(2.2s * var(--k, 1)) ease-in-out infinite; }
+.ca-blink.b1 { animation-duration: calc(3.1s * var(--k, 1)); animation-delay: calc(-0.8s * var(--k, 1)); } .ca-blink.b2 { animation-duration: calc(1.7s * var(--k, 1)); animation-delay: calc(-1.2s * var(--k, 1)); }
+.ca-bokeh { position: absolute; inset: 0; }
+.ca-bokeh i { position: absolute; border-radius: 50%; background: radial-gradient(circle, var(--c), transparent 68%); opacity: 0.55; animation: ca-bokeh calc(var(--t) * var(--k, 1)) calc(var(--d) * var(--k, 1)) ease-in-out infinite alternate; }
+.ca-marquee { position: absolute; left: 6%; right: 6%; top: 3.5%; display: flex; justify-content: space-between; }
+.ca-marquee i { position: relative; width: 0.9vmin; height: 0.9vmin; border-radius: 50%; background: #ffe9a8; box-shadow: 0 0 1.4vmin 0.2vmin rgba(255, 220, 120, 0.7); animation: ca-chase calc(1.3s * var(--k, 1)) calc(calc(var(--i) * 0.05s) * var(--k, 1)) ease-in-out infinite alternate; }
+.rk-scene[data-phase='reveal'] .ca-marquee i { animation: none; opacity: 1; }
+.ca-coins { position: absolute; inset: 0; }
+.ca-coins i { position: absolute; bottom: -4vmin; width: var(--s); height: var(--s); border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff3c4, #d9b25a 60%, #8c6b3e); box-shadow: inset 0 0 0 0.2vmin rgba(111, 84, 48, 0.8); opacity: 0; animation: ca-coin calc(var(--t) * var(--k, 1)) calc(var(--d) * var(--k, 1)) linear infinite; }
+.ca-sweep { position: absolute; top: -20%; bottom: -20%; left: -30%; width: 22%; background: linear-gradient(90deg, transparent, rgba(255, 233, 168, 0.16), transparent); transform: skewX(-18deg) translateX(0); animation: ca-sweep calc(7s * var(--k, 1)) ease-in-out infinite; }
+.ca-flash { position: absolute; inset: 0; opacity: 0; background: radial-gradient(circle at 50% 50%, rgba(255, 233, 168, 0.55), transparent 65%); }
+.rk-scene[data-phase='reveal'] .ca-flash { animation: ca-flash calc(0.9s * var(--k, 1)) ease-out 3 both; }
+@keyframes ca-pan { from { transform: translateX(-2%); } to { transform: translateX(2%); } }
+@keyframes ca-blink { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+@keyframes ca-bokeh { from { transform: translate(-1.5vmin, 1vmin) scale(0.9); } to { transform: translate(1.5vmin, -1.5vmin) scale(1.1); } }
+@keyframes ca-chase { from { opacity: 0.25; } to { opacity: 1; } }
+@keyframes ca-coin { 0% { opacity: 0; transform: translateY(0) rotateY(0); } 10% { opacity: 0.85; } 90% { opacity: 0.85; } 100% { opacity: 0; transform: translateY(-115vh) rotateY(900deg); } }
+@keyframes ca-sweep { 0%, 55% { transform: skewX(-18deg) translateX(0); opacity: 0; } 62% { opacity: 1; } 100% { transform: skewX(-18deg) translateX(620%); opacity: 0; } }
+@keyframes ca-flash { 0% { opacity: 0; } 30% { opacity: 1; } 100% { opacity: 0; } }
+
+/* ---- Card table (card flip, roulette, card deal) ---- */
+.ta-felt { position: absolute; inset: -5%; background: radial-gradient(60% 55% at 50% 42%, rgba(46, 140, 92, 0.55), rgba(22, 84, 58, 0.5) 60%, rgba(8, 40, 30, 0.6)), repeating-radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 3px); animation: ta-breathe calc(14s * var(--k, 1)) ease-in-out infinite alternate; }
+.ta-float { position: absolute; inset: 0; }
+.ta-float svg { position: absolute; aspect-ratio: 1; height: auto; animation: ta-float calc(var(--t) * var(--k, 1)) calc(var(--d) * var(--k, 1)) ease-in-out infinite alternate; }
+.ta-lamp { position: absolute; left: 50%; top: -6%; width: 70%; height: 112%; margin-left: -35%; transform-origin: 50% 0; animation: ta-sway calc(11s * var(--k, 1)) ease-in-out infinite alternate; }
+.ta-cone { position: absolute; inset: 0; background: linear-gradient(rgba(255, 233, 168, 0.28), rgba(255, 233, 168, 0.05) 70%, transparent); clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%); }
+.ta-lamp b { position: absolute; width: 0.55vmin; height: 0.55vmin; border-radius: 50%; background: #fff3c4; opacity: 0; animation: ta-dust calc(var(--t) * var(--k, 1)) calc(var(--d) * var(--k, 1)) ease-in-out infinite; }
+.ta-chips { position: absolute; left: 3%; right: 3%; bottom: 2%; width: 94%; height: 18%; opacity: 0.9; }
+.rk-scene[data-phase='reveal'] .ta-lamp { animation: none; transform: none; }
+.rk-scene[data-phase='reveal'] .ta-cone { opacity: 1; background: linear-gradient(rgba(255, 233, 168, 0.4), rgba(255, 233, 168, 0.1) 70%, transparent); }
+@keyframes ta-breathe { from { transform: scale(1); } to { transform: scale(1.05); } }
+@keyframes ta-float { from { transform: translate(-1.5vmin, 2vmin) rotate(-12deg); } to { transform: translate(2vmin, -3vmin) rotate(14deg); } }
+@keyframes ta-sway { from { transform: rotate(-2.2deg); } to { transform: rotate(2.2deg); } }
+@keyframes ta-dust { 0%, 100% { opacity: 0; transform: translate(0, 0); } 30%, 70% { opacity: 0.8; } 50% { transform: translate(1.2vmin, -2vmin); } }
+
+@media (prefers-reduced-motion: reduce) { .ca-far, .ca-blink, .ca-bokeh i, .ca-marquee i, .ca-coins i, .ca-sweep, .ca-flash, .ta-felt, .ta-float svg, .ta-lamp, .ta-lamp b { animation: none; } .ca-coins i, .ca-flash, .ca-sweep { display: none; } }
+@media print { .rk-scene { display: none; } }

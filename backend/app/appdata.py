@@ -19,11 +19,12 @@ from .validate import Invalid, need_object, plain_json, text
 
 appdata = Blueprint("appdata", __name__, url_prefix="/api")
 
-SETTING_KEYS = ("lang", "passPct", "mySubjects", "gradeTable", "competencyBank", "reportPaper", "trHead", "printSettings", "lastBackup", "testTemplates", "legalAccepted")
+SETTING_KEYS = ("lang", "passPct", "mySubjects", "gradeTable", "competencyBank", "reportPaper", "trHead", "printSettings", "lastBackup", "testTemplates", "legalAccepted", "pickerLists")
 MAX_SETTING_CHARS = 200_000
 # Test templates can carry an imported answer sheet (the page picture, up to 6 million characters on the test itself), so that one
 # setting may be larger. Every other setting keeps the small limit.
-SETTING_LIMITS = {"testTemplates": 30_000_000}
+# Random Picker saved lists (plan "picker", S5): up to 30 lists of 500 items of 60 characters each.
+SETTING_LIMITS = {"testTemplates": 30_000_000, "pickerLists": 1_000_000}
 
 
 def setting_limit(key):

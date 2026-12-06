@@ -6,6 +6,17 @@ import { MONTH_NAMES, schoolYearMonths, monthDays } from './attendance.js'
 const pad = (n) => String(n).padStart(2, '0')
 export const KINDS = ['out', 'in', 'drop']
 export const KIND_NAMES = { out: 'Transferred Out', in: 'Transferred In', drop: 'Dropped Out' }
+// The DepEd list of reasons/causes of drop-outs (legend number 2 of SF2). Shown in the print legend and as the choices for a dropped-out learner.
+export const REASONS = [
+  ['a. Domestic-Related Factors', ['a.1. Had to take care of siblings', 'a.2. Early marriage/pregnancy', "a.3. Parents' attitude toward schooling", 'a.4. Family problems']],
+  ['b. Individual-Related Factors', ['b.1. Illness', 'b.2. Overage', 'b.3. Death', 'b.4. Drug Abuse', 'b.5. Poor academic performance', 'b.6. Lack of interest/Distractions', 'b.7. Hunger/Malnutrition']],
+  ['c. School-Related Factors', ['c.1. Teacher Factor', 'c.2. Physical condition of classroom', 'c.3. Peer influence']],
+  ['d. Geographic/Environmental', ['d.1. Distance between home and school', 'd.2. Armed conflict (incl. Tribal wars & clanfeuds)', 'd.3. Calamities/Disasters']],
+  ['e. Financial-Related', ['e.1. Child labor, work']],
+  ['f. Others', []],
+]
+
+export const REASON_OPTIONS = REASONS.flatMap(([head, items]) => items.map((t) => ({ id: t, label: t, group: head })))
 const KIND_SHORT = { out: 'T/O', in: 'T/I', drop: 'Dropped' }
 
 // 'YYYY-MM-DD' from a school-year month ('2026-12') and a day number; '' when that day does not exist.
@@ -62,4 +73,28 @@ export const lockOf = (status = {}) => (id, day) => {
 export function statusText(s) {
   if (!s) return ''
   return `${KIND_SHORT[s.kind]} ${dateWords(s.date)}${s.reason ? `: ${s.reason}` : ''}`
+}
+
+// The 1st Friday of June of the school year's first year, as 'YYYY-MM-DD' (the SF2 enrolment cut-off). '' when the year is not 'YYYY-YYYY'.
+export function enrolCutoff(year) {
+  const y = Number(/^(\d{4})/.exec(String(year || ''))?.[1])
+  if (!y) return ''
+  for (let d = 1; d <= 7; d++) if (new Date(Date.UTC(y, 5, d)).getUTCDay() === 5) return `${y}-06-${pad(d)}`
+  return ''
+}
+
+// The lines of the SF2 summary that come from the status of the learners, each [male, female, total]:
+// enrol = enrolment as of the 1st Friday of June (a learner who left on or before the cut-off, or came in after it, is not counted);
+// drop / out / inn = dropped out, transferred out, transferred in during the report month. Learners with no sex set count in the total only.
+export function sf2Extras({ learners = [], status = {}, month, year }) {
+  const cut = enrolCutoff(year)
+  const by = (keep) => [learners.filter((l) => l.sex === 'M' && keep(l)).length, learners.filter((l) => l.sex === 'F' && keep(l)).length, learners.filter(keep).length]
+  const counted = (l) => {
+    const s = status[l.id]
+    if (!s || !cut) return true
+    if (s.kind === 'in') return s.date <= cut
+    return s.date > cut
+  }
+  const inMonth = (kind) => by((l) => status[l.id]?.kind === kind && splitDate(status[l.id].date).month === month)
+  return { enrol: by(counted), drop: inMonth('drop'), out: inMonth('out'), inn: inMonth('in') }
 }

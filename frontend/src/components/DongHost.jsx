@@ -14,8 +14,8 @@ import { dayKey } from '../lib/dongStore.js'
 import './dongHost.css'
 
 export const GREET_DELAY_MS = 1500
-// While one of these is on screen Dong stays away: any pop-up (dialogs, print preview, camera) and a batch of sheets being read.
-export const BUSY_SCREEN = '[aria-modal="true"], .check-progress'
+// While one of these is on screen Dong stays away: any pop-up (dialogs, print preview, camera), a batch of sheets being read, and the Random Picker stage (it has its own Dong).
+export const BUSY_SCREEN = '[aria-modal="true"], .check-progress, .picker-stage'
 
 // Watches the page only while Dong has something to say.
 function useBlocked(watch) {

@@ -1,0 +1,174 @@
+/* Random Picker skins (plan "picker", S12). Colours live here only: app tokens plus the emblem's slate, silver and gold. */
+.sk-overlay { --sk-slate: #1E262C; --sk-paper: #F6F2E8; --sk-silver: #C9CED3; --sk-gold: var(--accent); --sk-cell: clamp(44px, 9vh, 110px);
+  position: absolute; inset: 0; z-index: 1; display: flex; align-items: center; justify-content: center; padding: 18px 18px 64px 130px; background: var(--surface); }
+.sk-stagebox { display: flex; align-items: center; justify-content: center; width: 100%; max-height: 100%; }
+.sk-skip { position: absolute; right: 14px; bottom: 14px; padding: 4px 16px; }
+
+/* Slot machine */
+.sk-slot { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 14px 18px 18px; background: var(--sk-slate); border: 4px solid var(--sk-gold); border-radius: 18px; box-shadow: 0 8px 24px color-mix(in srgb, var(--ink) 25%, transparent); max-width: 100%; }
+.sk-marks { width: clamp(90px, 14vh, 150px); height: auto; }
+.sk-m-line { fill: none; stroke: var(--sk-silver); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.sk-m-gold { fill: none; stroke: var(--sk-gold); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sk-marks path:last-child { fill: var(--sk-gold); }
+.sk-reels { position: relative; display: flex; gap: 8px; max-width: 100%; }
+.sk-reel { width: clamp(96px, 20vw, 280px); height: calc(var(--sk-cell) * 3); overflow: hidden; background: var(--sk-paper); border: 2px solid var(--sk-silver); border-radius: 8px; }
+.sk-strip { transition-property: transform; transition-timing-function: cubic-bezier(.15, .7, .2, 1); will-change: transform; }
+.sk-cell { height: var(--sk-cell); display: flex; align-items: center; justify-content: center; padding: 0 8px; color: var(--sk-slate); font-weight: 800; font-size: clamp(15px, 3.4vh, 40px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sk-payline { position: absolute; left: -6px; right: -6px; top: var(--sk-cell); height: var(--sk-cell); border-top: 3px solid var(--sk-gold); border-bottom: 3px solid var(--sk-gold); pointer-events: none; }
+
+/* Classic roulette */
+.sk-roulette { position: relative; width: min(100%, 380px, 70vh); aspect-ratio: 1; }
+.sk-wheel { width: 100%; height: 100%; display: block; }
+.sk-ring { fill: var(--surface-2, var(--surface)); stroke: var(--sk-gold); stroke-width: 1.6; }
+.sk-tick { stroke: var(--ink-soft); stroke-width: 1.6; stroke-linecap: round; }
+.sk-tick.long { stroke: var(--sk-gold); stroke-width: 3; }
+.sk-ball { transform-origin: 100px 100px; transition-property: transform; transition-timing-function: cubic-bezier(.1, .6, .2, 1); }
+.sk-ball circle { fill: var(--sk-gold); stroke: var(--sk-slate); stroke-width: 1.5; }
+.sk-wheel-name { position: absolute; inset: 22% 14%; display: flex; align-items: center; justify-content: center; text-align: center; font-weight: 800; font-size: clamp(18px, 4vh, 46px); line-height: 1.15; color: var(--ink); overflow-wrap: anywhere; }
+
+/* Card flip */
+.sk-cards { position: relative; width: min(100%, 380px, 70vh); aspect-ratio: 3 / 2; perspective: 900px; }
+.sk-under, .sk-card { position: absolute; inset: 0; border-radius: 12px; }
+.sk-under { background: var(--sk-paper); border: 1px solid var(--sk-silver); }
+.sk-under.u1 { transform: rotate(-4deg) translate(-6px, 4px); }
+.sk-under.u2 { transform: rotate(3deg) translate(6px, 2px); }
+.sk-card { transform-style: preserve-3d; transition: transform .6s ease; animation: sk-shuffle .5s ease-in-out infinite alternate; }
+.sk-cards.flipped .sk-card { transform: rotateY(180deg); animation: none; }
+.sk-face { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; border-radius: 12px; border: 1px solid var(--sk-silver); backface-visibility: hidden; -webkit-backface-visibility: hidden;
+  background: repeating-linear-gradient(var(--sk-paper) 0 1.7em, #BFC7CF 1.7em calc(1.7em + 1px)); color: var(--sk-slate); }
+.sk-back { background: var(--sk-slate); border: 3px solid var(--sk-gold); }
+.sk-back svg { width: 45%; }
+.sk-hands { fill: none; stroke: var(--sk-gold); stroke-width: 5; stroke-linecap: round; }
+.sk-back .sk-ring { fill: none; stroke: var(--sk-silver); stroke-width: 3; }
+.sk-front { transform: rotateY(180deg); border-bottom: 5px solid var(--sk-gold); }
+.sk-front span { padding: 0 14px; text-align: center; font-weight: 800; font-size: clamp(22px, 5vh, 56px); line-height: 1.15; overflow-wrap: anywhere; background: var(--sk-paper); }
+@keyframes sk-shuffle { from { transform: translateX(-10px) rotate(-2deg); } to { transform: translateX(10px) rotate(2deg); } }
+@media (prefers-reduced-motion: reduce) { .sk-strip, .sk-ball, .sk-card { transition: none; animation: none; } }
+@media print { .sk-overlay { display: none; } }
+
+/* Style row under the stage (Pick one). Hidden in full screen: the choice is made before. */
+.pk-style { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: flex-end; margin-top: 10px; }
+.pk-style select { border: 1px solid var(--line); border-radius: var(--ctl-r, 10px); background: var(--surface); color: var(--ink); padding: 6px 10px; font-weight: 600; }
+.pk-style-note { flex-basis: 100%; margin: 0; font-size: 12px; }
+.pk-present.full .pk-style { display: none; }
+
+/* Gacha capsule: the emblem's two halves. */
+.sk-gacha { display: flex; align-items: center; justify-content: center; width: 100%; }
+.sk-capsule { position: relative; width: clamp(150px, 36vh, 280px); aspect-ratio: 1; animation: sk-rattle .35s ease-in-out infinite; }
+.sk-gacha.open .sk-capsule { animation: none; }
+.sk-cap-top, .sk-cap-bottom { position: absolute; left: 0; right: 0; height: 50%; border: 4px solid var(--sk-slate); box-sizing: border-box; transition: transform .55s cubic-bezier(.2, .8, .3, 1); }
+.sk-cap-top { top: 0; border-radius: 999px 999px 0 0; background: var(--sk-gold); transform-origin: left bottom; z-index: 3; }
+.sk-cap-bottom { bottom: 0; border-radius: 0 0 999px 999px; background: var(--sk-silver); z-index: 1; }
+.sk-gacha.open .sk-cap-top { transform: translate(-62%, -26%) rotate(-38deg); }
+.sk-slip { position: absolute; left: 50%; top: 50%; z-index: 2; width: max-content; max-width: 160%; padding: 10px 22px; background: var(--sk-paper); color: var(--sk-slate); border: 1px solid var(--sk-silver); border-bottom: 5px solid var(--sk-gold); border-radius: 8px; text-align: center; font-weight: 800; font-size: clamp(20px, 4.6vh, 50px); line-height: 1.15; overflow-wrap: anywhere; transform: translate(-50%, -20%) scale(.3); opacity: 0; transition: transform .6s cubic-bezier(.2, .8, .3, 1) .1s, opacity .3s ease .1s; }
+.sk-gacha.open .sk-slip { transform: translate(-50%, -85%) scale(1); opacity: 1; }
+@keyframes sk-rattle { 0% { transform: rotate(-6deg) translateX(-4px); } 50% { transform: rotate(6deg) translateX(4px); } 100% { transform: rotate(-6deg) translateX(-4px); } }
+
+/* Claw machine: slate claw, the item hangs on a paper tag with a string. */
+.sk-clawbox { position: relative; overflow: hidden; width: min(100%, 420px); height: clamp(240px, 52vh, 460px); background: var(--sk-slate); border: 4px solid var(--sk-gold); border-radius: 14px; }
+.sk-rail { position: absolute; left: 0; right: 0; top: 0; height: 8px; background: var(--sk-silver); }
+.sk-claw { position: absolute; top: 0; height: 100%; width: 70px; display: flex; flex-direction: column; align-items: center; transition-property: left, transform; transition-timing-function: ease-in-out; }
+.sk-cable { flex: 1; width: 3px; background: var(--sk-silver); }
+.sk-head { position: relative; width: 70px; flex: none; }
+.sk-head svg { width: 100%; display: block; }
+.sk-claw-line { fill: none; stroke: var(--sk-gold); stroke-width: 3.5; stroke-linecap: round; }
+.sk-tag { position: absolute; width: max-content; display: flex; flex-direction: column; align-items: center; left: 50%; transform: translateX(-50%); }
+.sk-tag span { display: block; width: max-content; max-width: min(70vw, 260px); padding: 6px 16px; background: var(--sk-paper); color: var(--sk-slate); border: 1px solid var(--sk-silver); border-bottom: 4px solid var(--sk-gold); border-radius: 6px; font-weight: 800; font-size: clamp(16px, 3.4vh, 34px); line-height: 1.15; text-align: center; overflow-wrap: anywhere; }
+.sk-string { width: 2px; height: 14px; background: var(--sk-silver); }
+.sk-tag.floor { bottom: 10px; }
+.sk-tag.held { top: calc(100% - 4px); }
+@media (prefers-reduced-motion: reduce) { .sk-claw, .sk-capsule, .sk-cap-top, .sk-slip { transition: none; animation: none; } }
+
+/* Scratch card: silver foil scratched off by a gold coin. */
+.sk-scratch { position: relative; overflow: hidden; width: min(100%, 420px); height: clamp(150px, 34vh, 300px); display: flex; align-items: center; justify-content: center; background: var(--sk-paper); border: 3px solid var(--sk-gold); border-radius: 12px; }
+.sk-scratch-name { padding: 0 16px; text-align: center; color: var(--sk-slate); font-weight: 800; font-size: clamp(22px, 5vh, 54px); line-height: 1.15; overflow-wrap: anywhere; }
+.sk-foil { position: absolute; inset: 0; display: flex; flex-direction: column; }
+.sk-foil-row { flex: 1; background: linear-gradient(110deg, var(--sk-silver), #E9ECEF 40%, var(--sk-silver) 70%); transition-property: transform; transition-timing-function: linear; }
+.sk-coin { position: absolute; width: clamp(26px, 5vh, 44px); aspect-ratio: 1; border-radius: 50%; background: var(--sk-gold); border: 3px solid var(--sk-slate); transform: translate(-50%, -50%); transition-property: left, top, opacity; transition-timing-function: linear; }
+
+/* Lottery balls: slate drum with gold trim, balls in gold, silver and slate with tick marks. */
+.sk-balls { display: flex; flex-direction: column; align-items: center; gap: 8px; width: min(100%, 360px); }
+.sk-drum { position: relative; width: clamp(150px, 36vh, 280px); aspect-ratio: 1; border-radius: 50%; background: var(--sk-slate); border: 5px solid var(--sk-gold); overflow: hidden; }
+.sk-ball-s { position: absolute; width: 22%; aspect-ratio: 1; border-radius: 50%; border: 2px solid var(--sk-slate); transform: translate(-50%, -50%); animation: sk-tumble .9s ease-in-out infinite alternate; }
+.sk-ball-s.gold { background: var(--sk-gold); } .sk-ball-s.silver { background: var(--sk-silver); } .sk-ball-s.slate { background: #3A464F; border-color: var(--sk-silver); }
+.sk-ball-s svg { width: 100%; height: 100%; fill: none; stroke: var(--sk-slate); stroke-width: 1.8; stroke-linecap: round; }
+.sk-ball-s.slate svg { stroke: var(--sk-silver); }
+.sk-tray { position: relative; width: 100%; min-height: clamp(70px, 16vh, 140px); display: flex; align-items: center; justify-content: center; border-top: 4px solid var(--sk-gold); }
+.sk-bigball { max-width: 100%; padding: 8px 24px; border-radius: 999px; background: var(--sk-paper); color: var(--sk-slate); border: 3px solid var(--sk-gold); font-weight: 800; font-size: clamp(18px, 4vh, 44px); line-height: 1.15; text-align: center; overflow-wrap: anywhere; transform: translateY(-160%) scale(.2); opacity: 0; transition: transform .6s cubic-bezier(.3, 1.2, .4, 1), opacity .25s ease; }
+.sk-balls.out .sk-bigball { transform: none; opacity: 1; }
+.sk-balls.out .sk-ball-s { animation-play-state: paused; }
+@keyframes sk-tumble { from { transform: translate(-50%, -50%) translate(-30%, -22%) rotate(-40deg); } to { transform: translate(-50%, -50%) translate(30%, 24%) rotate(40deg); } }
+
+/* Spotlight: gold beam hops over item chips on the dark stage. */
+.sk-spot { display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: 10px; width: min(100%, 560px); padding: 18px; background: var(--sk-slate); border: 3px solid var(--sk-gold); border-radius: 14px; }
+.sk-spot-chip { max-width: 100%; padding: 6px 14px; border-radius: 8px; border: 1px solid #55626C; color: var(--sk-silver); font-weight: 700; font-size: clamp(14px, 2.8vh, 30px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; opacity: .55; transition: opacity .15s ease, transform .15s ease, background .15s ease; }
+.sk-spot-chip.lit { opacity: 1; background: var(--sk-gold); color: var(--sk-slate); border-color: var(--sk-gold); transform: scale(1.12); box-shadow: 0 0 22px 6px color-mix(in srgb, var(--sk-gold) 55%, transparent); }
+.sk-spot-chip.won { white-space: normal; overflow-wrap: anywhere; transform: scale(1.3); }
+
+/* Treasure chest: slate chests, the lock is the gold ring. */
+.sk-chests { display: flex; align-items: flex-end; justify-content: center; gap: clamp(10px, 3vw, 36px); width: 100%; padding-top: 70px; }
+.sk-chest { position: relative; width: clamp(80px, 15vw, 170px); aspect-ratio: 1.25; animation: sk-hop .5s ease-in-out 3; }
+.sk-chests.open .sk-chest { animation: none; }
+.sk-chest-body, .sk-chest-lid { position: absolute; left: 0; right: 0; box-sizing: border-box; border: 4px solid var(--sk-gold); background: var(--sk-slate); }
+.sk-chest-body { bottom: 0; height: 58%; border-radius: 0 0 10px 10px; z-index: 2; }
+.sk-chest-lid { bottom: 54%; height: 42%; border-radius: 999px 999px 0 0 / 100% 100% 0 0; z-index: 3; transform-origin: left bottom; transition: transform .55s cubic-bezier(.2, .8, .3, 1); }
+.sk-chests.open .sk-chest.me .sk-chest-lid { transform: rotate(-52deg) translateY(-8%); }
+.sk-chest-lock { position: absolute; left: 50%; bottom: 44%; width: 22%; aspect-ratio: 1; transform: translateX(-50%); border: 4px solid var(--sk-gold); border-radius: 50%; background: var(--sk-slate); z-index: 4; }
+.sk-chest-slip { position: absolute; left: 50%; bottom: 30%; z-index: 1; width: max-content; max-width: 240%; transform: translateX(-50%); opacity: 0; transition: transform .6s cubic-bezier(.2, .8, .3, 1) .15s, opacity .3s ease .15s; }
+.sk-chest-slip span { display: block; padding: 8px 20px; background: var(--sk-paper); color: var(--sk-slate); border: 1px solid var(--sk-silver); border-bottom: 5px solid var(--sk-gold); border-radius: 8px; text-align: center; font-weight: 800; font-size: clamp(18px, 4vh, 44px); line-height: 1.15; overflow-wrap: anywhere; }
+.sk-chests.open .sk-chest.me .sk-chest-slip { opacity: 1; transform: translateX(-50%) translateY(-150%); z-index: 5; }
+@keyframes sk-hop { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-10px) rotate(-3deg); } }
+@media (prefers-reduced-motion: reduce) { .sk-ball-s, .sk-bigball, .sk-spot-chip, .sk-chest, .sk-chest-lid, .sk-chest-slip { transition: none; animation: none; } }
+
+/* Race: ruled lanes, one animal per name; the winner's animal reaches the line. */
+.sk-race { position: relative; display: flex; flex-direction: column; gap: 6px; width: min(100%, 520px); padding: 12px 56px 12px 12px; background: var(--sk-paper); border: 3px solid var(--sk-gold); border-radius: 12px; }
+.sk-lane { display: flex; align-items: center; gap: 8px; min-height: clamp(34px, 7vh, 64px); border-bottom: 1px solid #BFC7CF; }
+.sk-lane-name { flex: none; width: clamp(70px, 22%, 130px); color: var(--sk-slate); font-weight: 800; font-size: clamp(12px, 2.4vh, 24px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sk-track { position: relative; flex: 1; height: 100%; min-height: clamp(30px, 6vh, 56px); }
+.sk-runner { position: absolute; top: 50%; width: 0; height: 0; transition-property: left; transition-timing-function: cubic-bezier(.35, .1, .5, 1); }
+.sk-runner b { position: absolute; left: 0; top: 0; font-size: clamp(22px, 4.6vh, 46px); line-height: 1; transform: translate(-100%, -50%) scaleX(-1); font-weight: 400; }
+.sk-line { position: absolute; top: 8px; bottom: 8px; right: 14px; width: 14px; background: repeating-conic-gradient(var(--sk-slate) 0 25%, var(--sk-paper) 0 50%) 0 0 / 14px 14px; border-radius: 2px; }
+.sk-lane.win .sk-lane-name { color: var(--sk-slate); }
+
+/* Balloon pop: a pencil pops one balloon, the paper slip rises with the name. */
+.sk-balloons { display: flex; align-items: flex-end; justify-content: center; gap: clamp(8px, 2.5vw, 28px); width: min(100%, 560px); height: clamp(220px, 48vh, 420px); padding-bottom: 8px; }
+.sk-bal { position: relative; flex: 1; max-width: 110px; height: 70%; display: flex; flex-direction: column; align-items: center; animation: sk-bob 1.6s ease-in-out infinite alternate; }
+.sk-bal-body { width: 78%; aspect-ratio: .82; border-radius: 50% 50% 46% 46%; border: 3px solid var(--sk-slate); transition: transform .18s ease, opacity .18s ease; }
+.sk-bal.gold .sk-bal-body { background: var(--sk-gold); } .sk-bal.silver .sk-bal-body { background: var(--sk-silver); } .sk-bal.slate .sk-bal-body { background: #3A464F; border-color: var(--sk-silver); }
+.sk-bal-string { width: 2px; flex: 1; background: var(--sk-silver); }
+.sk-pencil { position: absolute; left: 50%; bottom: -90%; width: 10px; height: 46px; margin-left: -5px; background: linear-gradient(var(--sk-slate) 0 14%, var(--sk-gold) 14% 100%); border-radius: 2px 2px 0 0; clip-path: polygon(0 0, 100% 0, 100% 78%, 50% 100%, 0 78%); transform: rotate(180deg); opacity: 0; transition: bottom .35s cubic-bezier(.3, .7, .3, 1), opacity .1s; }
+.sk-balloons.s1 .sk-pencil { opacity: 1; bottom: 38%; }
+.sk-balloons.s2 .sk-pencil { opacity: 0; }
+.sk-balloons.s2 .sk-bal.me .sk-bal-body { transform: scale(1.5); opacity: 0; }
+.sk-balloons.s2 .sk-bal.me { animation: none; }
+.sk-bal-slip { position: absolute; left: 50%; top: 30%; z-index: 2; width: max-content; max-width: 220%; transform: translate(-50%, 40%) scale(.3); opacity: 0; transition: transform .6s cubic-bezier(.2, .8, .3, 1), opacity .3s ease; }
+.sk-bal-slip span { display: block; padding: 8px 20px; background: var(--sk-paper); color: var(--sk-slate); border: 1px solid var(--sk-silver); border-bottom: 5px solid var(--sk-gold); border-radius: 8px; text-align: center; font-weight: 800; font-size: clamp(18px, 4vh, 44px); line-height: 1.15; overflow-wrap: anywhere; }
+.sk-balloons.s2 .sk-bal.me .sk-bal-slip { opacity: 1; transform: translate(-50%, -20%) scale(1); }
+@keyframes sk-bob { from { transform: translateY(6px) rotate(-2deg); } to { transform: translateY(-8px) rotate(2deg); } }
+@media (prefers-reduced-motion: reduce) { .sk-runner, .sk-bal, .sk-pencil, .sk-bal-body, .sk-bal-slip { transition: none; animation: none; } }
+.pk-style-pick { display: inline-flex; align-items: center; gap: 6px; color: var(--ink-soft); }
+.pk-style-pick select { color: var(--ink); }
+
+/* Group skins (S17): paper desks per group; the skin only moves the names in. Same colours as the pick skins. */
+.sk-goverlay { align-items: flex-start; padding-top: 14px; overflow: auto; }
+.sk-gbox { align-items: flex-start; }
+.sk-gdesks { position: relative; width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(clamp(130px, 22vh, 220px), 1fr)); gap: 12px; align-content: start; padding-top: clamp(0px, 8vh, 70px); }
+.sk-gdesk { border: 1px solid var(--sk-silver); border-top: 4px solid var(--sk-gold); border-radius: 12px; background: var(--sk-paper); color: var(--sk-slate); padding: 8px 10px 10px; min-height: 60px; }
+.sk-gdesk h4 { margin: 0 0 6px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.sk-gdesk ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.sk-gdesk li { border: 1px solid var(--sk-silver); border-radius: 6px; background: #fff; padding: 4px 9px; font-weight: 700; font-size: clamp(13px, 2.4vh, 26px); overflow-wrap: anywhere; }
+.sk-gstack { position: absolute; left: 50%; top: 0; width: 46px; height: 30px; transform: translateX(-50%); background: var(--sk-paper); border: 1px solid var(--sk-silver); border-bottom: 5px solid var(--sk-gold); border-radius: 5px; box-shadow: 3px 3px 0 -1px var(--sk-silver), 6px 6px 0 -2px var(--sk-silver); }
+.sk-gdeal { opacity: 0; transform: translateY(-60px) rotate(var(--rot, 0deg)); }
+.sk-gdeal.go { animation: sk-gland .45s cubic-bezier(.2, .8, .3, 1) both; }
+@keyframes sk-gland { from { opacity: 0; transform: translateY(-60px) rotate(var(--rot, 0deg)); } to { opacity: 1; transform: none; } }
+.sk-gpool { transition-property: transform, opacity; transition-timing-function: cubic-bezier(.3, .9, .3, 1); }
+.sk-gfly { animation: sk-gfall .5s cubic-bezier(.2, .8, .3, 1) both; }
+@keyframes sk-gfall { from { opacity: 0; transform: translateY(-90px) scale(.7); } to { opacity: 1; transform: none; } }
+.sk-night { position: absolute; left: 0; right: 0; top: 0; height: clamp(40px, 9vh, 80px); border-radius: 10px; background: var(--sk-slate); border: 2px solid var(--sk-gold); overflow: hidden; z-index: 0; }
+.sk-moon { position: absolute; right: 12px; top: 4px; height: 80%; aspect-ratio: 1; }
+.sk-moon-lit { fill: var(--sk-paper); } .sk-moon-dark { fill: var(--sk-slate); }
+.sk-burst { position: absolute; top: 55%; width: 0; height: 0; }
+.sk-burst i { position: absolute; left: -3px; top: -3px; width: 6px; height: 6px; border-radius: 50%; opacity: 0; animation: sk-spark 1s ease-out both; animation-delay: inherit; transform: rotate(var(--a)) translateY(0); }
+.sk-burst.h0 i { background: var(--sk-gold); } .sk-burst.h1 i { background: var(--sk-silver); } .sk-burst.h2 i { background: var(--sk-paper); }
+@keyframes sk-spark { 0% { opacity: 1; transform: rotate(var(--a)) translateY(0); } 100% { opacity: 0; transform: rotate(var(--a)) translateY(-30px); } }
+@media (prefers-reduced-motion: reduce) { .sk-gdeal, .sk-gpool, .sk-gfly, .sk-burst i { animation: none; transition: none; opacity: 1; transform: none; } .sk-burst i { opacity: 0; } }

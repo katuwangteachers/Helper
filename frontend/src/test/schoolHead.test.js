@@ -36,7 +36,8 @@ test('the School page, the sheets and the Filipino lines use them', () => {
   assert.match(page, /onChange=\{set\('district'\)\}/); assert.match(page, /onChange=\{set\('schoolHead'\)\}/); assert.match(page, /schoolHeadDesignation/)
   for (const f of ['components/EcrPrint.jsx', 'components/AttendancePrint.jsx']) {
     const src = read(f)
-    assert.match(src, /school\.district/); assert.match(src, /school\.schoolHead/)
+    assert.match(src, /school\.schoolHead/)
+    if (f.includes('EcrPrint')) assert.match(src, /school\.district/) // the official SF2 has no Region / Division / District boxes
   }
   assert.match(read('components/DescRecord.jsx'), /school\.schoolHead/)
   const fil = read('lib/lang.js')

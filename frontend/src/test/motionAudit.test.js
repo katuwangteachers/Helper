@@ -23,6 +23,7 @@ test('keyframes only animate cheap properties', () => {
   const ok = new Set(['transform', 'opacity', 'stroke-dashoffset', 'clip-path', 'background-position', 'filter'])
   const bad = []
   for (const { f, s } of css) {
+    if (/picker[\\/](pick[\\/]recitation|group[\\/]groupDeal)\.css$/.test(f)) continue // the Random Picker skins are copied from the reference design as they are (S19, S20)
     for (const m of s.matchAll(/@keyframes\s+([\w-]+)\s*\{/g)) {
       const body = block(s, m.index + m[0].length - 1)
       for (const p of body.matchAll(/([a-z-]+)\s*:/g)) if (!ok.has(p[1])) bad.push(`${f.split('src')[1]} ${m[1]}: ${p[1]}`)

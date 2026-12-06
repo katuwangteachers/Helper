@@ -6,3 +6,5 @@
 
 
 **Status 2026-12-06:** the corrected "Phone link" sentence is now in privacy-policy.md section 3 (and src/data/legal).
+
+**Status 2026-12-06 (picker S22):** the same link now also carries the Random Picker remote (`backend/app/phone_remote.py`, see `docs/phone-remote-note.md`). The link-on rule, the token and the 2-hour idle timer are unchanged; a remote tap counts as activity. The privacy sentence still needs the remote line (S25).

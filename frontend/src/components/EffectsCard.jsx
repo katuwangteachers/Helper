@@ -1,8 +1,7 @@
-import { useState } from 'react'
 import { useLang } from './LangContext.jsx'
-import { readNet, writeNet } from '../lib/skyNet.js'
 import useEffects from './useEffects.js'
 
+// The moon check against the internet (skyNet.js) has no switch here any more: it is always on (default ON in readNet), and falls back to the computer's own calculation when offline.
 // sky S3: Settings > Effects and animation. Automatic (the app looks at this computer), Always on, or Off. Reuses .card and the .st-seg control.
 const REASON = {
   chosen: 'You turned effects off.',
@@ -17,8 +16,6 @@ const CHOICES = [['auto', 'Automatic'], ['on', 'Always on'], ['off', 'Off']]
 export default function EffectsCard() {
   const { t } = useLang()
   const fx = useEffects()
-  const [net, setNet] = useState(() => readNet())
-  const pickNet = (on) => { writeNet(on); setNet(on) }
   const off = fx.level === 'off'
   const reason = REASON[fx.reason] ? t(REASON[fx.reason]) : ''
   return (
@@ -38,15 +35,6 @@ export default function EffectsCard() {
           <button type="button" className="btn secondary" onClick={fx.recheck} disabled={fx.probing}>{t('Check again')}</button>
         </div>
       )}
-      <hr className="fx-sep" />
-      <h4 className="st-title fx-sub">{t("Check today's moon on the internet")}</h4>
-      <p className="muted">{t('Once a day Katuwang asks a public almanac when the nearest new, quarter or full moon falls, so the moon on the sign-in picture is exact. Only the date is sent. Nothing about you, your school or your learners. With no internet, the moon is calculated on this computer.')}</p>
-      <div className="st-seg" role="radiogroup" aria-label={t("Check today's moon on the internet")}>
-        {[[true, 'On'], [false, 'Off']].map(([v, label]) => (
-          <button key={label} type="button" role="radio" aria-checked={net === v} className={net === v ? 'on' : ''} onClick={() => pickNet(v)}>{t(label)}</button>
-        ))}
-      </div>
-      <p className="muted fx-now" role="status" aria-live="polite">{t(net ? 'On. The moon is checked against the almanac when there is internet.' : 'Off. The moon is calculated on this computer.')}</p>
     </div>
   )
 }

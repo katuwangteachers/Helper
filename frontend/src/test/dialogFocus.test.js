@@ -54,7 +54,12 @@ test('every pop-up (Modal and the Legal gate) uses the focus hook and its box ca
     assert.match(s, /ref=\{box\} tabIndex=\{-1\}/, f)
   }
   const dialogs = walk('../', '.jsx').filter((f) => /role="dialog"/.test(read(f)))
-  assert.deepEqual(dialogs.sort(), ['../components/LegalGate.jsx', '../components/Modal.jsx'], 'a new pop-up outside Modal needs the focus hook too')
+  assert.deepEqual(dialogs.sort(), ['../components/LegalGate.jsx', '../components/Modal.jsx', '../picker/group/GroupSkinOverlay.jsx', '../picker/pick/SkinOverlay.jsx'], 'a new pop-up outside Modal needs the focus hook too')
+  // The Random Picker skin overlay is a dialog over the stage: it uses the same hook and its box can take focus.
+  assert.match(read('../picker/pick/SkinOverlay.jsx'), /useDialogFocus\(box\)/)
+  assert.match(read('../picker/pick/SkinOverlay.jsx'), /ref=\{box\} tabIndex=\{-1\}/)
+  assert.match(read('../picker/group/GroupSkinOverlay.jsx'), /useDialogFocus\(box\)/)
+  assert.match(read('../picker/group/GroupSkinOverlay.jsx'), /ref=\{box\} tabIndex=\{-1\}/)
 })
 
 test('skip link is the first thing in the shell, points at the main area, and is translated', () => {

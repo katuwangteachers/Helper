@@ -1,0 +1,20 @@
+/* S22c: Dong inside a skin overlay (the skins keep their own navy and brass colours). Bottom left, over everything, never taking clicks. */
+.rk-ov > .sk-dong, .gd-ov > .sk-dong { position: absolute; left: clamp(10px, 2vw, 22px); bottom: clamp(8px, 2vh, 18px); z-index: 8; display: flex; align-items: flex-end; gap: 10px; pointer-events: none; }
+.sk-dong-jump { position: relative; width: 92px; transform-origin: 50% 100%; animation: sk-dong-jump .72s ease-in-out infinite; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .45)); }
+.sk-dong.is-reveal .sk-dong-jump { animation-name: sk-dong-jump2; animation-duration: .55s; }
+.sk-dong-jump .dong { display: block; overflow: visible; }
+.sk-dong-floor { position: absolute; left: 30%; bottom: -4px; width: 46%; height: 10px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0, 0, 0, .5), transparent); animation: sk-dong-floor .72s ease-in-out infinite; }
+.sk-dong.is-reveal .sk-dong-floor { animation-duration: .55s; }
+.sk-dong-star { position: absolute; left: 50%; top: 18%; width: 9px; height: 9px; background: #FFE9A8; clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%); opacity: 0; animation: sk-dong-star 1.2s ease-out infinite; animation-delay: var(--d); }
+.sk-dong.is-reveal .sk-dong-star { width: 12px; height: 12px; animation-duration: .8s; }
+.sk-dong-say { position: relative; margin: 0 0 34px; padding: 7px 16px; border: 1px solid #B08D57; border-radius: 12px; background: rgba(15, 36, 64, .92); color: #fff; box-shadow: 0 8px 18px rgba(0, 0, 0, .4); font: 600 13.5px system-ui, sans-serif; white-space: nowrap; animation: sk-dong-pop .35s cubic-bezier(.2, .8, .3, 1) both; }
+.sk-dong-say b { margin-right: 8px; font-size: 12px; color: #F3DFB5; }
+.sk-dong-say::before { content: ''; position: absolute; left: -6px; top: 50%; width: 10px; height: 10px; margin-top: -5px; background: #0F2440; border-left: 1px solid #B08D57; border-bottom: 1px solid #B08D57; transform: rotate(45deg); }
+@keyframes sk-dong-jump { 0%, 100% { transform: translateY(0) scale(1.06, .93); } 38% { transform: translateY(-26px) rotate(-6deg) scale(.96, 1.06); } 70% { transform: translateY(-10px) rotate(5deg); } }
+@keyframes sk-dong-jump2 { 0%, 100% { transform: translateY(0) scale(1.08, .9); } 40% { transform: translateY(-46px) rotate(-9deg) scale(.95, 1.08); } 72% { transform: translateY(-16px) rotate(8deg); } }
+@keyframes sk-dong-floor { 40% { transform: scale(.6); opacity: .5; } }
+@keyframes sk-dong-star { 0% { transform: translate(-50%, 0) scale(0); opacity: 0; } 15% { opacity: 1; } 100% { transform: translate(calc(-50% + var(--x)), var(--y)) scale(1) rotate(180deg); opacity: 0; } }
+@keyframes sk-dong-pop { from { opacity: 0; transform: scale(.8) translateX(-10px); } }
+@media (max-width: 700px) { .sk-dong-say { display: none; } .sk-dong-jump { width: 68px; } }
+@media (prefers-reduced-motion: reduce) { .sk-dong-jump, .sk-dong-floor, .sk-dong-say { animation: none; } .sk-dong-star { display: none; } }
+@media print { .sk-dong { display: none; } }

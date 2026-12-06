@@ -51,6 +51,7 @@ const ReportsPage = lazy(() => import('./pages/ReportsPage.jsx'))
 const SavedResultView = lazy(() => import('./pages/SavedResultView.jsx'))
 const AccountPage = lazy(() => import('./pages/AccountPage.jsx'))
 const LicensePage = lazy(() => import('./pages/LicensePage.jsx'))
+const PickerPage = lazy(() => import('./picker/PickerPage.jsx'))
 
 const validPage = (id) => (isPage(id) ? id : null)
 const fromHash = () => validPage(window.location.hash.replace('#', ''))
@@ -253,6 +254,7 @@ export function Workspace({ account, onLogout }) {
   else if (page === 'report-builder') view = <ReportsPage tab="report-builder" school={school} schoolDone={schoolDone} onGo={go} />
   else if (page === 'report-record') view = <RecordPage school={school} schoolDone={schoolDone} onGo={go} />
   else if (page === 'consolidate-results') view = hasFeature(license, 'consolidator') ? <ConsolidatePage school={school} schoolDone={schoolDone} onGo={go} /> : <LockedFeature pageId="consolidate-results" name="Consolidator" onGo={go} />
+  else if (page === 'picker' || page === 'picker-groups') view = <PickerPage school={school} onGo={go} mode={page === 'picker-groups' ? 'groups' : 'pick'} />
   else if (page === 'attendance') view = <AttendancePage school={school} schoolDone={schoolDone} onGo={go} />
   else if (page === 'account') view = <AccountPage account={account} onGo={go} />
   else if (page === 'license') view = <LicensePage license={license} onChanged={refreshLicense} onGo={go} />
@@ -296,7 +298,7 @@ export function Workspace({ account, onLogout }) {
             <span className="top-theme-txt">{theme === 'dark' ? t('Light mode') : t('Dark mode')}</span>
           </button>
         </header>
-        <main className="main" id="main" tabIndex={-1} ref={mainRef} onScroll={(e) => { const s = e.currentTarget.scrollTop > 4; if (s !== scrolled) setScrolled(s) }}>{boot === 'error' ? errorCard : usable ? <Fragment key={cur.id}><Suspense fallback={<Skeleton label={t('Loading...')} lines={4} />}><div className="page-swap" key={page}>{view}</div></Suspense></Fragment> : boot === 'ready' && !cur ? noYearCard : null}</main>
+        <main className="main" id="main" tabIndex={-1} ref={mainRef} onScroll={(e) => { const s = e.currentTarget.scrollTop > 4; if (s !== scrolled) setScrolled(s) }}>{boot === 'error' ? errorCard : usable ? <Fragment key={cur.id}><Suspense fallback={<Skeleton label={t('Loading...')} lines={4} />}><div className="page-swap" key={page === 'picker-groups' ? 'picker' : page}>{view}</div></Suspense></Fragment> : boot === 'ready' && !cur ? noYearCard : null}</main>
       </div>
     </div>
     {about && <AboutDialog license={license} onLegal={() => setLegal(true)} onClose={() => setAbout(false)} />}

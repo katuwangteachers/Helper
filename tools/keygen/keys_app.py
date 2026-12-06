@@ -123,10 +123,13 @@ class App(tk.Tk):
         self.sel_key = None  # My clients: key_id of the client whose panel is open (kept when the page is redrawn)
         self.k = max(1.0, self.winfo_fpixels("1i") / 96.0)  # screen scale, so table columns keep up with the text on a high-DPI screen
         self.v_from, self.v_to, self.v_promocode, self.v_price = tk.StringVar(value="1"), tk.StringVar(value=str(core.tiers.PERIODS_PER_YEAR)), tk.BooleanVar(value=False), tk.StringVar()
+        self.v_dev1 = tk.StringVar()  # devlock S2: the Machine ID of the client's computer (a code works on exactly one, D2)
         self.v_feat = {k: tk.BooleanVar(value=True) for k in core.FEATURES}  # plan "features": what this code opens, ticked per sale
+        self.renew_of = None  # devlock S5: key id of the code being renewed, so its move count carries forward (D3)
         self.terms = None
         self.summary = None
         self.last, self.sent, self.page, self.rows, self.last_terms = None, False, None, [], (None, None, None)
+        self.last_moved = False
         self.note_job = None
         for v in (self.v_name, self.v_plan, self.v_price, self.v_end):
             v.trace_add("write", lambda *a: self.paint_summary())
@@ -515,7 +518,7 @@ class App(tk.Tk):
             self.label(card, "Your key is the secret that makes your license codes real. You make it once, on this PC, and back it up.", 11, color="soft", wraplength=620).pack(anchor="w", pady=(0, 12))
             self.ibtn(card, "key", "Make my key", lambda: self.show("key"), "primary", big=True).pack(anchor="w")
             return
-        rows = sorted(self.store.clients(), key=lambda r: r.get("expires", ""))
+        rows = sorted((r for r in self.store.clients() if not r.get("moved_to")), key=lambda r: r.get("expires", ""))  # a line that was moved is replaced by its newer line
         lefts = [core.days_left(r) for r in rows]
         working = sum(1 for x in lefts if x is not None and x >= 0)
         soon = [(r, x) for r, x in zip(rows, lefts) if x is not None and x <= 30]
@@ -644,6 +647,9 @@ class App(tk.Tk):
         self.field(a, "Paid by and reference", self.v_payref, "For the receipt, for example: GCash ref 1234 567 890.")
         for var, text in ((self.v_paid, "Payment received"), (self.v_promo, "OK to send promos and renewal reminders")):
             self.check(a, text, var).pack(anchor="w", pady=1)
+        d = self.card(a, "Which computer?", icon="user")
+        d.outer.pack(fill="x", pady=(10, 0))
+        self.field(d, "Machine ID", self.v_dev1, "Copy it from the client's request: KTM-XXXXX-XXXXX-XXXXX-XXXXX. The code works on this one computer only.")
         f = self.card(a, "What does this code open?", icon="grid")
         f.outer.pack(fill="x", pady=(10, 0))
         for k in core.FEATURES:
@@ -710,15 +716,18 @@ class App(tk.Tk):
             start, end = self.parse_day(self.v_start.get(), "The start date"), self.parse_day(self.v_end.get(), "The end date")
             plan = self.plan_key()
             periods = self.periods() if plan == "periods" else None
+            devices = core.parse_devices(self.v_dev1.get())
+            if not devices:
+                raise ValueError("Paste the client's Machine ID first (from their request). Katuwang refuses a code that is not tied to a computer.")
             code, fname = self.store.issue(self.v_name.get(), plan, start, end, self.v_contact.get(), self.v_paid.get(), self.v_promo.get(), self.v_note.get(),
                                            periods=periods, promo=self.v_promocode.get() and plan == "yearly",
-                                           features=[k for k in core.FEATURES if self.v_feat[k].get()], pay_ref=self.v_payref.get())
+                                           features=[k for k in core.FEATURES if self.v_feat[k].get()], pay_ref=self.v_payref.get(), devices=devices, carry_from=self.renew_of)
         except (ValueError, OSError) as e:
             self.notice(str(e), "error"); return
-        self.last, self.sent = (self.v_name.get().strip(), plan, end.isoformat(), code, fname), False
+        self.last, self.sent, self.last_moved = (self.v_name.get().strip(), plan, end.isoformat(), code, fname), False, False
         row = self.store.clients()[-1]
         self.last_terms = (row.get("school_year") or None, row.get("periods") or None, core.features_of(row.get("features")))
-        self.v_promocode.set(False); self.v_payref.set("")
+        self.v_promocode.set(False); self.v_payref.set(""); self.v_dev1.set(""); self.renew_of = None  # the next client has another computer
         self.show("send")
         self.notice(f"The code is made and saved as {fname}. It is also in My clients.", "ok")
 
@@ -755,7 +764,7 @@ class App(tk.Tk):
 
     def copy_message(self):
         name, plan, end, code, _ = self.last
-        self.copy_sent(core.message_for(name, plan, end, code, *self.last_terms), "the message")
+        self.copy_sent(core.message_for(name, plan, end, code, *self.last_terms, moved=self.last_moved), "the message")
 
     def copy_receipt(self, row):
         """Copies the receipt text (and saves the file again, so a change in private/receipt.json shows). Works for old sales too."""
@@ -782,6 +791,8 @@ class App(tk.Tk):
         """One client's state as (short text for the list, sentence for the panel, colour name, list tag)."""
         if self.store.is_erased(r):
             return "Erased", "Erased. Personal details are deleted", "soft", "erased"
+        if r.get("moved_to"):
+            return "Moved", f"Moved to a new computer (see {r['moved_to']})", "soft", "erased"
         x = core.days_left(r)
         if x is None:
             return "", "No end date", "soft", ""
@@ -909,10 +920,19 @@ class App(tk.Tk):
             return
         facts = ([f"SY {r['school_year']}"] if r.get("school_year") else []) + [f"Ends {r.get('expires') or '-'}", "Paid" if r.get("paid") == "Y" else "Not paid"]
         self.label(side, "  ·  ".join(facts), 9, color="soft", wraplength=wrap).pack(anchor="w", pady=(8, 0))
+        ids = core.devices_of(r.get("device_ids"))
+        self.label(side, ("Computer: " + "  ".join(ids)) if ids else "Computer: none (old code, not tied)", 9, color="soft", wraplength=wrap).pack(anchor="w")
         if (r.get("contact") or "").strip():
             self.label(side, "Contact: " + r["contact"].strip(), 9, color="soft", wraplength=wrap).pack(anchor="w")
         tk.Frame(side, bg=c["line"], height=1).pack(fill="x", pady=10)
-        self.ibtn(side, "refresh", "Renew this client", self.renew, "primary").pack(fill="x")
+        if r.get("moved_to"):
+            self.label(side, f"This code was moved to {r['moved_to']}. Open that line to renew or send it again.", 10, color="soft", wraplength=wrap).pack(anchor="w")
+        else:
+            self.ibtn(side, "refresh", "Renew this client", self.renew, "primary").pack(fill="x")
+            self.ibtn(side, "arrow", "Move to a new computer", self.move_selected, "secondary").pack(fill="x", pady=(6, 0))
+            left = self.store.moves_left(r)
+            self.label(side, f"Free moves left this term: {left}", 9, color="good" if left else "red", wraplength=wrap).pack(anchor="w", pady=(4, 0))
+        self.ibtn(side, "lock", "Make revoked.json", self.make_revocation_file, "secondary").pack(fill="x", pady=(6, 0))
         self.label(side, "Copy for your chat", 9, True, "soft").pack(anchor="w", pady=(12, 4))
         row = tk.Frame(side, bg=bg); row.pack(fill="x")
         for i, (icon, text, cmd) in enumerate((("message", "Message", self.copy_old_message), ("key", "Code", self.copy_old), ("receipt", "Receipt", lambda: self.copy_receipt(self.selected())))):
@@ -980,6 +1000,7 @@ class App(tk.Tk):
 
     def renew_row(self, r):
         start = self.store.renew_start(r)
+        self.renew_of = r.get("key_id")
         self.v_name.set(r["name"]); self.v_contact.set(r.get("contact", "")); self.v_note.set("Renewal"); self.v_payref.set("")
         self.v_plan.set(r["plan"] if r["plan"] in core.SELL_PLANS else "yearly"); self.v_start.set(start.isoformat()); self.v_promocode.set(False)  # a promo is for the first purchase only
         for k in core.FEATURES:
@@ -987,6 +1008,8 @@ class App(tk.Tk):
         if r.get("periods") and r["plan"] == "periods":
             top = str(core.tiers.PERIODS_PER_YEAR)  # a code made when the year had four terms may say 4: keep it inside the three
             self.v_from.set(min(r["periods"][0], top)); self.v_to.set(min(r["periods"][2], top))
+        ids = core.devices_of(r.get("device_ids"))  # a renewal on the same computer keeps it; a move to a new computer is a transfer (S5)
+        self.v_dev1.set(ids[0] if ids else "")
         self.plan_changed(); self.v_promo.set(r.get("promo_ok") == "Y")
         self.show("new")
         self.notice(f"Renewal filled in. It starts {start.isoformat()}, the later of today and their current end, so no days are lost. Check it, then press Make the code.", "ok")
@@ -1002,6 +1025,70 @@ class App(tk.Tk):
         if r:
             code = self.store.code_of(r)
             self.copy(core.message_for(r["name"], r["plan"], r["expires"], code, r.get("school_year") or None, r.get("periods") or None, core.features_of(r.get("features"))), "the message") if code else self.notice("The .lic file of this client was not found.", "error")
+
+    # devlock S7: the signed list of moved codes
+    def make_revocation_file(self):
+        try:
+            path, n = self.store.make_revocation()
+        except (ValueError, OSError) as e:
+            self.notice(str(e), "error"); return
+        self.clipboard_clear(); self.clipboard_append(str(path)); self.update()
+        self.notice(f"Saved {path.name} with {n} moved code(s). Upload it to the GitHub repo (the path is copied).", "ok")
+
+    # devlock S5: move a license to another computer
+    def move_selected(self):
+        r = self.selected()
+        if not r:
+            return
+        if self.store.is_erased(r):
+            self.notice("This client was erased.", "warn"); return
+        self.move_dialog(r)
+
+    def move_dialog(self, r):
+        c = self.c
+        win = tk.Toplevel(self); win.title("Move to a new computer"); win.configure(bg=c["surface"], padx=24, pady=20)
+        try:
+            win.transient(self); win.resizable(False, False)
+        except tk.TclError:
+            pass
+        head = tk.Frame(win, bg=c["surface"]); head.pack(fill="x", pady=(0, 10))
+        ic = tk.Canvas(head, width=18, height=18, bg=c["surface"], highlightthickness=0); ic.pack(side="left", padx=(0, 8)); draw_icon(ic, "arrow", c["gold_text"])
+        self.label(head, f"Move {r.get('name')} to a new computer", 13, True).pack(side="left")
+        left = self.store.moves_left(r)
+        olds = core.devices_of(r.get("device_ids"))
+        self.label(win, f"Same name, plan, features and end date ({r.get('expires')}). No payment and no receipt.\nFree moves left this term: {left}.", 10, color="good" if left else "red", wraplength=460).pack(anchor="w")
+        self.label(win, "The old computer: " + (olds[0] if olds else "none (old code)") + ". Its code keeps working there; Katuwang cannot switch it off yet.", 10, color="soft", wraplength=460).pack(anchor="w", pady=(2, 10))
+        v_new, v_rel = tk.StringVar(), {"text": None}
+        self.field(win, "Machine ID of the NEW computer", v_new, "Copy it from the client's request: KTM-XXXXX-XXXXX-XXXXX-XXXXX.")
+        info = self.label(win, "Release file from the old computer: none (optional)", 10, color="soft", wraplength=460)
+        def load():
+            path = filedialog.askopenfilename(title="Release file", filetypes=[("Katuwang release", "*.json *.katuwang-release"), ("All files", "*.*")], parent=win)
+            if not path:
+                return
+            try:
+                text = open(path, encoding="utf-8-sig").read()
+                core.Store.read_release(text)
+            except (OSError, ValueError) as e:
+                messagebox.showwarning("Release file", str(e), parent=win); return
+            v_rel["text"] = text
+            info.configure(text="Release file: " + os.path.basename(path) + " (it is checked when you press Make the code)")
+        row = tk.Frame(win, bg=c["surface"]); row.pack(fill="x", pady=(8, 0))
+        self.ibtn(row, "upload", "Load release file (optional)", load, "secondary").pack(side="left")
+        info.pack(anchor="w", pady=(6, 0))
+        def ok():
+            try:
+                code, fname, new_row = self.store.transfer(r["key_id"], v_new.get(), release=v_rel["text"])
+            except (ValueError, OSError, core.lc.LicenseError) as e:
+                messagebox.showwarning("Cannot move", getattr(e, "message", None) or str(e), parent=win); return
+            win.destroy()
+            end = new_row["expires"]
+            self.last, self.sent, self.last_moved = (new_row["name"], new_row["plan"], end, code, fname), False, True
+            self.last_terms = (new_row.get("school_year") or None, new_row.get("periods") or None, core.features_of(new_row.get("features")))
+            self.show("send")
+            self.notice(f"The code for the new computer is made ({fname}). The old line is marked Moved. Send it, and remind them to use Backup and Restore for their records.", "ok")
+        bar = tk.Frame(win, bg=c["surface"]); bar.pack(fill="x", pady=(14, 0))
+        self.ibtn(bar, "check", "Make the code", ok, "primary").pack(side="right")
+        self.ibtn(bar, "arrow", "Cancel", win.destroy, "ghost").pack(side="right", padx=(0, 8))
 
     def open_folder(self):
         self.store.private.mkdir(parents=True, exist_ok=True)
@@ -1040,6 +1127,7 @@ class App(tk.Tk):
                            "expired": ("Ended. The app goes back to the Free plan", "red", "alert")}[st]
         self.status_pill(self.chk_card, "Valid, made by your key", "good", "check").pack(anchor="w", pady=(0, 8))
         for t in (info["name"], core.PLAN_LABEL[info["plan"]], *(["SY " + info["sy"]] if info.get("sy") else []), *(["Promo"] if info.get("promo") else []), self.opens_text(info),
+                  ("Computer: " + "  ".join(info["dev"])) if info.get("dev") else "Computer: none (old code, not tied)",
                   f"{info['issued']} to {info['expires']}", "No. " + info["id"]):
             self.chip(self.chk_card, t, "ink").pack(anchor="w", pady=2)
         self.status_pill(self.chk_card, word, col, icon, wrap=300).pack(anchor="w", pady=(8, 0))

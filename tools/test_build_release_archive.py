@@ -7,6 +7,10 @@ import build_release as br
 
 
 class ReleaseArchiveTests(unittest.TestCase):
+    def test_default_zip_name_includes_the_app_version(self):
+        version = ".".join(map(str, br.read_version(br.VERSION_FILE.read_text(encoding="utf-8"))))
+        self.assertEqual(br.RELEASE_ZIP.name, f"Katuwang-{version}.zip")
+
     def test_zip_contains_the_app_folder_and_quick_start_guide(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)
